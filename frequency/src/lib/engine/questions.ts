@@ -7,15 +7,17 @@
 // `sensitive: true` dimensions count toward scores but are NEVER shown in the
 // top-3 alignments or used for conversation starters (privacy requirement).
 
-export type Area = "personality" | "values" | "lifestyle" | "ambition" | "relationship" | "interests";
+export type Area = "personality" | "mind" | "values" | "lifestyle" | "ambition" | "relationship" | "interests" | "cosmic";
 
 export const AREA_LABELS: Record<Area, string> = {
   personality: "Personality",
+  mind: "How you think",
   values: "Values",
   lifestyle: "Lifestyle",
   ambition: "Ambitions",
   relationship: "Relationship outlook",
-  interests: "Interests",
+  interests: "Interests & hobbies",
+  cosmic: "Cosmic",
 };
 
 export type Mode = "romantic" | "friendship" | "professional";
@@ -86,6 +88,12 @@ export const DIMENSIONS: Record<string, DimensionInfo> = {
   extraversion: { area: "personality", weight: 1, bothHigh: "You both recharge around people", bothLow: "You both recharge with quiet time", bothMid: "You both enjoy people and solitude in equal measure" },
   agreeableness: { area: "personality", weight: 1, bothHigh: "You're both warm and easygoing with others", bothLow: "You both say what you think", bothMid: "You both balance kindness with candor" },
   steadiness: { area: "personality", weight: 1, bothHigh: "You both stay calm under pressure", bothLow: "You both feel things deeply", bothMid: "You handle stress in a similar way" },
+  // How you think
+  head_heart: { area: "mind", weight: 1, bothHigh: "You both lead with logic", bothLow: "You both trust your gut and your heart", bothMid: "You both weigh head and heart together" },
+  big_picture: { area: "mind", weight: 1, bothHigh: "You're both big-picture dreamers", bothLow: "You both sweat the details", bothMid: "You both zoom in and out the same way" },
+  reflection: { area: "mind", weight: 0.9, bothHigh: "You both think things through, then think again", bothLow: "You both decide fast and move on", bothMid: "You think before you leap, but you do leap" },
+  debate: { area: "mind", weight: 0.9, bothHigh: "You both love a good debate", bothLow: "You both look for common ground over winning", bothMid: "You both enjoy a friendly back-and-forth" },
+  rabbit_holes: { area: "mind", weight: 0.9, bothHigh: "You both fall down 2am rabbit holes", bothLow: "You both stay focused on what matters to you", bothMid: "You share the same healthy curiosity" },
   // Values
   family: { area: "values", weight: 1.3, bothHigh: "Family comes first for both of you", bothLow: "You both chart your own path", bothMid: "You give family a similar place in life" },
   adventure: { area: "values", weight: 1, bothHigh: "You both chase adventure", bothLow: "You both value stability and roots", bothMid: "You both like adventure in measured doses" },
@@ -107,6 +115,9 @@ export const DIMENSIONS: Record<string, DimensionInfo> = {
   affection: { area: "relationship", weight: 0.8, bothHigh: "You both show love openly", bothLow: "You both show love in quieter ways", bothMid: "You express affection in a similar way" },
   // Interests
   interests: { area: "interests", weight: 1.2, bothHigh: "", bothLow: "", bothMid: "" },
+  // Cosmic (from birthday; only when neither person opted out of astrology)
+  zodiac: { area: "cosmic", weight: 1, bothHigh: "", bothLow: "", bothMid: "" },
+  astro: { area: "cosmic", weight: 0, bothHigh: "", bothLow: "", bothMid: "" },
 };
 
 export const INTEREST_OPTIONS = [
@@ -138,6 +149,24 @@ export const INTEREST_OPTIONS = [
   { value: "pets", label: "Pets" },
   { value: "outdoors", label: "Beach & outdoors" },
   { value: "writing", label: "Writing" },
+  { value: "anime", label: "Anime" },
+  { value: "board_games", label: "Board games" },
+  { value: "karaoke", label: "Karaoke" },
+  { value: "festivals", label: "Festivals" },
+  { value: "thrifting", label: "Thrifting" },
+  { value: "sneakers", label: "Sneakers" },
+  { value: "cars", label: "Cars" },
+  { value: "gardening", label: "Plants & gardening" },
+  { value: "crafts", label: "Crafts & DIY" },
+  { value: "astrology", label: "Astrology" },
+  { value: "skating", label: "Skating" },
+  { value: "camping", label: "Camping" },
+  { value: "museums", label: "Museums" },
+  { value: "theater", label: "Theater" },
+  { value: "true_crime", label: "True crime" },
+  { value: "baking", label: "Baking" },
+  { value: "music_make", label: "Making music" },
+  { value: "concerts_edm", label: "Raves & DJ sets" },
 ] as const;
 
 export const INTEREST_LABEL: Record<string, string> = Object.fromEntries(
@@ -174,6 +203,24 @@ export const INTEREST_STARTERS: Record<string, string> = {
   pets: "Show each other your pet's best photo.",
   outdoors: "Beach or mountains, and where exactly?",
   writing: "What are you each writing right now?",
+  anime: "What's the anime you'd make the other one watch first?",
+  board_games: "What game do you always win at? Prove it.",
+  karaoke: "What's your go-to karaoke song? No judging.",
+  festivals: "What's the best festival set you've ever caught?",
+  thrifting: "What's the best thing you've each found thrifting?",
+  sneakers: "What pair are you most proud of?",
+  cars: "Dream car, no budget. Go.",
+  gardening: "How many plants do you each have, honestly?",
+  crafts: "What's the last thing you each made with your hands?",
+  astrology: "Big three, go: sun, moon, rising?",
+  skating: "What's the trick or spot you're each chasing?",
+  camping: "Best place you've each slept under the stars?",
+  museums: "What exhibit has stuck with you the longest?",
+  theater: "What show would you each see again tomorrow?",
+  true_crime: "What case are you each still thinking about?",
+  baking: "What's your signature bake?",
+  music_make: "What are you each working on right now? Play a bit.",
+  concerts_edm: "Who's the best DJ you've ever seen live?",
 };
 
 const L = (
@@ -193,6 +240,12 @@ export const QUESTIONS: Question[] = [
   L("p8", "personality", "agreeableness", "I'd rather be honest than polite.", "Not me", "Very me", { reverse: true }),
   L("p9", "personality", "steadiness", "I stay calm when things go wrong.", "Not me", "Very me"),
   L("p10", "personality", "steadiness", "Small setbacks can ruin my day.", "Not me", "Very me", { reverse: true }),
+  // How you think
+  L("m1", "mind", "head_heart", "Big decision. What wins?", "My heart", "My head"),
+  L("m2", "mind", "big_picture", "You're more about…", "The details", "The big picture"),
+  L("m3", "mind", "reflection", "After a conversation, I replay it in my head.", "Never", "Every time"),
+  L("m4", "mind", "debate", "A friendly argument is…", "Exhausting", "My favorite sport"),
+  L("m5", "mind", "rabbit_holes", "How often do you end up deep in a random topic at 2am?", "Rarely", "Constantly"),
   // Values
   L("v1", "values", "family", "How central is family to your life?", "Not central", "Everything"),
   L("v2", "values", "adventure", "Adventure or stability?", "Stability", "Adventure"),
@@ -210,7 +263,17 @@ export const QUESTIONS: Question[] = [
   // Interests
   {
     kind: "multi", id: "i1", area: "interests", dimension: "interests",
-    prompt: "Pick up to 8 things you love.", options: [...INTEREST_OPTIONS], max: 8, core: true,
+    prompt: "Pick up to 10 things you're into.", options: [...INTEREST_OPTIONS], max: 10, core: true,
+  },
+  // Cosmic: your sign comes from your birthday. This only decides whether it counts.
+  {
+    kind: "choice", id: "z1", area: "cosmic", dimension: "astro", core: true,
+    prompt: "Should the stars get a say?",
+    options: [
+      { value: "love", label: "Yes, I live by my chart" },
+      { value: "fun", label: "Sure, for fun" },
+      { value: "off", label: "Leave astrology out of it" },
+    ],
   },
   // Professional (mode-only)
   {

@@ -1,4 +1,5 @@
 import { INTEREST_OPTIONS, QUESTIONS } from "./questions";
+import { SIGNS } from "./zodiac";
 import type { ProfileData } from "./score";
 
 /** Deterministic PRNG for tests and simulations. */
@@ -30,5 +31,6 @@ export function randomProfile(seed: number, name = "Test"): ProfileData {
     modes: ["friendship", "professional", "romantic"],
     answers,
     romantic: { gender: "woman", interestedIn: ["man", "woman"], age: 30, ageMin: 25, ageMax: 40 },
+    zodiac: SIGNS[Math.floor(r() * SIGNS.length)].value,
   };
 }

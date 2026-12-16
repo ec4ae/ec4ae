@@ -212,6 +212,7 @@ function revealScreen(other, side, animate) {
       ${r.alignments.length ? `<div class="card"><div class="mut sm">${low ? "Where you meet" : "Strongest alignment"}</div>${r.alignments.map((a) => `<div class="al"><i></i><span>${esc(a.text)}</span></div>`).join("")}</div>` : ""}
       ${r.modes.length ? `<div class="card" style="padding:4px 14px">${r.modes.map((m) => `<div class="mr"><span>${esc(m.label)}</span><b>${esc(disp(m.score).text)}</b></div>`).join("")}</div>` : ""}
       ${r.sharedInterests.length ? `<div class="pills">${r.sharedInterests.map((i) => `<span class="pill">${esc(i)}</span>`).join("")}</div>` : ""}
+      ${r.cosmic ? `<div class="card"><div class="mut sm">Written in the stars</div><b>${r.cosmic.signs.map(esc).join("  ✕  ")}</b><div class="mut" style="margin-top:4px">${esc(r.cosmic.text)}</div></div>` : ""}
       ${r.starter ? `<div class="card"><div class="mut sm">Ask each other</div><div style="font-size:17px;line-height:1.35;margin-top:4px">“${esc(r.starter)}”</div></div>` : ""}
       <div>${S.saved[side]
         ? `<div style="display:grid;gap:8px"><button class="btn sec" data-act="report" data-side="${side}">Full report</button><div class="mut sm" style="text-align:center">Saved. Contact details are shared only if you both tap Stay connected.</div></div>`

@@ -4,6 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError } from "@/lib/supabase/browser";
 import { QUESTIONS, MODE_LABELS, type Mode, type Question } from "@/lib/engine/questions";
 import type { AnswerValue } from "@/lib/engine/score";
+import { SIGN_BY_VALUE, signFromBirthdate } from "@/lib/engine/zodiac";
 
 type Step =
   | { kind: "intro" }
@@ -101,9 +102,13 @@ function AssessInner() {
       {step.kind === "intro" && (
         <>
           <h1>{editing ? "Update your frequency" : "Tune in once. Connect anywhere."}</h1>
-          <p className="muted">About 5 minutes. Your answers stay private; people only ever see how you compare.</p>
+          <p className="muted">About 5 minutes: how you think, what you're into, what you value, and your sign. Your answers stay private; people only ever see how you compare.</p>
           <label>First name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" /></label>
           <label>Birthday<input type="date" value={birthdate} onChange={(e) => setBirthdate(e.target.value)} /></label>
+          {(() => {
+            const sign = SIGN_BY_VALUE[signFromBirthdate(birthdate) ?? ""];
+            return sign ? <div className="muted small">{sign.symbol} So you're a {sign.label}. Noted.</div> : null;
+          })()}
           <div className="spacer" />
           <button className="btn" disabled={!name.trim() || !birthdate} onClick={() => go(1)}>Start</button>
         </>

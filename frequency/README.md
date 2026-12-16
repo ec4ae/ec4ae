@@ -8,16 +8,16 @@ This is a mobile-first web app (Next.js + Supabase). Phone cameras open the QR l
 
 | Part | Where | Status |
 | --- | --- | --- |
-| Scoring engine (overall, modes, top 3, interests, starters, low-score ranges) | `src/lib/engine/` | Done, 13 tests |
+| Scoring engine (personality, how you think, values, lifestyle, hobbies, zodiac, modes, top 3, starters, low-score ranges) | `src/lib/engine/` | Done, 19 tests |
 | Database schema, security rules, helpers | `supabase/migrations/0001_init.sql` | Done, run against Postgres 16 |
-| API: profile, rotating card codes, scan, consent, reveal, save/connect/delete/block/report | `src/app/api/`, `src/lib/server/frequency.ts` | Done, not yet run against a live Supabase project |
+| API: profile, permanent card codes, scan, consent, reveal, save/connect/delete/block/report | `src/app/api/`, `src/lib/server/frequency.ts` | Done, not yet run against a live Supabase project |
 | Screens: assessment, card, scan landing, consent, reveal, full report, saved, settings | `src/app/` | Done, builds |
 | Clickable two-phone demo using the real engine | `demo/` (`npm run demo` → `demo/index.html`) | Done |
 
 ## Run it
 
 1. Create a Supabase project. Then:
-   - Run `supabase/migrations/0001_init.sql` in the SQL editor, or use `supabase db push`.
+   - Run the files in `supabase/migrations/` in order in the SQL editor, or use `supabase db push`.
    - Turn on **Authentication → Providers → Anonymous sign-ins**.
    - Optional: schedule `select public.expire_stale();` with pg_cron to run every minute.
 2. Copy `.env.example` to `.env.local` and fill in the URL, the anon key and the service role key.
@@ -38,7 +38,7 @@ This is a mobile-first web app (Next.js + Supabase). Phone cameras open the QR l
 ## How the exchange works
 
 ```
-Phone A: /card ── shows QR of /c/<token>   (token expires in 45s, refreshes every 30s, single use)
+Phone A: /card ── shows QR of /c/<token>   (permanent per person; reset it in Settings)
 Phone B: camera → /c/<token> → POST /api/scan → exchange created (pending, 60s window)
 Both:    tap Reveal → POST /api/exchanges/:id/respond
 Server:  when both consented → compare() → reveals row (snapshot) → status 'revealed'

@@ -68,6 +68,17 @@ export default function SettingsPage() {
         <input placeholder="Phone, Instagram, LinkedIn…" value={contact} onChange={(e) => setContact(e.target.value)} onBlur={() => save({ contact: contact || null })} />
       </div>
 
+      <div className="card reveal">
+        <h2>My card code</h2>
+        <p className="muted small">Your QR code stays the same so you can save or print it. If it ends up somewhere you don't want, get a new one. Old copies stop working.</p>
+        <button className="choice" onClick={async () => {
+          if (!confirm("Get a new code? Your current QR code will stop working.")) return;
+          try { await api("/api/card/token", { method: "POST", body: JSON.stringify({ reset: true }) }); setMsg("New code ready"); }
+          catch (e) { setMsg(e instanceof ApiError ? e.message : "Couldn't reset"); }
+          setTimeout(() => setMsg(null), 2000);
+        }}>Get a new code</button>
+      </div>
+
       <Link href="/assess?edit=1" className="btn secondary" style={{ textAlign: "center", textDecoration: "none" }}>Update my answers</Link>
       {msg && <p className="muted small" style={{ textAlign: "center" }}>{msg}</p>}
     </main>

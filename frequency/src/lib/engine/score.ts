@@ -8,8 +8,9 @@ import {
   AREA_LABELS, Area, DIMENSIONS, INTEREST_LABEL, INTEREST_STARTERS, MODE_LABELS, Mode,
   PRO_GOAL_FIT, QUESTIONS, QUESTION_BY_ID,
 } from "./questions";
+import { SIGN_BY_VALUE, zodiacMatch } from "./zodiac";
 
-export const ENGINE_VERSION = "1.0.0";
+export const ENGINE_VERSION = "1.1.0";
 
 export type AnswerValue = number | string | string[];
 
@@ -28,6 +29,8 @@ export interface ProfileData {
   modes: Mode[];
   answers: Record<string, AnswerValue>;
   romantic?: RomanticPrefs | null;
+  /** Sun sign, derived from the birthday on the server (see zodiac.ts). */
+  zodiac?: string | null;
 }
 
 export type Tier = "same" | "strong" | "good" | "tuning" | "different";
@@ -60,6 +63,8 @@ export interface RevealResult {
   starter: string | null;
   areas: { area: Area; label: string; score: number }[];
   differences: { dimension: string; area: Area; text: string }[];
+  /** Sign pairing, shown only when neither person opted out of astrology. Signs are sorted so both phones match. */
+  cosmic: { signs: string[]; text: string } | null;
   lowConfidence: boolean;
 }
 
@@ -70,7 +75,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 /** Map raw similarity (0..1) to a 0..100 display score. Calibrated with scripts/simulate-scores.ts
  * so that random pairs land around the middle and identical profiles hit 100. */
 export function calibrate(raw: number): number {
-  return Math.round(clamp01((raw - 0.3) / 0.6) * 100);
+  return Math.round(clamp01((raw - 0.28) / 0.6) * 100);
 }
 
 export function tierFor(score: number): Tier {
@@ -158,6 +163,11 @@ const DIFF_TEXT: Record<string, string> = {
   activity: "You live at different paces",
   career_drive: "Work means something different to each of you",
   risk: "One of you takes the leap; the other plays it safe",
+  head_heart: "One of you follows the head; the other follows the heart",
+  big_picture: "One of you dreams big; the other nails the details",
+  reflection: "One of you overthinks; the other just goes for it",
+  debate: "One of you loves to argue a point; the other would rather not",
+  rabbit_holes: "One of you goes down rabbit holes; the other stays on track",
   commitment: "You're looking for different things right now",
   affection: "You show affection in different ways",
 };
@@ -171,6 +181,11 @@ const DIFF_STARTERS: Record<string, string> = {
   spontaneity: "What's the best unplanned thing that's happened to you?",
   career_drive: "What would you each do if money didn't matter?",
   risk: "What's a bet you'd each make on the future?",
+  head_heart: "What's the last decision you each made purely on gut?",
+  big_picture: "Where do you each want to be in five years, roughly?",
+  debate: "Pick a hill you'd each die on. Defend it.",
+  rabbit_holes: "What's the weirdest thing you each looked up this month?",
+  reflection: "What's something you each can't stop thinking about lately?",
 };
 
 const GENERIC_STARTER = "What's something you've each been excited about lately?";
@@ -237,6 +252,19 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
     dims.push({ dimension: "interests", area: "interests", sim: interestSim, weight: DIMENSIONS.interests.weight });
   }
 
+  // 3b. Zodiac: only when both have a sign and neither turned astrology off.
+  //     Two astrology fans give it more pull; otherwise it's a light, fun nudge.
+  const astroA = a.answers["z1"], astroB = b.answers["z1"];
+  const astroOn = astroA !== "off" && astroB !== "off";
+  const zm = astroOn && a.zodiac && b.zodiac ? zodiacMatch(a.zodiac, b.zodiac) : null;
+  const bothLoveAstro = astroA === "love" && astroB === "love";
+  let cosmic: RevealResult["cosmic"] = null;
+  if (zm) {
+    dims.push({ dimension: "zodiac", area: "cosmic", sim: zm.sim, weight: 1 });
+    const signs = [a.zodiac!, b.zodiac!].map((z) => `${SIGN_BY_VALUE[z].symbol} ${SIGN_BY_VALUE[z].label}`).sort();
+    cosmic = { signs, text: zm.text };
+  }
+
   // 4. Area scores.
   const areaRaw: Partial<Record<Area, number>> = {};
   for (const area of Object.keys(AREA_LABELS) as Area[]) {
@@ -246,7 +274,8 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
   }
 
   // 5. Overall core score (mode-agnostic: personality, values, lifestyle, ambition, interests).
-  const coreAreas: [Area, number][] = [["personality", 1], ["values", 1.3], ["lifestyle", 0.9], ["ambition", 0.8], ["interests", 0.8]];
+  const cosmicWeight = bothLoveAstro ? 0.6 : 0.25;
+  const coreAreas: [Area, number][] = [["personality", 1], ["mind", 1], ["values", 1.3], ["lifestyle", 0.9], ["ambition", 0.8], ["interests", 1], ["cosmic", cosmicWeight]];
   const overallRaw = weightedMean(coreAreas.filter(([ar]) => areaRaw[ar] !== undefined).map(([ar, w]) => ({ value: areaRaw[ar]!, weight: w }))) ?? 0;
   const overall = calibrate(overallRaw);
 
@@ -257,12 +286,12 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
   const modeScores = modes.map((mode) => {
     let raw = 0;
     if (mode === "friendship") {
-      raw = blend([[areaRaw.interests, 0.4], [areaRaw.lifestyle, 0.35], [areaRaw.personality, 0.25]]);
+      raw = blend([[areaRaw.interests, 0.35], [areaRaw.lifestyle, 0.25], [areaRaw.mind, 0.2], [areaRaw.personality, 0.15], [areaRaw.cosmic, cosmicWeight * 0.15]]);
     } else if (mode === "professional") {
       const workStyle = weightedMean([dimSim("conscientiousness"), dimSim("spontaneity")].filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 })));
-      raw = blend([[weightedMean([dimSim("career_drive"), dimSim("risk")].filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 }))) ?? undefined, 0.35], [dimSim("pro_goal"), 0.3], [workStyle ?? undefined, 0.2], [dimSim("growth"), 0.15]]);
+      raw = blend([[weightedMean([dimSim("career_drive"), dimSim("risk")].filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 }))) ?? undefined, 0.35], [dimSim("pro_goal"), 0.3], [workStyle ?? undefined, 0.2], [areaRaw.mind, 0.15], [dimSim("growth"), 0.1]]);
     } else {
-      raw = blend([[areaRaw.relationship, 0.35], [areaRaw.values, 0.3], [areaRaw.lifestyle, 0.2], [areaRaw.personality, 0.15]]);
+      raw = blend([[areaRaw.relationship, 0.3], [areaRaw.values, 0.25], [areaRaw.lifestyle, 0.15], [areaRaw.mind, 0.1], [areaRaw.personality, 0.1], [areaRaw.cosmic, cosmicWeight * 0.25]]);
     }
     let score = calibrate(raw);
     if (mode === "romantic" && kidsConflict) score = Math.min(score, 45);
@@ -281,6 +310,7 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
       }
       continue;
     }
+    if (d.dimension === "zodiac") continue; // shown on its own cosmic line
     if (d.dimension === "pro_goal") {
       if (proPair && PRO_ALIGN_TEXT[proPair]) candidates.push({ dimension: "pro_goal", area: "ambition", text: PRO_ALIGN_TEXT[proPair], strength: 0.95 });
       continue;
@@ -331,6 +361,7 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
     starter,
     areas,
     differences,
+    cosmic,
     lowConfidence: Math.min(completeness(a), completeness(b)) < 0.8,
   };
 }

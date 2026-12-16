@@ -8,24 +8,19 @@ import { Sheet, Avatar } from "@/components/Sheet";
 
 interface Request { exchangeId: string; other: { firstName: string; photoUrl: string | null } }
 
-/** The always-ready card: a QR code that refreshes every 30s, plus incoming reveal requests. */
+/** The always-ready card: your permanent QR code, plus incoming reveal requests. */
 export default function CardPage() {
   const router = useRouter();
   const [qr, setQr] = useState<string | null>(null);
-  const [refreshIn, setRefreshIn] = useState(30_000);
-  const [issuedAt, setIssuedAt] = useState(Date.now());
-  const [now, setNow] = useState(Date.now());
   const [req, setReq] = useState<Request | null>(null);
   const [name, setName] = useState("");
   const dismissed = useRef(new Set<string>());
 
-  const refresh = useCallback(async () => {
+  const load = useCallback(async () => {
     try {
-      const t = await api<{ token: string; refreshInMs: number }>("/api/card/token", { method: "POST" });
+      const t = await api<{ token: string }>("/api/card/token");
       const url = `${window.location.origin}/c/${t.token}`;
       setQr(await QRCode.toDataURL(url, { margin: 0, width: 600, errorCorrectionLevel: "M" }));
-      setRefreshIn(t.refreshInMs);
-      setIssuedAt(Date.now());
     } catch (e) {
       if (e instanceof ApiError && e.code === "card_not_ready") router.replace("/assess");
     }
@@ -33,17 +28,8 @@ export default function CardPage() {
 
   useEffect(() => {
     api<{ profile: { first_name: string } | null }>("/api/profile").then((p) => setName(p.profile?.first_name ?? ""));
-    refresh();
-  }, [refresh]);
-
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    if (now - issuedAt >= refreshIn && document.visibilityState === "visible") refresh();
-  }, [now, issuedAt, refreshIn, refresh]);
+    load();
+  }, [load]);
 
   // Poll for someone scanning this card. (Swap for Supabase Realtime once deployed.)
   useEffect(() => {
@@ -76,8 +62,6 @@ export default function CardPage() {
     setReq(null);
   }
 
-  const left = Math.max(0, 1 - (now - issuedAt) / refreshIn);
-
   return (
     <main className="screen">
       <div className="row" style={{ justifyContent: "space-between", alignItems: "center" }}>
@@ -91,8 +75,7 @@ export default function CardPage() {
       <div className="freq-card">
         <div style={{ fontSize: 22, fontWeight: 700 }}>{name || " "}</div>
         <div className="qr">{qr ? <img src={qr} alt="Your Frequency Card code" /> : <div className="pulse" style={{ width: "100%", height: "100%", background: "#eee", borderRadius: 8 }} />}</div>
-        <div className="timer"><div style={{ width: `${left * 100}%` }} /></div>
-        <div className="muted small">Let them scan with their camera</div>
+        <div className="muted small">Let them scan with their camera. This code is yours to keep.</div>
       </div>
       <div className="spacer" />
 

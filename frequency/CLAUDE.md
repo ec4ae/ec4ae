@@ -15,7 +15,8 @@ Product spec: the "Frequency: instant in-person compatibility" doc. In short: pe
 - A mode is compared only if both people have it on. Romantic also requires each person to match the other's preferences and both to be 18+. A mode one person has off is never shown or hinted at.
 - `sensitive` dimensions (faith, kids) count toward scores but are never shown in alignments, differences or starters.
 - Scores under 40 are always shown as a range (`displayScore`). Users can choose ranges for every score.
-- QR codes carry one-time tokens that expire, never user ids. One reveal per pair per day. Blocks are silent.
+- Each person has one permanent QR code (a random token, never a user id) so the card never changes. Scanning only requests a reveal; both must still tap Reveal. People can reset their code in Settings. One reveal per pair per day. Blocks are silent.
+- Zodiac comes from the birthday. It only counts, and is only shown, when neither person picked "Leave astrology out of it" (`z1`). It never appears in the top alignments; it has its own `cosmic` line.
 - A saved reveal is a snapshot. When either person changes their answers, it's marked `stale`.
 - Changing an already-answered section is limited to once every 7 days (`retake_limit`).
 
@@ -25,8 +26,8 @@ Product spec: the "Frequency: instant in-person compatibility" doc. In short: pe
 2. Replace polling (`/card`, `/x/[id]`) with Supabase Realtime on `exchanges` (already added to the publication; needs an RLS-aware channel).
 3. Proximity check: require both devices to be close (Web Bluetooth/NFC where available, or comparing coarse location and timing server-side) before a scan counts.
 4. Let anonymous users upgrade their account (email OTP / Sign in with Apple) and add photo upload (Supabase Storage) for the consent prompt.
-5. Rate-limit `/api/scan` and `/api/card/token` per user and per IP.
-6. Offline: keep the card's code usable and queue the comparison until a connection is back.
+5. Rate-limit `/api/scan` and `/api/card/token` per user and per IP (more important now that card codes are permanent and can be shared as screenshots).
+6. Offline: cache the card's QR on the device and queue the comparison until a connection is back.
 7. A native wrapper (Capacitor or Expo) for NFC tap and a lock-screen or wallet-pass card.
 8. Check the scoring model against real users' answers and recalibrate `calibrate()` (`npm run simulate`).
 

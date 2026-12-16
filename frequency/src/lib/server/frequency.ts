@@ -2,6 +2,7 @@ import "server-only";
 import { supabaseAdmin, HttpError } from "@/lib/supabase/server";
 import { compare, completeness, ENGINE_VERSION, type ProfileData, type RevealResult, type AnswerValue } from "@/lib/engine/score";
 import { QUESTION_BY_ID, type Mode, type Area } from "@/lib/engine/questions";
+import { signFromBirthdate } from "@/lib/engine/zodiac";
 
 const CONSENT_WINDOW_MS = 60_000;
 const DEFERRED_WINDOW_MS = 7 * 24 * 3600_000;
@@ -49,6 +50,7 @@ function toProfileData(row: ProfileRow, answers: Record<string, AnswerValue>): P
     firstName: row.first_name,
     modes: row.modes,
     answers,
+    zodiac: signFromBirthdate(row.birthdate),
     romantic: row.gender && age !== null
       ? { gender: row.gender, interestedIn: row.interested_in, age, ageMin: row.age_min, ageMax: row.age_max }
       : null,
@@ -143,20 +145,38 @@ export async function saveProfile(userId: string, input: ProfileInput) {
 
 // ---------------- card tokens ----------------
 
-export async function issueCardToken(userId: string) {
+/**
+ * Each person has one permanent card code, so their QR never changes (it can be printed,
+ * saved as a wallpaper or shared). It's a random token, never the user id, and scanning it
+ * only *asks* for a reveal: nothing is shown until both people tap Reveal.
+ * `reset` swaps in a new code, which makes every old copy of the QR stop working.
+ */
+export async function getCardToken(userId: string, reset = false) {
   const { row } = await loadProfile(userId);
   if (!row || row.completeness < CARD_READY_COMPLETENESS) throw new HttpError(409, "Finish your core assessment to activate your card.", "card_not_ready");
-  const { data, error } = await supabaseAdmin().from("card_tokens").insert({ user_id: userId }).select("token, expires_at").single();
-  if (error) throw error;
-  return { token: data.token as string, expiresAt: data.expires_at as string, refreshInMs: 30_000 };
+  const db = supabaseAdmin();
+  if (reset) {
+    await db.from("card_tokens").delete().eq("user_id", userId);
+  } else {
+    const { data: existing } = await db.from("card_tokens").select("token").eq("user_id", userId).maybeSingle();
+    if (existing) return { token: existing.token as string };
+  }
+  const { data, error } = await db.from("card_tokens").insert({ user_id: userId }).select("token").single();
+  if (error) {
+    // Two tabs raced to create the code: use the one that won.
+    const { data: won } = await db.from("card_tokens").select("token").eq("user_id", userId).maybeSingle();
+    if (won) return { token: won.token as string };
+    throw error;
+  }
+  return { token: data.token as string };
 }
 
 // ---------------- exchanges ----------------
 
 export async function scan(scannerId: string, token: string) {
   const db = supabaseAdmin();
-  const { data: t } = await db.from("card_tokens").select("user_id, expires_at").eq("token", token).maybeSingle();
-  if (!t || Date.parse(t.expires_at) < Date.now()) throw new HttpError(410, "This code has expired. Ask them to show their card again.", "token_expired");
+  const { data: t } = await db.from("card_tokens").select("user_id").eq("token", token).maybeSingle();
+  if (!t) throw new HttpError(410, "This code isn't active anymore. Ask them to show their card again.", "token_expired");
   const ownerId = t.user_id as string;
   if (ownerId === scannerId) throw new HttpError(400, "That's your own card.", "self_scan");
 
@@ -188,7 +208,6 @@ export async function scan(scannerId: string, token: string) {
     expires_at: new Date(Date.now() + (scannerReady ? CONSENT_WINDOW_MS : DEFERRED_WINDOW_MS)).toISOString(),
   }).select("id").single();
   if (error) throw error;
-  await db.from("card_tokens").delete().eq("token", token); // one-time use
   return { exchangeId: data.id as string };
 }
 

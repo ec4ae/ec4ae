@@ -66,6 +66,14 @@ export function Reveal({ result, otherName, showExact, children }: {
           <div className="pills">{result.sharedInterests.map((i) => <span className="pill" key={i}>{i}</span>)}</div>
         )}
 
+        {result.cosmic && (
+          <div className="card">
+            <div className="muted small" style={{ marginBottom: 6 }}>Written in the stars</div>
+            <div style={{ fontWeight: 650 }}>{result.cosmic.signs.join("  ✕  ")}</div>
+            <div className="muted" style={{ marginTop: 4 }}>{result.cosmic.text}</div>
+          </div>
+        )}
+
         {result.starter && (
           <div className="card">
             <div className="muted small" style={{ marginBottom: 6 }}>Ask each other</div>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compare, displayScore, mutualModes, romanticGate, tierFor, completeness, type ProfileData } from "../score";
 import { randomProfile } from "../fixtures";
+import { signFromBirthdate, zodiacMatch } from "../zodiac";
 
 const clone = (p: ProfileData, patch: Partial<ProfileData> = {}): ProfileData => ({ ...structuredClone(p), ...patch });
 
@@ -106,5 +107,56 @@ describe("display", () => {
     for (const k of ["p1", "p2", "p3", "p4", "p5", "v1", "v2"]) delete b.answers[k];
     expect(completeness(b)).toBeLessThan(0.8);
     expect(compare(a, b, "s").lowConfidence).toBe(true);
+  });
+});
+
+describe("zodiac", () => {
+  it("derives sun signs from birthdays, including the Capricorn wrap", () => {
+    expect(signFromBirthdate("1995-01-05")).toBe("capricorn");
+    expect(signFromBirthdate("1995-12-25")).toBe("capricorn");
+    expect(signFromBirthdate("1995-01-20")).toBe("aquarius");
+    expect(signFromBirthdate("1995-03-01")).toBe("pisces");
+    expect(signFromBirthdate("1995-03-21")).toBe("aries");
+    expect(signFromBirthdate("1995-08-10")).toBe("leo");
+    expect(signFromBirthdate(null)).toBeNull();
+  });
+
+  it("scores the wheel symmetrically: same element beats a square", () => {
+    expect(zodiacMatch("leo", "aries")).toEqual(zodiacMatch("aries", "leo"));
+    expect(zodiacMatch("leo", "sagittarius")!.sim).toBeGreaterThan(zodiacMatch("leo", "taurus")!.sim);
+  });
+
+  it("shows the sign pairing the same way on both phones", () => {
+    const a = clone(randomProfile(20), { zodiac: "leo" });
+    const b = clone(randomProfile(21), { zodiac: "aries" });
+    a.answers.z1 = "fun"; b.answers.z1 = "love";
+    expect(compare(a, b, "s").cosmic).toEqual(compare(b, a, "s").cosmic);
+    expect(compare(a, b, "s").cosmic?.signs).toEqual(["♈ Aries", "♌ Leo"]);
+  });
+
+  it("leaves astrology out entirely when either person opts out", () => {
+    const a = clone(randomProfile(22), { zodiac: "leo" });
+    const b = clone(randomProfile(23), { zodiac: "aries" });
+    a.answers.z1 = "love"; b.answers.z1 = "off";
+    const r = compare(a, b, "s");
+    expect(r.cosmic).toBeNull();
+    expect(r.areas.map((x) => x.area)).not.toContain("cosmic");
+  });
+
+  it("never lists zodiac as one of the top alignments", () => {
+    for (let i = 0; i < 200; i++) {
+      const r = compare(randomProfile(i), randomProfile(i + 9000), String(i));
+      expect(r.alignments.map((x) => x.dimension)).not.toContain("zodiac");
+    }
+  });
+});
+
+describe("how you think", () => {
+  it("can surface a thinking-style alignment", () => {
+    const a = randomProfile(30);
+    const b = clone(a);
+    for (const id of ["m1", "m2", "m3", "m4", "m5"]) { a.answers[id] = 5; b.answers[id] = 5; }
+    const r = compare(a, b, "s");
+    expect(r.areas.find((x) => x.area === "mind")?.score).toBe(100);
   });
 });
