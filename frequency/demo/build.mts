@@ -5,7 +5,7 @@ import QRCode from "qrcode";
 
 execSync("npx esbuild demo/entry.ts --bundle --format=iife --global-name=FQ --minify --outfile=demo/engine.js", { stdio: "inherit" });
 const engine = readFileSync("demo/engine.js", "utf8");
-const qrs = await Promise.all(["a7f3c9e1b2", "c41d88f0e6", "9be20a7d53", "5e1f0c3a97", "d02b6e48fa"].map((t) =>
+const qrs = await Promise.all(["a7f3c9e1b2", "c41d88f0e6", "9be20a7d53", "5e1f0c3a97", "d02b6e48fa", "7c9a41e0b5"].map((t) =>
   QRCode.toString(`https://frequency.app/c/${t}`, { type: "svg", margin: 0, color: { dark: "#0b0a12", light: "#ffffff" } })));
 const html = readFileSync("demo/template.html", "utf8")
   .replace("<script>/*ENGINE*/</script>", () => `<script>${engine}</script>`)

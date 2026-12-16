@@ -58,7 +58,7 @@ export default function ScanPage({ params }: { params: Promise<{ token: string }
           <h1>Reveal your Frequency with {other?.firstName}?</h1>
           <p className="muted">They'll be asked too. Nothing is shown unless you both say yes.</p>
           <div className="spacer" />
-          <button className="btn" disabled={busy} onClick={reveal}>Reveal</button>
+          <button className="btn" disabled={busy} onClick={reveal}>Reveal ✨</button>
           <button className="btn ghost" onClick={() => api(`/api/exchanges/${exchangeId}/respond`, { method: "POST", body: JSON.stringify({ accept: false }) }).then(() => router.replace("/"))}>Not now</button>
         </>
       ) : (

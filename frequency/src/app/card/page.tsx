@@ -73,9 +73,10 @@ export default function CardPage() {
       </div>
       <div className="spacer" />
       <div className="freq-card">
-        <div style={{ fontSize: 22, fontWeight: 700 }}>{name || " "}</div>
-        <div className="qr">{qr ? <img src={qr} alt="Your Frequency Card code" /> : <div className="pulse" style={{ width: "100%", height: "100%", background: "#eee", borderRadius: 8 }} />}</div>
-        <div className="muted small">Let them scan with their camera. This code is yours to keep.</div>
+        <span className="sticker">scan me ✨</span>
+        <div className="name">{name || " "}</div>
+        <div className="qr">{qr ? <img src={qr} alt="Your Frequency Card code" /> : <div className="pulse" style={{ width: "100%", height: "100%", background: "#f3ecff", borderRadius: 8 }} />}</div>
+        <div className="hint">Let them scan it. This code is yours to keep 💾</div>
       </div>
       <div className="spacer" />
 
@@ -85,7 +86,7 @@ export default function CardPage() {
             <div style={{ flex: "0 0 auto" }}><Avatar name={req.other.firstName} url={req.other.photoUrl} /></div>
             <div><h2>Reveal your Frequency with {req.other.firstName}?</h2></div>
           </div>
-          <button className="btn" onClick={() => answer(true)}>Reveal</button>
+          <button className="btn" onClick={() => answer(true)}>Reveal ✨</button>
           <button className="btn secondary" onClick={() => answer(false)}>Not now</button>
           <button className="btn ghost small" onClick={block}>Block {req.other.firstName}</button>
         </Sheet>

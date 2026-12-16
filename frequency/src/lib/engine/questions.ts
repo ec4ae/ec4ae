@@ -169,6 +169,24 @@ export const INTEREST_OPTIONS = [
   { value: "concerts_edm", label: "Raves & DJ sets" },
 ] as const;
 
+export const INTEREST_EMOJI: Record<string, string> = {
+  music: "🎤", cooking: "🍳", travel: "✈️", fitness: "💪", hiking: "🥾", film: "🎬", tv: "📺", reading: "📚",
+  gaming: "🎮", art: "🎨", photography: "📸", tech: "💻", startups: "🚀", investing: "📈", sports_watch: "🏟️",
+  sports_play: "⚽", food: "🍜", coffee: "☕", wine: "🍷", fashion: "👗", dance: "💃", yoga: "🧘", podcasts: "🎧",
+  comedy: "😂", volunteering: "🤲", pets: "🐶", outdoors: "🏖️", writing: "✍️", anime: "🍥", board_games: "🎲",
+  karaoke: "🎙️", festivals: "🎪", thrifting: "🛍️", sneakers: "👟", cars: "🏎️", gardening: "🪴", crafts: "🧶",
+  astrology: "🔮", skating: "🛹", camping: "🏕️", museums: "🏛️", theater: "🎭", true_crime: "🕵️", baking: "🧁",
+  music_make: "🎹", concerts_edm: "🪩",
+};
+
+/** Emoji for a shared-interest label as it appears in a reveal. */
+export function emojiForInterestLabel(label: string): string {
+  const o = INTEREST_OPTIONS.find((x) => x.label === label);
+  return (o && INTEREST_EMOJI[o.value]) ?? "✨";
+}
+
+export const MODE_EMOJI: Record<Mode, string> = { romantic: "💘", friendship: "🤝", professional: "💼" };
+
 export const INTEREST_LABEL: Record<string, string> = Object.fromEntries(
   INTEREST_OPTIONS.map((o) => [o.value, o.label]),
 );

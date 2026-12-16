@@ -1,7 +1,38 @@
 "use client";
 import { useEffect, useState } from "react";
-import { displayScore, TIER_LABELS, type RevealResult } from "@/lib/engine/score";
+import { displayScore, TIER_LABELS, type RevealResult, type Tier } from "@/lib/engine/score";
+import { MODE_EMOJI, emojiForInterestLabel, type Area } from "@/lib/engine/questions";
 import { Wave } from "./Wave";
+
+export const TIER_EMOJI: Record<Tier, string> = { same: "🔥", strong: "⚡", good: "🌈", tuning: "📻", different: "🌗" };
+export const AREA_EMOJI: Record<Area, string> = {
+  personality: "✨", mind: "🧠", values: "💛", lifestyle: "🌙", ambition: "🚀", relationship: "💘", interests: "🎯", cosmic: "🔮",
+};
+const CONFETTI_COLORS = ["#ff4d8d", "#ff9f1c", "#ffd23f", "#2ec4b6", "#3a86ff", "#8338ec"];
+
+/** A one-off burst of confetti; more for a better match. */
+function Confetti({ score }: { score: number }) {
+  const [pieces] = useState(() => {
+    const n = score >= 85 ? 90 : score >= 70 ? 60 : 35;
+    return Array.from({ length: n }, (_, i) => ({
+      left: Math.random() * 100, x: (Math.random() - 0.5) * 160, r: (Math.random() - 0.5) * 900,
+      d: 1.8 + Math.random() * 1.6, w: Math.random() * 0.5, round: i % 3 === 0, color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
+    }));
+  });
+  const [on, setOn] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setOn(false), 4200); return () => clearTimeout(t); }, []);
+  if (!on) return null;
+  return (
+    <div className="confetti" aria-hidden>
+      {pieces.map((p, i) => (
+        <i key={i} style={{
+          left: `${p.left}%`, background: p.color, borderRadius: p.round ? "50%" : undefined, width: p.round ? 11 : undefined, height: p.round ? 11 : undefined,
+          ["--x" as string]: `${p.x}px`, ["--r" as string]: `${p.r}deg`, ["--d" as string]: `${p.d}s`, ["--w" as string]: `${p.w}s`,
+        }} />
+      ))}
+    </div>
+  );
+}
 
 function useCountUp(target: number, enabled: boolean, ms = 1200) {
   const [v, setV] = useState(enabled ? 0 : target);
@@ -30,32 +61,43 @@ export function Reveal({ result, otherName, showExact, children }: {
 
   return (
     <div className="reveal">
+      {!low && <Confetti score={result.overall} />}
       <Wave match={result.overall} />
       <div className="score-hero">
-        <div className="muted small">You &amp; {otherName}</div>
-        {overall.exact ? <div className="score-num">{count}%</div> : <div className="score-tier">{overall.text}</div>}
-        {overall.exact && <div className="muted">{TIER_LABELS[result.overallTier]}</div>}
+        <div className="you-chip">You &amp; {otherName}</div>
+        {overall.exact ? (
+          <>
+            <div className="score-num">{count}%</div>
+            <div className="tier-chip">{TIER_EMOJI[result.overallTier]} {TIER_LABELS[result.overallTier]}</div>
+          </>
+        ) : (
+          <>
+            <div className="score-emoji">{TIER_EMOJI[result.overallTier]}</div>
+            <div className="score-tier">{overall.text}</div>
+          </>
+        )}
         {low && <div className="muted small" style={{ marginTop: 6 }}>Different wavelengths make for the best conversations.</div>}
       </div>
 
       <div className="stagger reveal">
         {result.alignments.length > 0 && (
           <div className="card">
-            <h2 style={{ fontSize: 15, marginBottom: 6 }} className="muted">{low ? "Where you meet" : "Strongest alignment"}</h2>
+            <div className="label" style={{ color: "var(--pink)" }}>{low ? "🤝 Where you meet" : "💞 Strongest alignment"}</div>
             {result.alignments.map((a) => (
-              <div className="align" key={a.dimension}><span className="align-dot" /><span>{a.text}</span></div>
+              <div className="align" key={a.dimension}><span className="align-dot">{AREA_EMOJI[a.area]}</span><span>{a.text}</span></div>
             ))}
           </div>
         )}
 
         {result.modes.length > 0 && (
-          <div className="card">
+          <div className="modes">
             {result.modes.map((m) => {
               const d = displayScore(m.score, showExact);
               return (
-                <div className="mode-row" key={m.mode}>
-                  <span>{m.label}</span>
-                  <span style={{ fontWeight: 650 }}>{d.text}</span>
+                <div className="mode-tile" key={m.mode}>
+                  <span className="e">{MODE_EMOJI[m.mode]}</span>
+                  <span className="l">{m.label}</span>
+                  <span className="s">{d.exact ? d.text : TIER_EMOJI[m.tier]}</span>
                 </div>
               );
             })}
@@ -63,20 +105,25 @@ export function Reveal({ result, otherName, showExact, children }: {
         )}
 
         {result.sharedInterests.length > 0 && (
-          <div className="pills">{result.sharedInterests.map((i) => <span className="pill" key={i}>{i}</span>)}</div>
+          <div>
+            <div className="label">🎯 You're both into</div>
+            <div className="pills">{result.sharedInterests.map((i) => <span className="pill" key={i}>{emojiForInterestLabel(i)} {i}</span>)}</div>
+          </div>
         )}
 
         {result.cosmic && (
-          <div className="card">
-            <div className="muted small" style={{ marginBottom: 6 }}>Written in the stars</div>
-            <div style={{ fontWeight: 650 }}>{result.cosmic.signs.join("  ✕  ")}</div>
-            <div className="muted" style={{ marginTop: 4 }}>{result.cosmic.text}</div>
+          <div className="card cosmic">
+            <div className="label" style={{ color: "#c9b8ff" }}>🔮 Written in the stars</div>
+            <div className="signs">
+              {result.cosmic.signs.map((sg, i) => <span key={sg}>{i > 0 && <span className="x">✕</span>}{sg}</span>)}
+            </div>
+            <div style={{ color: "#e6defc", marginTop: 2 }}>{result.cosmic.text}</div>
           </div>
         )}
 
         {result.starter && (
-          <div className="card">
-            <div className="muted small" style={{ marginBottom: 6 }}>Ask each other</div>
+          <div className="card starter-card">
+            <div className="label">💬 Ask each other</div>
             <div className="starter">“{result.starter}”</div>
           </div>
         )}
@@ -95,25 +142,25 @@ export function FullReport({ result, showExact }: { result: RevealResult; showEx
   return (
     <div className="reveal">
       <div className="card">
-        <h2 style={{ marginBottom: 10 }}>By area</h2>
+        <div className="label">📊 By area</div>
         {result.areas.map((a) => (
           <div key={a.area} style={{ padding: "8px 0" }}>
             <div className="row" style={{ justifyContent: "space-between" }}>
-              <span>{a.label}</span>
+              <span>{AREA_EMOJI[a.area]} {a.label}</span>
               <span className="muted" style={{ flex: "0 0 auto" }}>{displayScore(a.score, showExact).text}</span>
             </div>
             <div className="bar" style={{ marginTop: 6 }}><div style={{ width: `${a.score}%` }} /></div>
           </div>
         ))}
       </div>
-      <div className="card">
-        <h2 style={{ marginBottom: 6 }}>Where you align</h2>
-        {result.alignments.map((a) => <div className="align" key={a.dimension}><span className="align-dot" /><span>{a.text}</span></div>)}
+      <div className="card" style={{ background: "#c9f2ec" }}>
+        <div className="label">🤝 Where you align</div>
+        {result.alignments.map((a) => <div className="align" key={a.dimension}><span className="align-dot">{AREA_EMOJI[a.area]}</span><span>{a.text}</span></div>)}
       </div>
       {result.differences.length > 0 && (
-        <div className="card">
-          <h2 style={{ marginBottom: 6 }}>Where you differ</h2>
-          {result.differences.map((d) => <div className="align" key={d.dimension}><span className="align-dot" style={{ background: "var(--surface-2)", border: "1px solid var(--muted)" }} /><span>{d.text}</span></div>)}
+        <div className="card" style={{ background: "#ffe6c4" }}>
+          <div className="label">🌗 Where you differ</div>
+          {result.differences.map((d) => <div className="align" key={d.dimension}><span className="align-dot" style={{ background: "#fff" }}>{AREA_EMOJI[d.area]}</span><span>{d.text}</span></div>)}
         </div>
       )}
       <p className="muted small">Frequency measures how your answers line up, not who someone is. Treat it as a conversation starter, not a verdict.</p>

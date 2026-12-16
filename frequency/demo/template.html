@@ -4,66 +4,84 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frequency prototype</title>
-<meta name="claude:search" content="A clickable prototype of Frequency, an app for instant in-person compatibility. Two simulated phones: one shows a QR Frequency Card, the other scans it, both tap Reveal, and an animated compatibility reveal plays on both screens. Pick sample people to see high and low matches.">
+<meta name="claude:search" content="A clickable prototype of Frequency, an app for instant in-person compatibility. Two simulated phones: one shows a QR Frequency Card, the other scans it, both tap Reveal, and an animated compatibility reveal plays on both screens. Take the quiz yourself or pick sample people.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0a12;--s1:#15131f;--s2:#1f1c2d;--line:#2c2840;--ink:#f4f2fb;--mut:#a09bb8;--a:#8b5cf6;--b:#ff6b8b;--g:linear-gradient(120deg,var(--a),var(--b))}
-:root[data-theme=light]{--bg:#f3f1f8;--frame:#d9d4e6}
+:root{
+  color-scheme:light;
+  --ink:#1d1534;--mut:#6b6385;--paper:#fff8ef;--card:#ffffff;
+  --pink:#ff4d8d;--orange:#ff9f1c;--yellow:#ffd23f;--mint:#2ec4b6;--blue:#3a86ff;--purple:#8338ec;--red:#ff5a5f;--navy:#1b1340;
+  --pop:linear-gradient(100deg,var(--pink),var(--orange));
+  --rainbow:linear-gradient(100deg,var(--purple),var(--pink) 35%,var(--orange) 65%,var(--yellow));
+  --b:2.5px solid var(--ink);--sh:4px 4px 0 var(--ink);--sh-sm:3px 3px 0 var(--ink);
+  --display:"Fredoka","SF Pro Rounded",ui-rounded,"Nunito",system-ui,sans-serif;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-:root[data-theme=light] body{color:#1b1726}
-button,select{font:inherit}
+body{margin:0;background:#fff1de;color:var(--ink);font:16px/1.5 "Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;min-height:100vh}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;background:
+  radial-gradient(35% 30% at 12% 18%,#ffc2d9 0,transparent 70%),
+  radial-gradient(30% 30% at 88% 12%,#ffe59a 0,transparent 70%),
+  radial-gradient(35% 35% at 85% 85%,#b8f0e8 0,transparent 70%),
+  radial-gradient(30% 30% at 10% 90%,#d9c6ff 0,transparent 70%)}
+button,select,input{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{max-width:1100px;margin:0 auto;padding:24px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:20px}
-.dot{width:12px;height:12px;border-radius:50%;background:var(--g)}
-header h1{font-size:34px;line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;max-width:620px}
-.lede{color:var(--mut);margin:8px 0 0;max-width:560px}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.controls label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
-.controls select{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
-.tog{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
-.tog[aria-pressed=true]{background:var(--g);border-color:transparent;color:#fff}
-.note{font-size:13px;color:var(--mut)}
-@media (max-width:600px){header h1{font-size:28px}.lede{font-size:15px}.controls label{flex:1 1 100%}}
+header{max-width:1100px;margin:0 auto;padding:26px 16px 6px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:8px;font:700 21px var(--display)}
+.dot{width:14px;height:14px;border-radius:50%;background:conic-gradient(var(--pink),var(--orange),var(--yellow),var(--mint),var(--blue),var(--purple),var(--pink));border:2px solid var(--ink)}
+header h1{font:700 40px/1.02 var(--display);margin:10px 0 0;letter-spacing:-.01em;max-width:620px}
+header h1 .hl{background:var(--yellow);border:var(--b);border-radius:12px;padding:0 8px;display:inline-block;transform:rotate(-2deg);box-shadow:var(--sh-sm)}
+header h1 .hl2{background:var(--mint);color:#fff;border:var(--b);border-radius:12px;padding:0 8px;display:inline-block;transform:rotate(1.5deg);box-shadow:var(--sh-sm)}
+.lede{color:var(--mut);margin:12px 0 0;max-width:540px;font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.controls label{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--ink)}
+.controls select{background:#fff;border:var(--b);border-radius:14px;padding:9px 12px;font-size:16px;font-weight:700;min-height:46px;box-shadow:var(--sh-sm);cursor:pointer}
+.tog{background:#fff;border:var(--b);border-radius:999px;padding:9px 16px;min-height:46px;cursor:pointer;font-weight:800;box-shadow:var(--sh-sm);transition:transform .08s,box-shadow .08s}
+.tog:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tog[aria-pressed=true]{background:var(--purple);color:#fff}
+.note{font-size:13px;color:var(--mut);font-weight:700}
+@media (max-width:600px){header h1{font-size:32px}.controls label{flex:1 1 100%}}
 </style>
 <header>
   <div>
     <div class="brand"><span class="dot"></span>Frequency</div>
-    <h1>Scan, tap Reveal, see your frequency.</h1>
-    <p class="lede">Two phones, one in-person exchange. Phone 2 scans Phone 1's card, both people tap Reveal, and the result lands on both screens. Choose who's meeting to see a strong match or a low one.</p>
+    <h1><span class="hl">Scan.</span> Tap reveal. See if you're on the <span class="hl2">same wave.</span></h1>
+    <p class="lede">Pick who's meeting, or choose <b>You</b> and take the quiz yourself. Phone 2 scans Phone 1's card, both tap Reveal, and the match lands on both screens.</p>
   </div>
   <div class="controls">
-    <label>Phone 1 (shows card)<select id="pa"></select></label>
-    <label>Phone 2 (scans)<select id="pb"></select></label>
+    <label>📱 Phone 1 (shows card)<select id="pa"></select></label>
+    <label>📷 Phone 2 (scans)<select id="pb"></select></label>
     <button class="tog" id="exact" aria-pressed="true">Exact %</button>
-    <button class="tog" id="reset">Start over</button>
+    <button class="tog" id="reset">↺ Start over</button>
   </div>
 </header>
-<p class="note" style="max-width:1100px;margin:0 auto;padding:0 16px">Sample people with made-up answers. Scores come from the app's real scoring code.</p>
+<p class="note" style="max-width:1100px;margin:0 auto;padding:4px 16px 0">Sample people have made-up answers. Every score comes from the app's real scoring code.</p>
 
 <style>
-.stage{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
-.phones{display:flex;gap:28px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none}
+.stage{max-width:1100px;margin:0 auto;padding:14px 16px 8px}
+.phones{display:flex;gap:34px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 8px 18px;scrollbar-width:none}
 .phones::-webkit-scrollbar{display:none}
 .ph{flex:0 0 auto;scroll-snap-align:center;display:grid;gap:10px;justify-items:center}
-.ph-label{font-size:13px;color:var(--mut)}
-.frame{width:min(340px,86vw);height:680px;border-radius:46px;padding:12px;background:#000;box-shadow:0 0 0 2px #2a2738,0 30px 80px rgba(0,0,0,.45)}
-.scr{height:100%;border-radius:36px;background:#0b0a12;color:#f4f2fb;overflow:hidden auto;position:relative;scrollbar-width:none}
+.ph-label{font:600 15px var(--display);background:#fff;border:var(--b);border-radius:999px;padding:3px 14px;box-shadow:var(--sh-sm)}
+#phA .ph-label{transform:rotate(-2deg)}#phB .ph-label{transform:rotate(2deg)}
+.frame{width:min(350px,86vw);height:700px;border-radius:50px;padding:11px;background:var(--ink);box-shadow:8px 8px 0 rgba(29,21,52,.25)}
+#phA .frame{background:linear-gradient(160deg,#ff4d8d,#8338ec)}#phB .frame{background:linear-gradient(160deg,#3a86ff,#2ec4b6)}
+.scr{height:100%;border-radius:40px;background:var(--paper) radial-gradient(#1d153414 1.2px,transparent 1.3px) 0 0/16px 16px;overflow:hidden auto;position:relative;scrollbar-width:none;border:2.5px solid var(--ink)}
 .scr::-webkit-scrollbar{display:none}
-.in{min-height:100%;padding:44px 18px 22px;display:flex;flex-direction:column;gap:12px}
-.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:3}
+.in{min-height:100%;padding:46px 16px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:25px;border-radius:20px;background:var(--ink);z-index:5}
 .dots{display:none;justify-content:center;gap:8px}
 .dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
-.dots button span{width:8px;height:8px;border-radius:50%;background:var(--line)}
-.dots button[aria-current=true] span{background:var(--b)}
-@media (max-width:760px){.phones{justify-content:flex-start}.dots{display:flex}}
-.clock{text-align:center;color:var(--mut);font-size:14px;min-height:22px}
-.clock b{color:var(--ink)}
-:root[data-theme=light] .clock b{color:#1b1726}
+.dots button span{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.dots button[aria-current=true] span{background:var(--pink)}
+@media (max-width:780px){.phones{justify-content:flex-start}.dots{display:flex}}
+.clock{text-align:center;font-weight:800;font-size:15px;min-height:24px}
+.clock b{background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:0 6px}
 </style>
 <section class="stage">
   <div class="phones" id="phones">
@@ -75,67 +93,160 @@ header h1{font-size:34px;line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;m
 </section>
 
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a09bb8}
-.top .brand{font-size:14px;color:#f4f2fb}
-.top .dot{width:9px;height:9px}
+/* ---------- inside the phones ---------- */
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--mut)}
+.top .brand{font-size:16px;color:var(--ink)}.top .dot{width:11px;height:11px;border-width:1.5px}
 .sp{flex:1}
-.btn{appearance:none;border:0;border-radius:999px;padding:14px 18px;font-weight:650;font-size:16px;background:var(--g);color:#fff;width:100%;cursor:pointer;min-height:48px}
-.btn:active{transform:scale(.98)}
-.btn.sec{background:#1f1c2d;color:#f4f2fb}
-.btn.gh{background:none;color:#a09bb8}
-.fc{border-radius:26px;padding:18px;background:radial-gradient(120% 90% at 0 0,#2a1d52 0,#15131f 55%);border:1px solid #2c2840;display:grid;gap:12px;justify-items:center}
-.fc .nm{font-size:21px;font-weight:700}
-.qr{background:#fff;padding:12px;border-radius:18px;width:220px;aspect-ratio:1}
-.qr svg{width:100%;height:100%;display:block}
-.bar{height:3px;width:100%;background:#1f1c2d;border-radius:3px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--g);transition:width .25s linear}
-.mut{color:#a09bb8}.sm{font-size:13px}
-.av{width:60px;height:60px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-weight:750;font-size:24px;color:#fff;flex:0 0 auto}
-.h{font-size:24px;line-height:1.15;font-weight:750;letter-spacing:-.01em;margin:0}
+.btn{appearance:none;border:var(--b);border-radius:999px;padding:12px 18px;font:600 18px var(--display);background:var(--pop);color:#fff;width:100%;cursor:pointer;min-height:50px;box-shadow:var(--sh);transition:transform .08s,box-shadow .08s;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:#fff;color:var(--ink);text-shadow:none}
+.btn.gh{background:none;border:0;box-shadow:none;color:var(--mut);font-size:16px;min-height:44px}
+.btn.gh:active{transform:none}
+.h{font:700 26px/1.12 var(--display);margin:0}
+.mut{color:var(--mut)}.sm{font-size:13px;font-weight:700}
 .c{text-align:center;align-items:center}
-.vf{position:relative;border-radius:24px;overflow:hidden;background:#1a1726;aspect-ratio:3/4;display:grid;place-items:center}
-.vf .mini{width:62%;transform:rotate(-4deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}
-.vf .mini .qr{width:100%}
-.vf:after{content:"";position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:18px;clip-path:polygon(0 0,22% 0,22% 4px,4px 4px,4px 22%,0 22%,0 78%,4px 78%,4px calc(100% - 4px),22% calc(100% - 4px),22% 100%,78% 100%,78% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 78%,100% 78%,100% 22%,calc(100% - 4px) 22%,calc(100% - 4px) 4px,78% 4px,78% 0,100% 0)}
-.sheetbg{position:absolute;inset:0;background:rgba(5,4,10,.62);display:flex;align-items:flex-end;z-index:2;animation:fade .2s}
-.sheet{width:100%;background:#15131f;border-radius:26px 26px 0 0;padding:22px 18px 24px;display:grid;gap:10px;animation:rise .25s}
+.card{background:var(--card);border:var(--b);border-radius:20px;padding:13px 14px;box-shadow:var(--sh-sm)}
+.lbl{font:600 13px var(--display);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:4px}
+
+/* card screen */
+.fc{border:var(--b);border-radius:28px;padding:18px 16px 16px;background:linear-gradient(150deg,#ff4d8d,#ff9f1c 60%,#ffd23f);display:grid;gap:12px;justify-items:center;box-shadow:var(--sh);position:relative}
+.fc .nm{font:700 28px var(--display);color:#fff;text-shadow:2px 2px 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
+.qr{background:#fff;padding:12px;border-radius:20px;width:212px;aspect-ratio:1;border:var(--b)}
+.qr svg{width:100%;height:100%;display:block}
+.fc .hint{font-weight:800;font-size:13px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px}
+.sticker{position:absolute;font:700 14px var(--display);background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:3px 10px;box-shadow:2px 2px 0 var(--ink)}
+.bounce{animation:bob 2.4s ease-in-out infinite}
+
+/* camera */
+.vf{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#2b1f5c,#1b1340);aspect-ratio:3/4;display:grid;place-items:center;border:var(--b)}
+.vf .mini{width:60%;transform:rotate(-5deg)}
+.vf .mini .fc{padding:10px;box-shadow:none}.vf .mini .qr{width:100%}
+.vf:after{content:"";position:absolute;inset:13%;border:4px solid var(--yellow);border-radius:20px;clip-path:polygon(0 0,22% 0,22% 5px,5px 5px,5px 22%,0 22%,0 78%,5px 78%,5px calc(100% - 5px),22% calc(100% - 5px),22% 100%,78% 100%,78% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 78%,100% 78%,100% 22%,calc(100% - 5px) 22%,calc(100% - 5px) 5px,78% 5px,78% 0,100% 0)}
+.vf .scanline{position:absolute;left:14%;right:14%;height:3px;background:var(--mint);box-shadow:0 0 14px var(--mint);animation:scan 2s ease-in-out infinite}
+
+/* consent */
+.av{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:700 32px var(--display);color:#fff;flex:0 0 auto;border:var(--b);box-shadow:var(--sh-sm);text-shadow:1px 1px 0 var(--ink)}
+.av.s{width:56px;height:56px;font-size:24px}
+.sheetbg{position:absolute;inset:0;background:rgba(29,21,52,.45);display:flex;align-items:flex-end;z-index:4;animation:fade .2s}
+.sheet{width:100%;background:var(--paper);border-top:var(--b);border-radius:28px 28px 0 0;padding:20px 16px 22px;display:grid;gap:10px;animation:rise .25s}
 .wait{animation:pulse 1.4s ease-in-out infinite}
-.card{background:#15131f;border:1px solid #2c2840;border-radius:18px;padding:14px}
-.al{display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:15px}
-.al i{flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--g)}
-.al i.o{background:none;border:1px solid #a09bb8}
-.mr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2c2840;font-size:15px}
-.mr:last-child{border:0}.mr b{font-weight:650}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{padding:7px 11px;border-radius:999px;background:#1f1c2d;font-size:13px}
-.num{font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tier{font-size:28px;font-weight:750;line-height:1.1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wave{width:100%;height:96px}
-.wave path{fill:none;stroke-width:3;stroke-linecap:round}
-.st>*{opacity:0;animation:rise .5s ease forwards}
-.st>*:nth-child(1){animation-delay:1.4s}.st>*:nth-child(2){animation-delay:1.6s}.st>*:nth-child(3){animation-delay:1.8s}.st>*:nth-child(4){animation-delay:2s}.st>*:nth-child(5){animation-delay:2.2s}.st>*:nth-child(6){animation-delay:2.4s}
-.ab{height:6px;background:#1f1c2d;border-radius:6px;overflow:hidden;margin-top:6px}.ab i{display:block;height:100%;background:var(--g)}
+
+/* reveal */
+.hero{display:grid;justify-items:center;text-align:center;gap:2px;position:relative}
+.you{font:600 15px var(--display);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 12px}
+.num{font:700 86px/1 var(--display);letter-spacing:-.02em;background:var(--rainbow);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2.5px var(--ink);paint-order:stroke fill;filter:drop-shadow(3px 3px 0 var(--ink))}
+.tierchip{font:700 17px var(--display);border:var(--b);border-radius:999px;padding:3px 14px;box-shadow:var(--sh-sm);background:var(--yellow)}
+.tierbig{font:700 30px/1.1 var(--display);margin:6px 0}
+.wave{width:100%;height:84px}
+.wave path{fill:none;stroke-width:5;stroke-linecap:round}
+.al{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:15px;font-weight:700;line-height:1.35}
+.al .e{flex:0 0 26px;height:26px;border-radius:9px;border:2px solid var(--ink);display:grid;place-items:center;font-size:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.mode{border:var(--b);border-radius:16px;padding:8px 6px;text-align:center;box-shadow:var(--sh-sm);display:grid;gap:0}
+.mode .me{font-size:22px;line-height:1.2}.mode .ml{font-size:12px;font-weight:800}.mode .ms{font:700 19px/1.15 var(--display)}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{padding:5px 11px;border-radius:999px;border:2px solid var(--ink);font-size:14px;font-weight:800;box-shadow:2px 2px 0 var(--ink)}
+.cosmic{background:radial-gradient(#ffffff40 1px,transparent 1.5px) 0 0/26px 26px,linear-gradient(160deg,#2b1f5c,#1b1340);color:#fff;position:relative;overflow:hidden}
+.cosmic .signs{font:700 22px var(--display);color:var(--yellow)}
+.cosmic .x{color:var(--pink);margin:0 6px}
+.cosmic .t{color:#e6defc;font-weight:700;font-size:14px;margin-top:2px}
+.starter{background:var(--yellow);position:relative}
+.starter q{display:block;font:600 19px/1.3 var(--display);quotes:"“" "”"}
+.ab{height:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin-top:4px}.ab i{display:block;height:100%}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.st>*{opacity:0;animation:pop .5s cubic-bezier(.3,1.5,.6,1) forwards}
+.st>*:nth-child(1){animation-delay:1.4s}.st>*:nth-child(2){animation-delay:1.55s}.st>*:nth-child(3){animation-delay:1.7s}.st>*:nth-child(4){animation-delay:1.85s}.st>*:nth-child(5){animation-delay:2s}.st>*:nth-child(6){animation-delay:2.15s}.st>*:nth-child(7){animation-delay:2.3s}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6;border-radius:40px}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border:1.5px solid var(--ink);border-radius:2px;animation:fall var(--d) cubic-bezier(.25,.6,.5,1) var(--w) forwards}
+
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px}
+.prog{flex:1;height:14px;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--rainbow);transition:width .3s}
+.area{align-self:flex-start;font:600 13px var(--display);text-transform:uppercase;letter-spacing:.05em;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;box-shadow:2px 2px 0 var(--ink)}
+.q{font:700 25px/1.15 var(--display);margin:4px 0 0}
+.lik{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;align-items:center;margin-top:10px}
+.lik button{aspect-ratio:1;border:var(--b);border-radius:50%;cursor:pointer;background:#fff;box-shadow:var(--sh-sm);font:700 17px var(--display);transition:transform .1s}
+.lik button:nth-child(1){transform:scale(.8)}.lik button:nth-child(2){transform:scale(.9)}.lik button:nth-child(4){transform:scale(.9)}.lik button:nth-child(5){transform:scale(1)}
+.lik button:nth-child(3){transform:scale(.85)}
+.lik button.on{color:#fff}
+.scale{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--mut)}
+.opt{width:100%;text-align:left;border:var(--b);border-radius:16px;padding:11px 14px;background:#fff;cursor:pointer;font-weight:800;font-size:15px;box-shadow:var(--sh-sm);transition:transform .08s}
+.opt:active{transform:translate(2px,2px)}
+.opt.on{background:var(--mint);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--ink);border-radius:999px;padding:5px 10px;background:#fff;cursor:pointer;font-weight:800;font-size:13px}
+.chip.on{background:var(--pink);color:#fff;box-shadow:2px 2px 0 var(--ink)}
+.chip:disabled{opacity:.4}
+.field{display:grid;gap:4px;font-weight:800;font-size:14px}
+.field input{border:var(--b);border-radius:14px;padding:10px 12px;font-size:16px;font-weight:700;background:#fff;box-shadow:var(--sh-sm);width:100%}
+.err{color:var(--red);font-weight:800;font-size:13px}
+
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.9) rotate(-1deg)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.st>*{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-4px)}}
+@keyframes scan{0%,100%{top:16%}50%{top:82%}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),720px) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.st>*{opacity:1}.confetti{display:none}}
 </style>
 
 <script>/*ENGINE*/</script>
 <script>/*QRS*/</script>
 <script>
 {
-const P = FQ.PERSONAS, keys = Object.keys(P);
+const P = FQ.PERSONAS, personaKeys = Object.keys(P);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const S = { a: "ava", b: "ben", exact: true, phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false } };
 
-for (const [sel, v] of [[$("pa"), S.a], [$("pb"), S.b]]) {
-  sel.innerHTML = keys.map((k) => `<option value="${k}">${esc(P[k].firstName)}: ${esc(P[k].tagline)}</option>`).join("");
-  sel.value = v;
+const COLORS = ["#ff4d8d", "#ff9f1c", "#ffd23f", "#2ec4b6", "#3a86ff", "#8338ec"];
+const TINTS = ["#ffd6e6", "#ffe6c4", "#fff3bf", "#c9f2ec", "#d3e4ff", "#e4d5ff"];
+const PERSON_COLOR = { you: "linear-gradient(135deg,#ff4d8d,#ff9f1c,#ffd23f)", ava: "#ff4d8d", ben: "#3a86ff", maya: "#2ec4b6", leo: "#ff9f1c", sam: "#8338ec" };
+const AREA = {
+  personality: ["#ff4d8d", "✨"], mind: ["#8338ec", "🧠"], values: ["#ff9f1c", "💛"], lifestyle: ["#2ec4b6", "🌙"],
+  ambition: ["#3a86ff", "🚀"], relationship: ["#ff5a5f", "💘"], interests: ["#ffd23f", "🎯"], cosmic: ["#1b1340", "🔮"],
+};
+const TIER_EMOJI = { same: "🔥", strong: "⚡", good: "🌈", tuning: "📻", different: "🌗" };
+
+// ---------- "You": take the real quiz in Phone 1 ----------
+const QKEY = "frequency.demo.you";
+const Q = Object.assign({ step: 0, name: "", birthdate: "", answers: {}, modes: ["friendship"], gender: "", interestedIn: [], done: false, err: "" },
+  (() => { try { return JSON.parse(localStorage.getItem(QKEY)) || {}; } catch { return {}; } })());
+const saveQ = () => { try { localStorage.setItem(QKEY, JSON.stringify({ ...Q, err: "" })); } catch {} };
+const ageOf = (bd) => { const m = bd.match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const n = new Date(), b = new Date(+m[1], +m[2] - 1, +m[3]); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
+function quizSteps() {
+  const s = [{ k: "intro" }];
+  FQ.QUESTIONS.filter((q) => q.core).forEach((q) => s.push({ k: "q", q }));
+  s.push({ k: "modes" });
+  if (Q.modes.includes("romantic")) { s.push({ k: "romantic" }); FQ.QUESTIONS.filter((q) => q.modeOnly === "romantic").forEach((q) => s.push({ k: "q", q })); }
+  if (Q.modes.includes("professional")) FQ.QUESTIONS.filter((q) => q.modeOnly === "professional").forEach((q) => s.push({ k: "q", q }));
+  s.push({ k: "done" });
+  return s;
 }
-$("pa").onchange = (e) => { S.a = e.target.value; if (S.a === S.b) { S.b = keys.find((k) => k !== S.a); $("pb").value = S.b; } reset(); };
-$("pb").onchange = (e) => { S.b = e.target.value; if (S.a === S.b) { S.a = keys.find((k) => k !== S.b); $("pa").value = S.a; } reset(); };
+function youProfile() {
+  const age = ageOf(Q.birthdate) ?? 25;
+  return {
+    firstName: Q.name || "You", tagline: "take the quiz yourself", modes: Q.modes, answers: Q.answers,
+    zodiac: FQ.signFromBirthdate(Q.birthdate),
+    romantic: Q.modes.includes("romantic") && Q.gender ? { gender: Q.gender, interestedIn: Q.interestedIn, age, ageMin: 18, ageMax: 99 } : null,
+  };
+}
+const person = (k) => (k === "you" ? youProfile() : P[k]);
+const A = () => person(S.a), B = () => person(S.b);
+const youPending = () => S.a === "you" && !Q.done;
+
+// ---------- controls ----------
+function fillSelects() {
+  $("pa").innerHTML = `<option value="you">⭐ You: take the quiz</option>` + personaKeys.map((k) => `<option value="${k}">${esc(P[k].firstName)}: ${esc(P[k].tagline)}</option>`).join("");
+  $("pb").innerHTML = personaKeys.map((k) => `<option value="${k}">${esc(P[k].firstName)}: ${esc(P[k].tagline)}</option>`).join("");
+  $("pa").value = S.a; $("pb").value = S.b;
+}
+fillSelects();
+$("pa").onchange = (e) => { S.a = e.target.value; if (S.a === S.b) { S.b = personaKeys.find((k) => k !== S.a); $("pb").value = S.b; } reset(); };
+$("pb").onchange = (e) => { S.b = e.target.value; if (S.a === S.b) { S.a = personaKeys.find((k) => k !== S.b); $("pa").value = S.a; } reset(); };
 $("exact").onclick = () => { S.exact = !S.exact; $("exact").setAttribute("aria-pressed", S.exact); render(true); };
 $("reset").onclick = () => reset();
 $("dA").onclick = () => show("A"); $("dB").onclick = () => show("B");
@@ -143,120 +254,227 @@ $("phones").addEventListener("scroll", () => {
   const el = $("phones"); const onB = el.scrollLeft > el.scrollWidth / 4;
   $("dA").setAttribute("aria-current", !onB); $("dB").setAttribute("aria-current", onB);
 });
-
 function show(w, instant) {
   const el = $("phones"), t = $("ph" + w);
   el.scrollTo({ left: t.offsetLeft - el.offsetLeft - (el.clientWidth - t.clientWidth) / 2, behavior: instant ? "auto" : "smooth" });
 }
 function reset() { Object.assign(S, { phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false } }); render(); }
 
-const A = () => P[S.a], B = () => P[S.b];
-const top = (who) => `<div class="top"><span class="brand"><span class="dot"></span>Frequency</span><span>${who}</span></div>`;
-const av = (p) => `<div class="av">${esc(p.firstName[0])}</div>`;
-const qr = (i) => QRS[i % QRS.length];
+// ---------- building blocks ----------
+const top = (right) => `<div class="top"><span class="brand"><span class="dot"></span>Frequency</span><span>${right}</span></div>`;
+const keyOf = (p) => (p === A() ? S.a : S.b);
+const av = (p, k, small) => `<div class="av${small ? " s" : ""}" style="background:${PERSON_COLOR[k] || "#ff4d8d"}">${esc((p.firstName || "?")[0].toUpperCase())}</div>`;
+const qr = () => QRS[(S.a === "you" ? personaKeys.length : personaKeys.indexOf(S.a)) % QRS.length];
+const disp = (score) => FQ.displayScore(score, S.exact);
 
 function cardScreen() {
-  return `<div class="in">${top("")}<div class="sp"></div>
-    <div class="fc"><div class="nm">${esc(A().firstName)}</div><div class="qr">${qr(Object.keys(P).indexOf(S.a))}</div>
-    <div class="mut sm">Let them scan with their camera. This code is yours to keep.</div></div>
+  return `<div class="in">${top("my card")}<div class="sp"></div>
+    <div class="fc"><span class="sticker bounce" style="top:-14px;right:-8px">scan me ✨</span>
+      <div class="nm">${esc(A().firstName)}</div><div class="qr">${qr()}</div>
+      <div class="hint">This code is yours to keep 💾</div></div>
+    ${S.a === "you" ? `<button class="btn gh" data-act="q-edit">✏️ Retake my quiz</button>` : ""}
     <div class="sp"></div></div>`;
 }
-
 function cameraScreen() {
-  return `<div class="in">${top("Camera")}
-    <div class="vf"><div class="mini"><div class="fc" style="padding:12px"><div class="qr">${qr(Object.keys(P).indexOf(S.a))}</div></div></div></div>
+  if (youPending()) return `<div class="in c">${top("")}<div class="sp"></div><div style="font-size:64px" class="bounce">📝</div>
+    <p class="h">Waiting for your card…</p><p class="mut sm">Finish the quiz on Phone 1, then scan it from here.</p><div class="sp"></div></div>`;
+  return `<div class="in">${top("camera 📷")}
+    <div class="vf"><div class="mini"><div class="fc"><div class="qr">${qr()}</div></div></div><div class="scanline"></div></div>
     <p class="mut sm c" style="text-align:center">${esc(B().firstName)} points their camera at ${esc(A().firstName)}'s card.</p>
-    <div class="sp"></div><button class="btn" data-act="scan">Scan ${esc(A().firstName)}'s card</button></div>`;
+    <div class="sp"></div><button class="btn" data-act="scan">Scan ${esc(A().firstName)}'s card 📸</button></div>`;
 }
-
-function consentScreen(other, side) {
-  return `<div class="in c"><div class="sp"></div>${av(other)}
+function consentScreen(other, k, side) {
+  return `<div class="in c"><div class="sp"></div>${av(other, k)}
     <p class="h">Reveal your Frequency with ${esc(other.firstName)}?</p>
-    <p class="mut sm">Nothing is shown unless you both say yes.</p><div class="sp"></div>
-    <button class="btn" data-act="yes" data-side="${side}">Reveal</button>
+    <p class="mut sm">Nothing is shown unless you both say yes 🤞</p><div class="sp"></div>
+    <button class="btn" data-act="yes" data-side="${side}">Reveal ✨</button>
     <button class="btn gh" data-act="no" data-side="${side}">Not now</button></div>`;
 }
-
-function waitScreen(other) {
-  return `<div class="in c"><div class="sp"></div>${av(other)}<p class="h wait">Waiting for ${esc(other.firstName)}…</p>
-    <p class="mut sm">The moment they tap Reveal, it appears on both phones.</p><div class="sp"></div></div>`;
+function waitScreen(other, k) {
+  return `<div class="in c"><div class="sp"></div>${av(other, k)}<p class="h wait">Waiting for ${esc(other.firstName)}…</p>
+    <p class="mut sm">The second they tap Reveal, it lands on both phones.</p><div class="sp"></div></div>`;
 }
-
 function closedScreen() {
-  return `<div class="in c"><div class="sp"></div><p class="h">Not this time.</p><p class="mut sm">No results were created.</p><div class="sp"></div>
+  return `<div class="in c"><div class="sp"></div><div style="font-size:60px">🙈</div><p class="h">Not this time.</p><p class="mut sm">No results were created. No hard feelings.</p><div class="sp"></div>
     <button class="btn sec" data-act="reset">Try again</button></div>`;
 }
 
-function disp(score) { return FQ.displayScore(score, S.exact); }
-
-function revealScreen(other, side, animate) {
+function revealScreen(other, k, side, animate) {
   const r = S.result, o = disp(r.overall), low = r.overallTier === "different";
-  const st = animate ? "st" : "";
   if (S.report[side]) {
-    return `<div class="in">${top("")}<button class="btn gh" style="text-align:left;padding:8px 0" data-act="back" data-side="${side}">← Back</button>
+    return `<div class="in">${top("")}<button class="btn gh" style="text-align:left;padding:4px 0;width:auto;align-self:flex-start" data-act="back" data-side="${side}">← Back</button>
       <p class="h">You &amp; ${esc(other.firstName)}</p>
-      <div class="card"><b>By area</b>${r.areas.map((a) => `<div style="padding:7px 0"><div class="mr" style="border:0;padding:0"><span>${esc(a.label)}</span><span class="mut">${esc(disp(a.score).text)}</span></div><div class="ab"><i style="width:${a.score}%"></i></div></div>`).join("")}</div>
-      <div class="card"><b>Where you align</b>${r.alignments.map((a) => `<div class="al"><i></i><span>${esc(a.text)}</span></div>`).join("")}</div>
-      ${r.differences.length ? `<div class="card"><b>Where you differ</b>${r.differences.map((d) => `<div class="al"><i class="o"></i><span>${esc(d.text)}</span></div>`).join("")}</div>` : ""}
-      <p class="mut sm">Frequency measures how answers line up, not who someone is.</p></div>`;
+      <div class="card"><div class="lbl">📊 By area</div>${r.areas.map((a) => { const [c, e] = AREA[a.area] || ["#ff4d8d", "•"]; return `<div style="padding:6px 0"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:14px"><span>${e} ${esc(a.label)}</span><span class="mut">${esc(disp(a.score).text)}</span></div><div class="ab"><i style="width:${a.score}%;background:${c}"></i></div></div>`; }).join("")}</div>
+      <div class="card" style="background:#c9f2ec"><div class="lbl">🤝 Where you align</div>${r.alignments.map((a) => `<div class="al"><span class="e" style="background:#fff">${(AREA[a.area] || [, "✨"])[1]}</span><span>${esc(a.text)}</span></div>`).join("")}</div>
+      ${r.differences.length ? `<div class="card" style="background:#ffe6c4"><div class="lbl">🌗 Where you differ</div>${r.differences.map((d) => `<div class="al"><span class="e" style="background:#fff">${(AREA[d.area] || [, "•"])[1]}</span><span>${esc(d.text)}</span></div>`).join("")}</div>` : ""}
+      <p class="mut sm">Frequency measures how answers line up, not who someone is. Treat it as a conversation starter, not a verdict.</p></div>`;
   }
+  const modes = r.modes.map((m, i) => `<div class="mode" style="background:${TINTS[(i * 2 + 1) % TINTS.length]}"><span class="me">${FQ.MODE_EMOJI[m.mode]}</span><span class="ml">${esc(m.label)}</span><span class="ms">${esc(disp(m.score).exact ? disp(m.score).text : TIER_EMOJI[m.tier])}</span></div>`).join("");
   return `<div class="in">${top("")}
-    <svg class="wave" viewBox="0 0 300 120" data-match="${r.overall}" data-anim="${animate ? 1 : 0}"><defs><linearGradient id="wg${side}" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient></defs><path stroke="url(#wg${side})"/><path stroke="#fff" stroke-opacity=".55"/></svg>
-    <div class="c" style="display:grid;justify-items:center">
-      <div class="mut sm">You &amp; ${esc(other.firstName)}</div>
-      ${o.exact ? `<div class="num" data-count="${r.overall}" data-anim="${animate ? 1 : 0}">${animate ? 0 : r.overall}%</div><div class="mut">${esc(FQ.TIER_LABELS[r.overallTier])}</div>` : `<div class="tier">${esc(o.text)}</div>`}
-      ${low ? `<div class="mut sm" style="margin-top:4px">Different wavelengths make for the best conversations.</div>` : ""}
+    <svg class="wave" viewBox="0 0 300 120" data-match="${r.overall}" data-anim="${animate ? 1 : 0}"><defs><linearGradient id="wg${side}" x1="0" x2="1"><stop offset="0" stop-color="#8338ec"/><stop offset=".5" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs><path stroke="url(#wg${side})"/><path stroke="#2ec4b6"/></svg>
+    <div class="hero">
+      <div class="you">You &amp; ${esc(other.firstName)}</div>
+      ${o.exact
+        ? `<div class="num" data-count="${r.overall}" data-anim="${animate ? 1 : 0}">${animate ? 0 : r.overall}%</div><div class="tierchip">${TIER_EMOJI[r.overallTier]} ${esc(FQ.TIER_LABELS[r.overallTier])}</div>`
+        : `<div style="font-size:54px;line-height:1.1">${TIER_EMOJI[r.overallTier]}</div><div class="tierbig">${esc(o.text)}</div>`}
+      ${low ? `<div class="mut sm" style="margin-top:6px">Different wavelengths make for the best conversations.</div>` : ""}
     </div>
-    <div class="${st}" style="display:grid;gap:10px">
-      ${r.alignments.length ? `<div class="card"><div class="mut sm">${low ? "Where you meet" : "Strongest alignment"}</div>${r.alignments.map((a) => `<div class="al"><i></i><span>${esc(a.text)}</span></div>`).join("")}</div>` : ""}
-      ${r.modes.length ? `<div class="card" style="padding:4px 14px">${r.modes.map((m) => `<div class="mr"><span>${esc(m.label)}</span><b>${esc(disp(m.score).text)}</b></div>`).join("")}</div>` : ""}
-      ${r.sharedInterests.length ? `<div class="pills">${r.sharedInterests.map((i) => `<span class="pill">${esc(i)}</span>`).join("")}</div>` : ""}
-      ${r.cosmic ? `<div class="card"><div class="mut sm">Written in the stars</div><b>${r.cosmic.signs.map(esc).join("  ✕  ")}</b><div class="mut" style="margin-top:4px">${esc(r.cosmic.text)}</div></div>` : ""}
-      ${r.starter ? `<div class="card"><div class="mut sm">Ask each other</div><div style="font-size:17px;line-height:1.35;margin-top:4px">“${esc(r.starter)}”</div></div>` : ""}
+    <div class="${animate ? "st" : ""}" style="display:grid;gap:11px">
+      ${r.alignments.length ? `<div class="card" style="background:#fff"><div class="lbl" style="color:var(--pink)">${low ? "🤝 Where you meet" : "💞 Strongest alignment"}</div>${r.alignments.map((a, i) => `<div class="al"><span class="e" style="background:${TINTS[i * 2 % TINTS.length]}">${(AREA[a.area] || [, "✨"])[1]}</span><span>${esc(a.text)}</span></div>`).join("")}</div>` : ""}
+      ${r.modes.length ? `<div class="modes">${modes}</div>` : ""}
+      ${r.sharedInterests.length ? `<div><div class="lbl">🎯 You're both into</div><div class="pills">${r.sharedInterests.map((x, i) => `<span class="pill" style="background:${TINTS[i % TINTS.length]}">${FQ.emojiForInterestLabel(x)} ${esc(x)}</span>`).join("")}</div></div>` : ""}
+      ${r.cosmic ? `<div class="card cosmic"><div class="lbl" style="color:#c9b8ff">🔮 Written in the stars</div><div class="signs">${r.cosmic.signs.map(esc).join(`<span class="x">✕</span>`)}</div><div class="t">${esc(r.cosmic.text)}</div></div>` : ""}
+      ${r.starter ? `<div class="card starter"><div class="lbl">💬 Ask each other</div><q>${esc(r.starter)}</q></div>` : ""}
       <div>${S.saved[side]
-        ? `<div style="display:grid;gap:8px"><button class="btn sec" data-act="report" data-side="${side}">Full report</button><div class="mut sm" style="text-align:center">Saved. Contact details are shared only if you both tap Stay connected.</div></div>`
-        : `<div style="display:flex;gap:8px"><button class="btn" data-act="save" data-side="${side}">Save</button><button class="btn sec" data-act="reset">Done</button></div>`}</div>
+        ? `<div style="display:grid;gap:8px"><button class="btn sec" data-act="report" data-side="${side}">📊 Full report</button><div class="mut sm" style="text-align:center">Saved! Contact details are shared only if you both tap Stay connected.</div></div>`
+        : `<div class="row"><button class="btn" data-act="save" data-side="${side}">Save 💾</button><button class="btn sec" data-act="reset">Done</button></div>`}</div>
     </div></div>`;
 }
 
+// ---------- quiz screens ----------
+function quizScreen() {
+  const steps = quizSteps(); Q.step = Math.min(Q.step, steps.length - 1);
+  const st = steps[Q.step], pct = (Q.step / (steps.length - 1)) * 100;
+  const head = `${top(`${Q.step + 1} / ${steps.length}`)}<div class="qtop"><div class="prog"><i style="width:${pct}%"></i></div></div>`;
+  const back = Q.step > 0 ? `<button class="btn gh" data-act="q-back">← Back</button>` : "";
+  const err = Q.err ? `<div class="err">${esc(Q.err)}</div>` : "";
+  if (st.k === "intro") {
+    const sign = FQ.SIGN_BY_VALUE[FQ.signFromBirthdate(Q.birthdate) || ""];
+    return `<div class="in">${head}<div style="font-size:52px" class="bounce">👋</div>
+      <p class="h">Let's make your card!</p><p class="mut sm" style="margin:0">How you think, what you're into, what you value, plus your sign. About 3 minutes.</p>
+      <label class="field">First name<input id="q-name" value="${esc(Q.name)}" autocomplete="given-name" placeholder="Your name"></label>
+      <label class="field">Birthday<input id="q-bd" type="date" value="${esc(Q.birthdate)}"></label>
+      <div class="sm" id="q-sign" style="min-height:20px">${sign ? `${sign.symbol} Ooh, a ${sign.label}. Noted.` : ""}</div>
+      ${err}<div class="sp"></div><button class="btn" data-act="q-start">Let's go 🚀</button></div>`;
+  }
+  if (st.k === "q") {
+    const q = st.q, [color, emoji] = AREA[q.area] || ["#ff4d8d", "✨"], v = Q.answers[q.id];
+    const tag = `<span class="area" style="background:${color};color:${q.area === "interests" ? "var(--ink)" : "#fff"}">${emoji} ${esc(q.area === "mind" ? "How you think" : q.area)}</span>`;
+    if (q.kind === "likert") {
+      return `<div class="in">${head}${tag}<p class="q">${esc(q.prompt)}</p>
+        <div class="lik">${[1, 2, 3, 4, 5].map((n) => `<button class="${v === n ? "on" : ""}" style="${v === n ? `background:${COLORS[n]}` : ""}" data-act="q-ans" data-id="${q.id}" data-v="${n}" aria-label="${n} of 5">${n}</button>`).join("")}</div>
+        <div class="scale"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div><div class="sp"></div>${back}</div>`;
+    }
+    if (q.kind === "choice") {
+      return `<div class="in">${head}${tag}<p class="q">${esc(q.prompt)}</p>
+        ${q.options.map((o) => `<button class="opt ${v === o.value ? "on" : ""}" data-act="q-ans" data-id="${q.id}" data-v="${esc(o.value)}">${esc(o.label)}</button>`).join("")}
+        <div class="sp"></div>${back}</div>`;
+    }
+    const sel = Array.isArray(v) ? v : [];
+    return `<div class="in">${head}${tag}<p class="q" style="font-size:22px">${esc(q.prompt)}</p>
+      <div class="chips">${q.options.map((o) => { const on = sel.includes(o.value); return `<button class="chip ${on ? "on" : ""}" ${!on && sel.length >= q.max ? "disabled" : ""} data-act="q-multi" data-id="${q.id}" data-v="${o.value}">${FQ.INTEREST_EMOJI[o.value] || ""} ${esc(o.label)}</button>`; }).join("")}</div>
+      <div class="sp"></div><button class="btn" data-act="q-next" ${sel.length < 3 ? "disabled" : ""}>${sel.length < 3 ? `Pick ${3 - sel.length} more` : `Next (${sel.length}/${q.max})`}</button>${back}</div>`;
+  }
+  if (st.k === "modes") {
+    return `<div class="in">${head}<p class="q">What are you open to?</p><p class="mut sm" style="margin:0">You're only compared on modes you both turn on.</p>
+      ${["romantic", "friendship", "professional"].map((m) => `<button class="opt ${Q.modes.includes(m) ? "on" : ""}" data-act="q-mode" data-v="${m}">${FQ.MODE_EMOJI[m]} ${FQ.MODE_LABELS[m]}</button>`).join("")}
+      <div class="sp"></div><button class="btn" data-act="q-next" ${Q.modes.length ? "" : "disabled"}>Next</button>${back}</div>`;
+  }
+  if (st.k === "romantic") {
+    const g = [["woman", "A woman"], ["man", "A man"], ["nonbinary", "Nonbinary"]];
+    return `<div class="in">${head}<span class="area" style="background:#ff5a5f;color:#fff">💘 Romantic</span><p class="q">About you</p>
+      <p class="mut sm" style="margin:0">Only decides whether Romantic shows up. It never changes a score.</p>
+      <div class="field">I am</div><div class="chips">${g.map(([v, l]) => `<button class="chip ${Q.gender === v ? "on" : ""}" data-act="q-gender" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="field">Into</div><div class="chips">${[["woman", "Women"], ["man", "Men"], ["nonbinary", "Nonbinary people"]].map(([v, l]) => `<button class="chip ${Q.interestedIn.includes(v) ? "on" : ""}" data-act="q-into" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="sp"></div><button class="btn" data-act="q-next" ${Q.gender && Q.interestedIn.length ? "" : "disabled"}>Next</button>${back}</div>`;
+  }
+  return `<div class="in c">${head}<div class="sp"></div><div style="font-size:72px" class="bounce">🎉</div>
+    <p class="h">Your card is ready, ${esc(Q.name)}!</p><p class="mut sm">Now let ${esc(B().firstName)} scan it on Phone 2 and see if you're on the same wave.</p>
+    <div class="sp"></div><button class="btn" data-act="q-finish">Show my card ✨</button>${back}</div>`;
+}
+
 function screenFor(side, animate) {
-  const me = side === "a" ? A() : B(), other = side === "a" ? B() : A();
-  const mine = side === "a" ? S.ca : S.cb;
+  const meK = side === "a" ? S.a : S.b, otherK = side === "a" ? S.b : S.a;
+  const other = person(otherK), mine = side === "a" ? S.ca : S.cb;
   let html;
-  if (S.phase === "revealed") html = revealScreen(other, side, animate);
+  if (side === "a" && youPending()) html = quizScreen();
+  else if (S.phase === "revealed") html = revealScreen(other, otherK, side, animate);
   else if (S.phase === "closed") html = closedScreen();
   else if (S.phase === "requested") {
-    html = mine ? waitScreen(other) : (side === "a" ? cardScreen() + `<div class="sheetbg"><div class="sheet"><div style="display:flex;gap:12px;align-items:center">${av(other)}<p class="h" style="font-size:20px">Reveal your Frequency with ${esc(other.firstName)}?</p></div><button class="btn" data-act="yes" data-side="a">Reveal</button><button class="btn sec" data-act="no" data-side="a">Not now</button></div></div>` : consentScreen(other, side));
+    html = mine ? waitScreen(other, otherK) : (side === "a"
+      ? cardScreen() + `<div class="sheetbg"><div class="sheet"><div style="display:flex;gap:12px;align-items:center">${av(other, otherK, true)}<p class="h" style="font-size:21px">Reveal your Frequency with ${esc(other.firstName)}?</p></div><button class="btn" data-act="yes" data-side="a">Reveal ✨</button><button class="btn sec" data-act="no" data-side="a">Not now</button></div></div>`
+      : consentScreen(other, otherK, side));
   } else html = side === "a" ? cardScreen() : cameraScreen();
   return `<div class="notch"></div>${html}`;
 }
 
 let last = { a: "", b: "" };
 function render(noAnim) {
-  $("laA").textContent = `Phone 1 · ${A().firstName}`;
-  $("laB").textContent = `Phone 2 · ${B().firstName}`;
+  $("laA").textContent = `📱 Phone 1 · ${A().firstName}`;
+  $("laB").textContent = `📷 Phone 2 · ${B().firstName}`;
   const animate = !noAnim && S.phase === "revealed" && !S._animated;
   for (const side of ["a", "b"]) {
     const html = screenFor(side, animate);
     if (html !== last[side]) { $("s" + side.toUpperCase()).innerHTML = html; last[side] = html; }
   }
-  if (animate) S._animated = true;
-  startWaves(); startCounts();
+  if (animate) { S._animated = true; if (S.result.overallTier !== "different") confetti(S.result.overall); }
+  startWaves(); startCounts(); bindQuizInputs();
   const c = $("clock");
-  if (S.phase === "revealed") c.innerHTML = `Scan to reveal: <b>${((S.t1 - S.t0) / 1000).toFixed(1)}s</b>`;
-  else if (S.phase === "requested") c.textContent = "Both people need to tap Reveal.";
-  else if (S.phase === "idle") c.textContent = `Start on Phone 2: scan ${A().firstName}'s card.`;
+  if (youPending()) c.textContent = "👆 Make your card on Phone 1 first.";
+  else if (S.phase === "revealed") c.innerHTML = `Scan to reveal: <b>${((S.t1 - S.t0) / 1000).toFixed(1)}s</b> ⚡`;
+  else if (S.phase === "requested") c.textContent = "Both people need to tap Reveal 👀";
+  else if (S.phase === "idle") c.textContent = `👉 Start on Phone 2: scan ${A().firstName}'s card.`;
   else c.textContent = "";
+}
+
+function bindQuizInputs() {
+  const n = $("q-name"), d = $("q-bd");
+  if (n && !n._b) { n._b = 1; n.addEventListener("input", () => { Q.name = n.value; saveQ(); }); }
+  if (d && !d._b) {
+    d._b = 1;
+    d.addEventListener("input", () => {
+      Q.birthdate = d.value; saveQ();
+      const s = FQ.SIGN_BY_VALUE[FQ.signFromBirthdate(Q.birthdate) || ""];
+      $("q-sign").textContent = s ? `${s.symbol} Ooh, a ${s.label}. Noted.` : "";
+    });
+  }
+}
+
+function confetti(score) {
+  const n = score >= 85 ? 90 : score >= 70 ? 60 : 35;
+  for (const id of ["sA", "sB"]) {
+    const box = document.createElement("div"); box.className = "confetti";
+    for (let i = 0; i < n; i++) {
+      const p = document.createElement("i");
+      p.style.cssText = `left:${Math.random() * 100}%;background:${COLORS[i % COLORS.length]};--x:${(Math.random() - .5) * 140}px;--r:${(Math.random() - .5) * 900}deg;--d:${1.6 + Math.random() * 1.4}s;--w:${Math.random() * .5}s;${i % 3 === 0 ? "border-radius:50%;width:10px;height:10px;" : ""}`;
+      box.appendChild(p);
+    }
+    $(id).appendChild(box);
+    setTimeout(() => box.remove(), 3800);
+  }
 }
 
 function act(e) {
   const t = e.target.closest("[data-act]"); if (!t) return;
-  const a = t.dataset.act, side = t.dataset.side;
+  const a = t.dataset.act, side = t.dataset.side, steps = quizSteps();
+  if (a.startsWith("q-")) {
+    Q.err = "";
+    if (a === "q-start") {
+      const age = ageOf(Q.birthdate);
+      if (!Q.name.trim()) Q.err = "What should we call you?";
+      else if (age === null) Q.err = "Add your birthday (that's where your sign comes from).";
+      else if (age < 18) Q.err = "Frequency is for adults 18 and over.";
+      else Q.step++;
+    }
+    if (a === "q-ans") { const q = FQ.QUESTIONS.find((x) => x.id === t.dataset.id); Q.answers[q.id] = q.kind === "likert" ? +t.dataset.v : t.dataset.v; saveQ(); last.a = ""; render(true); setTimeout(() => { Q.step++; saveQ(); render(true); }, 220); return; }
+    if (a === "q-multi") { const cur = Array.isArray(Q.answers[t.dataset.id]) ? Q.answers[t.dataset.id] : []; Q.answers[t.dataset.id] = cur.includes(t.dataset.v) ? cur.filter((x) => x !== t.dataset.v) : [...cur, t.dataset.v]; }
+    if (a === "q-next") Q.step++;
+    if (a === "q-back") Q.step = Math.max(0, Q.step - 1);
+    if (a === "q-mode") { const m = t.dataset.v; Q.modes = Q.modes.includes(m) ? Q.modes.filter((x) => x !== m) : [...Q.modes, m]; }
+    if (a === "q-gender") Q.gender = t.dataset.v;
+    if (a === "q-into") { const g = t.dataset.v; Q.interestedIn = Q.interestedIn.includes(g) ? Q.interestedIn.filter((x) => x !== g) : [...Q.interestedIn, g]; }
+    if (a === "q-finish") { Q.done = true; reset(); }
+    if (a === "q-edit") { Q.done = false; Q.step = 0; reset(); }
+    Q.step = Math.min(Q.step, steps.length - 1);
+    saveQ(); render(true);
+    if (a === "q-finish" && window.innerWidth <= 780) setTimeout(() => show("B"), 300);
+    return;
+  }
   if (a === "scan") { S.phase = "requested"; S.t0 = performance.now(); S.ca = false; S.cb = false; S._animated = false; }
   if (a === "yes") {
     if (side === "a") S.ca = true; else S.cb = true;
     if (S.ca && S.cb) { S.result = FQ.compare(A(), B(), S.a + ":" + S.b); S.phase = "revealed"; S.t1 = performance.now(); }
-    else if (window.innerWidth <= 760) setTimeout(() => show(side === "a" ? "B" : "A"), 350);
+    else if (window.innerWidth <= 780) setTimeout(() => show(side === "a" ? "B" : "A"), 350);
   }
   if (a === "no") S.phase = "closed";
   if (a === "reset") return reset();
@@ -273,7 +491,7 @@ function startWaves() {
     if (waves.has(svg)) continue;
     const match = +svg.dataset.match, anim = svg.dataset.anim === "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
     const [pa, pb] = svg.querySelectorAll("path"), t0 = performance.now(), fin = (1 - match / 100) * Math.PI;
-    const path = (ph, t) => { let d = ""; for (let x = 0; x <= 300; x += 5) d += (x ? "L" : "M") + x + " " + (60 + 34 * Math.sin(x / 22 + ph + t * 4)).toFixed(1); return d; };
+    const path = (ph, t) => { let d = ""; for (let x = 0; x <= 300; x += 5) d += (x ? "L" : "M") + x + " " + (60 + 36 * Math.sin(x / 22 + ph + t * 4)).toFixed(1); return d; };
     const frame = (now) => {
       if (!svg.isConnected) { waves.delete(svg); return; }
       const p = anim ? Math.min(1, (now - t0) / 1400) : 1, e = 1 - (1 - p) ** 3, t = now / 1000;
@@ -292,9 +510,8 @@ function startCounts() {
   }
 }
 
-
 render();
-if (window.innerWidth <= 760) show("B", true);
+if (window.innerWidth <= 780) show("B", true);
 }
 </script>
 </body>

@@ -37,12 +37,13 @@ export function Wave({ match, durationMs = 1400 }: { match: number; durationMs?:
     <svg className="wave" viewBox="0 0 300 120" aria-hidden>
       <defs>
         <linearGradient id="wg" x1="0" x2="1">
-          <stop offset="0" stopColor="#8b5cf6" />
-          <stop offset="1" stopColor="#ff6b8b" />
+          <stop offset="0" stopColor="#8338ec" />
+          <stop offset="0.5" stopColor="#ff4d8d" />
+          <stop offset="1" stopColor="#ff9f1c" />
         </linearGradient>
       </defs>
       <path ref={a} stroke="url(#wg)" />
-      <path ref={b} stroke="#ffffff" strokeOpacity="0.55" />
+      <path ref={b} stroke="#2ec4b6" />
     </svg>
   );
 }

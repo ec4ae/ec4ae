@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { api, ApiError } from "@/lib/supabase/browser";
-import { MODE_LABELS, type Mode } from "@/lib/engine/questions";
+import { MODE_LABELS, MODE_EMOJI, type Mode } from "@/lib/engine/questions";
 
 export default function SettingsPage() {
   const [modes, setModes] = useState<Mode[]>([]);
@@ -43,7 +43,7 @@ export default function SettingsPage() {
             const next = modes.includes(m) ? modes.filter((x) => x !== m) : [...modes, m];
             if (!next.length) return;
             setModes(next); save({ modes: next });
-          }}>{MODE_LABELS[m]}</button>
+          }}>{MODE_EMOJI[m]} {MODE_LABELS[m]}</button>
         ))}
       </div>
 

@@ -2,7 +2,8 @@
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { api, ApiError } from "@/lib/supabase/browser";
-import { QUESTIONS, MODE_LABELS, type Mode, type Question } from "@/lib/engine/questions";
+import { QUESTIONS, MODE_LABELS, MODE_EMOJI, INTEREST_EMOJI, AREA_LABELS, type Area, type Mode, type Question } from "@/lib/engine/questions";
+import { AREA_EMOJI } from "@/components/Reveal";
 import type { AnswerValue } from "@/lib/engine/score";
 import { SIGN_BY_VALUE, signFromBirthdate } from "@/lib/engine/zodiac";
 
@@ -12,6 +13,18 @@ type Step =
   | { kind: "modes" }
   | { kind: "romantic" }
   | { kind: "done" };
+
+const AREA_COLOR: Record<Area, string> = {
+  personality: "var(--pink)", mind: "var(--purple)", values: "var(--orange)", lifestyle: "var(--mint)",
+  ambition: "var(--blue)", relationship: "var(--red)", interests: "var(--yellow)", cosmic: "var(--navy)",
+};
+function AreaTag({ area }: { area: Area }) {
+  return (
+    <span className="area-tag" style={{ background: AREA_COLOR[area], color: area === "interests" ? "var(--ink)" : "#fff" }}>
+      {AREA_EMOJI[area]} {AREA_LABELS[area]}
+    </span>
+  );
+}
 
 const DRAFT_KEY = "frequency.assessment.draft";
 
@@ -101,22 +114,24 @@ function AssessInner() {
 
       {step.kind === "intro" && (
         <>
-          <h1>{editing ? "Update your frequency" : "Tune in once. Connect anywhere."}</h1>
+          <div style={{ fontSize: 52 }}>👋</div>
+          <h1>{editing ? "Update your frequency" : "Let's make your card!"}</h1>
           <p className="muted">About 5 minutes: how you think, what you're into, what you value, and your sign. Your answers stay private; people only ever see how you compare.</p>
           <label>First name<input value={name} onChange={(e) => setName(e.target.value)} autoComplete="given-name" /></label>
           <label>Birthday<input type="date" value={birthdate} onChange={(e) => setBirthdate(e.target.value)} /></label>
           {(() => {
             const sign = SIGN_BY_VALUE[signFromBirthdate(birthdate) ?? ""];
-            return sign ? <div className="muted small">{sign.symbol} So you're a {sign.label}. Noted.</div> : null;
+            return sign ? <div className="small">{sign.symbol} Ooh, a {sign.label}. Noted.</div> : null;
           })()}
           <div className="spacer" />
-          <button className="btn" disabled={!name.trim() || !birthdate} onClick={() => go(1)}>Start</button>
+          <button className="btn" disabled={!name.trim() || !birthdate} onClick={() => go(1)}>Let's go 🚀</button>
         </>
       )}
 
       {step.kind === "q" && step.q.kind === "likert" && (
         <>
           <div className="spacer" />
+          <AreaTag area={step.q.area} />
           <h1>{step.q.prompt}</h1>
           <div className="likert">
             {[1, 2, 3, 4, 5].map((v) => (
@@ -131,6 +146,7 @@ function AssessInner() {
 
       {step.kind === "q" && step.q.kind === "choice" && (
         <>
+          <AreaTag area={step.q.area} />
           <h1>{step.q.prompt}</h1>
           {step.q.options.map((o) => (
             <button key={o.value} className={`choice ${answers[step.q.id] === o.value ? "on" : ""}`} onClick={() => setAnswer(step.q.id, o.value, true)}>{o.label}</button>
@@ -145,18 +161,19 @@ function AssessInner() {
         const sel = (answers[q.id] as string[] | undefined) ?? [];
         return (
           <>
+            <AreaTag area={q.area} />
             <h1>{q.prompt}</h1>
             <div className="pills">
               {q.options.map((o) => {
                 const on = sel.includes(o.value);
                 return (
                   <button key={o.value} className={`chip ${on ? "on" : ""}`} disabled={!on && sel.length >= q.max}
-                    onClick={() => setAnswer(q.id, on ? sel.filter((x) => x !== o.value) : [...sel, o.value])}>{o.label}</button>
+                    onClick={() => setAnswer(q.id, on ? sel.filter((x) => x !== o.value) : [...sel, o.value])}>{INTEREST_EMOJI[o.value]} {o.label}</button>
                 );
               })}
             </div>
             <div className="spacer" />
-            <button className="btn" disabled={sel.length < 3} onClick={() => go(1)}>{sel.length < 3 ? `Pick ${3 - sel.length} more` : "Next"}</button>
+            <button className="btn" disabled={sel.length < 3} onClick={() => go(1)}>{sel.length < 3 ? `Pick ${3 - sel.length} more` : `Next (${sel.length}/${q.max})`}</button>
             <button className="btn ghost" onClick={() => go(-1)}>Back</button>
           </>
         );
@@ -168,7 +185,7 @@ function AssessInner() {
           <p className="muted">You're only ever compared on modes you both turn on. Change this anytime.</p>
           {(Object.keys(MODE_LABELS) as Mode[]).map((m) => (
             <button key={m} className={`choice ${modes.includes(m) ? "on" : ""}`}
-              onClick={() => setModes((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]))}>{MODE_LABELS[m]}</button>
+              onClick={() => setModes((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]))}>{MODE_EMOJI[m]} {MODE_LABELS[m]}</button>
           ))}
           <div className="spacer" />
           <button className="btn" disabled={!modes.length} onClick={() => go(1)}>Next</button>
@@ -205,11 +222,12 @@ function AssessInner() {
       {step.kind === "done" && (
         <>
           <div className="spacer" />
-          <h1>Your card is ready.</h1>
+          <div style={{ fontSize: 72 }}>🎉</div>
+          <h1>Your card is ready!</h1>
           <p className="muted">Next time you meet someone, open Frequency and let them scan. That's it.</p>
           {error && <p style={{ color: "var(--accent-2)" }}>{error}</p>}
           <div className="spacer" />
-          <button className="btn" disabled={saving} onClick={finish}>{saving ? "Saving…" : "See my card"}</button>
+          <button className="btn" disabled={saving} onClick={finish}>{saving ? "Saving…" : "Show my card ✨"}</button>
           <button className="btn ghost" onClick={() => go(-1)}>Back</button>
         </>
       )}

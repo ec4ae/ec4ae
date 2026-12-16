@@ -107,7 +107,7 @@ function ExchangeInner({ id }: { id: string }) {
         <>
           <h1>Reveal your Frequency with {name}?</h1>
           <div className="spacer" />
-          <button className="btn" onClick={() => consent(true)}>Reveal</button>
+          <button className="btn" onClick={() => consent(true)}>Reveal ✨</button>
           <button className="btn ghost" onClick={() => consent(false)}>Not now</button>
         </>
       )}
