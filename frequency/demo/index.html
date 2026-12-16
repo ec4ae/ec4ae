@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency prototype</title>
+<meta name="claude:search" content="A clickable prototype of Frequency, an app for instant in-person compatibility. Two simulated phones: one shows a rotating QR Frequency Card, the other scans it, both tap Reveal, and an animated compatibility reveal plays on both screens. Pick sample people to see high and low matches.">
+<style>
+:root{color-scheme:dark;--bg:#0b0a12;--s1:#15131f;--s2:#1f1c2d;--line:#2c2840;--ink:#f4f2fb;--mut:#a09bb8;--a:#8b5cf6;--b:#ff6b8b;--g:linear-gradient(120deg,var(--a),var(--b))}
+:root[data-theme=light]{--bg:#f3f1f8;--frame:#d9d4e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+:root[data-theme=light] body{color:#1b1726}
+button,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1100px;margin:0 auto;padding:24px 16px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:20px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--g)}
+header h1{font-size:34px;line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;max-width:620px}
+.lede{color:var(--mut);margin:8px 0 0;max-width:560px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.controls select{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.tog{background:var(--s1);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--g);border-color:transparent;color:#fff}
+.note{font-size:13px;color:var(--mut)}
+@media (max-width:600px){header h1{font-size:28px}.lede{font-size:15px}.controls label{flex:1 1 100%}}
+</style>
+<header>
+  <div>
+    <div class="brand"><span class="dot"></span>Frequency</div>
+    <h1>Scan, tap Reveal, see your frequency.</h1>
+    <p class="lede">Two phones, one in-person exchange. Phone 2 scans Phone 1's card, both people tap Reveal, and the result lands on both screens. Choose who's meeting to see a strong match or a low one.</p>
+  </div>
+  <div class="controls">
+    <label>Phone 1 (shows card)<select id="pa"></select></label>
+    <label>Phone 2 (scans)<select id="pb"></select></label>
+    <button class="tog" id="exact" aria-pressed="true">Exact %</button>
+    <button class="tog" id="reset">Start over</button>
+  </div>
+</header>
+<p class="note" style="max-width:1100px;margin:0 auto;padding:0 16px">Sample people with made-up answers. Scores come from the app's real scoring code.</p>
+
+<style>
+.stage{max-width:1100px;margin:0 auto;padding:16px 16px 8px}
+.phones{display:flex;gap:28px;justify-content:center;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;scrollbar-width:none}
+.phones::-webkit-scrollbar{display:none}
+.ph{flex:0 0 auto;scroll-snap-align:center;display:grid;gap:10px;justify-items:center}
+.ph-label{font-size:13px;color:var(--mut)}
+.frame{width:min(340px,86vw);height:680px;border-radius:46px;padding:12px;background:#000;box-shadow:0 0 0 2px #2a2738,0 30px 80px rgba(0,0,0,.45)}
+.scr{height:100%;border-radius:36px;background:#0b0a12;color:#f4f2fb;overflow:hidden auto;position:relative;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.in{min-height:100%;padding:44px 18px 22px;display:flex;flex-direction:column;gap:12px}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:3}
+.dots{display:none;justify-content:center;gap:8px}
+.dots button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.dots button span{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true] span{background:var(--b)}
+@media (max-width:760px){.phones{justify-content:flex-start}.dots{display:flex}}
+.clock{text-align:center;color:var(--mut);font-size:14px;min-height:22px}
+.clock b{color:var(--ink)}
+:root[data-theme=light] .clock b{color:#1b1726}
+</style>
+<section class="stage">
+  <div class="phones" id="phones">
+    <div class="ph" id="phA"><div class="ph-label" id="laA"></div><div class="frame"><div class="scr" id="sA"></div></div></div>
+    <div class="ph" id="phB"><div class="ph-label" id="laB"></div><div class="frame"><div class="scr" id="sB"></div></div></div>
+  </div>
+  <div class="dots"><button id="dA" aria-label="Show phone 1"><span></span></button><button id="dB" aria-label="Show phone 2"><span></span></button></div>
+  <p class="clock" id="clock"></p>
+</section>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#a09bb8}
+.top .brand{font-size:14px;color:#f4f2fb}
+.top .dot{width:9px;height:9px}
+.sp{flex:1}
+.btn{appearance:none;border:0;border-radius:999px;padding:14px 18px;font-weight:650;font-size:16px;background:var(--g);color:#fff;width:100%;cursor:pointer;min-height:48px}
+.btn:active{transform:scale(.98)}
+.btn.sec{background:#1f1c2d;color:#f4f2fb}
+.btn.gh{background:none;color:#a09bb8}
+.fc{border-radius:26px;padding:18px;background:radial-gradient(120% 90% at 0 0,#2a1d52 0,#15131f 55%);border:1px solid #2c2840;display:grid;gap:12px;justify-items:center}
+.fc .nm{font-size:21px;font-weight:700}
+.qr{background:#fff;padding:12px;border-radius:18px;width:220px;aspect-ratio:1}
+.qr svg{width:100%;height:100%;display:block}
+.bar{height:3px;width:100%;background:#1f1c2d;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);transition:width .25s linear}
+.mut{color:#a09bb8}.sm{font-size:13px}
+.av{width:60px;height:60px;border-radius:50%;background:var(--g);display:grid;place-items:center;font-weight:750;font-size:24px;color:#fff;flex:0 0 auto}
+.h{font-size:24px;line-height:1.15;font-weight:750;letter-spacing:-.01em;margin:0}
+.c{text-align:center;align-items:center}
+.vf{position:relative;border-radius:24px;overflow:hidden;background:#1a1726;aspect-ratio:3/4;display:grid;place-items:center}
+.vf .mini{width:62%;transform:rotate(-4deg);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.vf .mini .qr{width:100%}
+.vf:after{content:"";position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:18px;clip-path:polygon(0 0,22% 0,22% 4px,4px 4px,4px 22%,0 22%,0 78%,4px 78%,4px calc(100% - 4px),22% calc(100% - 4px),22% 100%,78% 100%,78% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 78%,100% 78%,100% 22%,calc(100% - 4px) 22%,calc(100% - 4px) 4px,78% 4px,78% 0,100% 0)}
+.sheetbg{position:absolute;inset:0;background:rgba(5,4,10,.62);display:flex;align-items:flex-end;z-index:2;animation:fade .2s}
+.sheet{width:100%;background:#15131f;border-radius:26px 26px 0 0;padding:22px 18px 24px;display:grid;gap:10px;animation:rise .25s}
+.wait{animation:pulse 1.4s ease-in-out infinite}
+.card{background:#15131f;border:1px solid #2c2840;border-radius:18px;padding:14px}
+.al{display:flex;gap:10px;align-items:flex-start;padding:4px 0;font-size:15px}
+.al i{flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--g)}
+.al i.o{background:none;border:1px solid #a09bb8}
+.mr{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2c2840;font-size:15px}
+.mr:last-child{border:0}.mr b{font-weight:650}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{padding:7px 11px;border-radius:999px;background:#1f1c2d;font-size:13px}
+.num{font-size:76px;font-weight:800;letter-spacing:-.04em;line-height:1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier{font-size:28px;font-weight:750;line-height:1.1;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wave{width:100%;height:96px}
+.wave path{fill:none;stroke-width:3;stroke-linecap:round}
+.st>*{opacity:0;animation:rise .5s ease forwards}
+.st>*:nth-child(1){animation-delay:1.4s}.st>*:nth-child(2){animation-delay:1.6s}.st>*:nth-child(3){animation-delay:1.8s}.st>*:nth-child(4){animation-delay:2s}.st>*:nth-child(5){animation-delay:2.2s}.st>*:nth-child(6){animation-delay:2.4s}
+.ab{height:6px;background:#1f1c2d;border-radius:6px;overflow:hidden;margin-top:6px}.ab i{display:block;height:100%;background:var(--g)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.st>*{opacity:1}}
+</style>
+
+<script>"use strict";var FQ=(()=>{var E=Object.defineProperty;var le=Object.getOwnPropertyDescriptor;var he=Object.getOwnPropertyNames;var ue=Object.prototype.hasOwnProperty;var ce=(t,o)=>{for(var i in o)E(t,i,{get:o[i],enumerable:!0})},me=(t,o,i,n)=>{if(o&&typeof o=="object"||typeof o=="function")for(let s of he(o))!ue.call(t,s)&&s!==i&&E(t,s,{get:()=>o[s],enumerable:!(n=le(o,s))||n.enumerable});return t};var de=t=>me(E({},"__esModule",{value:!0}),t);var xe={};ce(xe,{PERSONAS:()=>ne,TIER_LABELS:()=>D,compare:()=>te,displayScore:()=>oe});var I={personality:"Personality",values:"Values",lifestyle:"Lifestyle",ambition:"Ambitions",relationship:"Relationship outlook",interests:"Interests"},G={romantic:"Romantic",friendship:"Friendship",professional:"Professional"},g={openness:{area:"personality",weight:1,bothHigh:"You're both drawn to new ideas and experiences",bothLow:"You both value the tried and true",bothMid:"You balance curiosity with comfort the same way"},conscientiousness:{area:"personality",weight:1,bothHigh:"You're both organized and follow through",bothLow:"You both go with the flow",bothMid:"You share a relaxed-but-reliable style"},extraversion:{area:"personality",weight:1,bothHigh:"You both recharge around people",bothLow:"You both recharge with quiet time",bothMid:"You both enjoy people and solitude in equal measure"},agreeableness:{area:"personality",weight:1,bothHigh:"You're both warm and easygoing with others",bothLow:"You both say what you think",bothMid:"You both balance kindness with candor"},steadiness:{area:"personality",weight:1,bothHigh:"You both stay calm under pressure",bothLow:"You both feel things deeply",bothMid:"You handle stress in a similar way"},family:{area:"values",weight:1.3,bothHigh:"Family comes first for both of you",bothLow:"You both chart your own path",bothMid:"You give family a similar place in life"},adventure:{area:"values",weight:1,bothHigh:"You both chase adventure",bothLow:"You both value stability and roots",bothMid:"You both like adventure in measured doses"},growth:{area:"values",weight:1,bothHigh:"You're both committed to growing as people",bothLow:"You're both happy with who you are",bothMid:"You approach self-improvement the same way"},community:{area:"values",weight:1,bothHigh:"Giving back matters to you both",bothLow:"You both keep a close, small circle",bothMid:"You both value community without overcommitting"},faith:{area:"values",weight:1.2,sensitive:!0,bothHigh:"",bothLow:"",bothMid:""},social_energy:{area:"lifestyle",weight:1,bothHigh:"You both love a night out",bothLow:"You'd both choose a night in",bothMid:"You both mix nights out and nights in"},chronotype:{area:"lifestyle",weight:.7,bothHigh:"You're both night owls",bothLow:"You're both early risers",bothMid:"Your daily rhythms line up"},spontaneity:{area:"lifestyle",weight:.9,bothHigh:"You're both spontaneous",bothLow:"You both like a plan",bothMid:"You both plan loosely and leave room for surprises"},activity:{area:"lifestyle",weight:.8,bothHigh:"You both live an active life",bothLow:"You both prefer a slower pace",bothMid:"You keep a similar pace"},career_drive:{area:"ambition",weight:1.2,bothHigh:"You're both driven by big career goals",bothLow:"You both keep work in its place",bothMid:"You both want success and balance"},risk:{area:"ambition",weight:1,bothHigh:"You both take bold bets",bothLow:"You both play the long, steady game",bothMid:"You weigh risk the same way"},pro_goal:{area:"ambition",weight:1,bothHigh:"",bothLow:"",bothMid:""},commitment:{area:"relationship",weight:1.4,bothHigh:"You both want something serious",bothLow:"You're both keeping it light",bothMid:"You're both open to seeing where it goes"},kids:{area:"relationship",weight:1.4,sensitive:!0,bothHigh:"",bothLow:"",bothMid:""},affection:{area:"relationship",weight:.8,bothHigh:"You both show love openly",bothLow:"You both show love in quieter ways",bothMid:"You express affection in a similar way"},interests:{area:"interests",weight:1.2,bothHigh:"",bothLow:"",bothMid:""}},U=[{value:"music",label:"Live music"},{value:"cooking",label:"Cooking"},{value:"travel",label:"Travel"},{value:"fitness",label:"Fitness"},{value:"hiking",label:"Hiking"},{value:"film",label:"Film"},{value:"tv",label:"TV series"},{value:"reading",label:"Reading"},{value:"gaming",label:"Gaming"},{value:"art",label:"Art & design"},{value:"photography",label:"Photography"},{value:"tech",label:"Tech"},{value:"startups",label:"Startups"},{value:"investing",label:"Investing"},{value:"sports_watch",label:"Watching sports"},{value:"sports_play",label:"Playing sports"},{value:"food",label:"Restaurants & food"},{value:"coffee",label:"Coffee"},{value:"wine",label:"Wine & cocktails"},{value:"fashion",label:"Fashion"},{value:"dance",label:"Dancing"},{value:"yoga",label:"Yoga & mindfulness"},{value:"podcasts",label:"Podcasts"},{value:"comedy",label:"Comedy"},{value:"volunteering",label:"Volunteering"},{value:"pets",label:"Pets"},{value:"outdoors",label:"Beach & outdoors"},{value:"writing",label:"Writing"}],v=Object.fromEntries(U.map(t=>[t.value,t.label])),T={music:"What's the best show either of you has ever been to?",cooking:"What's the one dish you'd each cook to impress someone?",travel:"Where's the next place you each want to go, and why?",fitness:"What's your workout of choice right now?",hiking:"What's the best trail you've each done?",film:"What movie could you each watch on repeat?",tv:"What show are you each into right now?",reading:"What's the last book that really stuck with you?",gaming:"What game have you each sunk the most hours into?",art:"Whose work has inspired you most lately?",photography:"What's the best photo either of you has taken?",tech:"What's a piece of tech you each can't live without?",startups:"If you each had to start a company tomorrow, what would it be?",investing:"What's the best lesson you've learned about money?",sports_watch:"Who are you each rooting for this season?",sports_play:"What sport did you each play growing up?",food:"What's your go-to spot when someone asks for a recommendation?",coffee:"What's your order, and where's the best cup around here?",wine:"What's your signature drink?",fashion:"What's one piece you'd never part with?",dance:"Where's the best place you've ever danced?",yoga:"What helps each of you reset after a long week?",podcasts:"What podcast would you each recommend first?",comedy:"Who's the funniest comedian you've seen live?",volunteering:"What cause matters most to each of you?",pets:"Show each other your pet's best photo.",outdoors:"Beach or mountains, and where exactly?",writing:"What are you each writing right now?"},a=(t,o,i,n,s,d,l={})=>({kind:"likert",id:t,area:o,dimension:i,prompt:n,low:s,high:d,core:l.core??!0,reverse:l.reverse,modeOnly:l.modeOnly}),f=[a("p1","personality","openness","I'm always looking for new experiences.","Not me","Very me"),a("p2","personality","openness","I prefer familiar routines to trying new things.","Not me","Very me",{reverse:!0}),a("p3","personality","conscientiousness","I finish what I start, on time.","Not me","Very me"),a("p4","personality","conscientiousness","My space is usually a bit chaotic.","Not me","Very me",{reverse:!0}),a("p5","personality","extraversion","Being around people energizes me.","Not me","Very me"),a("p6","personality","extraversion","After a party, I need quiet time to recover.","Not me","Very me",{reverse:!0}),a("p7","personality","agreeableness","I go out of my way to keep the peace.","Not me","Very me"),a("p8","personality","agreeableness","I'd rather be honest than polite.","Not me","Very me",{reverse:!0}),a("p9","personality","steadiness","I stay calm when things go wrong.","Not me","Very me"),a("p10","personality","steadiness","Small setbacks can ruin my day.","Not me","Very me",{reverse:!0}),a("v1","values","family","How central is family to your life?","Not central","Everything"),a("v2","values","adventure","Adventure or stability?","Stability","Adventure"),a("v3","values","growth","How much do you invest in personal growth?","Very little","Constantly"),a("v4","values","community","How important is giving back to your community?","Not very","Essential"),a("v5","values","faith","How important is faith or spirituality to you?","Not at all","Very"),a("l1","lifestyle","social_energy","Friday night: in or out?","In, always","Out, always"),a("l2","lifestyle","chronotype","Early bird or night owl?","Early bird","Night owl"),a("l3","lifestyle","spontaneity","Plans or spontaneity?","Plans","Spontaneity"),a("l4","lifestyle","activity","How active is your typical week?","Very chill","Always moving"),a("a1","ambition","career_drive","How driven are you by career goals?","Work to live","Live to build"),a("a2","ambition","risk","When it comes to big decisions, you\u2026","Play it safe","Take the leap"),{kind:"multi",id:"i1",area:"interests",dimension:"interests",prompt:"Pick up to 8 things you love.",options:[...U],max:8,core:!0},{kind:"choice",id:"pro1",area:"ambition",dimension:"pro_goal",modeOnly:"professional",core:!1,prompt:"Professionally, you're mostly looking for\u2026",options:[{value:"cofounder",label:"A co-founder"},{value:"mentor",label:"A mentor"},{value:"mentee",label:"Someone to mentor"},{value:"hiring",label:"People to hire"},{value:"job",label:"My next role"},{value:"clients",label:"Clients"},{value:"network",label:"Just networking"}]},a("r1","relationship","commitment","What are you looking for?","Something casual","Something serious",{modeOnly:"romantic",core:!1}),a("r2","relationship","affection","How do you show affection?","Quietly","Openly",{modeOnly:"romantic",core:!1}),{kind:"choice",id:"r3",area:"relationship",dimension:"kids",modeOnly:"romantic",core:!1,prompt:"Do you want kids someday?",options:[{value:"yes",label:"Yes"},{value:"open",label:"Open to it"},{value:"no",label:"No"},{value:"have",label:"I have kids"}]}],ge=Object.fromEntries(f.map(t=>[t.id,t])),P={cofounder:["cofounder"],mentor:["mentee"],mentee:["mentor"],hiring:["job"],job:["hiring"],clients:["network","hiring"],network:["network","clients","cofounder","mentor","mentee","hiring","job"]};var fe="1.0.0",D={same:"Same frequency",strong:"Strong signal",good:"Good signal",tuning:"Worth tuning in",different:"Different frequencies"},ee=40,pe=t=>Math.max(0,Math.min(1,t));function W(t){return Math.round(pe((t-.3)/.6)*100)}function N(t){return t>=85?"same":t>=70?"strong":t>=55?"good":t>=ee?"tuning":"different"}function ye(t){let o=2166136261;for(let i=0;i<t.length;i++)o^=t.charCodeAt(i),o=Math.imul(o,16777619);return o>>>0}function w(t){let o=t.reduce((i,n)=>i+n.weight,0);return o===0?null:t.reduce((i,n)=>i+n.value*n.weight,0)/o}function X(t){let o={};for(let i of f){if(i.kind!=="likert")continue;let n=t.answers[i.id];if(typeof n!="number"||n<1||n>5)continue;let s=i.reverse?6-n:n;o[i.dimension]??={s:0,n:0},o[i.dimension].s+=s,o[i.dimension].n+=1}return Object.fromEntries(Object.entries(o).map(([i,{s:n,n:s}])=>[i,n/s]))}function $(t){let o=f.filter(n=>n.core);return o.filter(n=>{let s=t.answers[n.id];return Array.isArray(s)?s.length>0:s!=null&&s!==""}).length/o.length}function z(t){let o=t.answers.i1;return Array.isArray(o)?o:[]}var be={yes:{yes:1,open:.7,no:0,have:.7},open:{yes:.7,open:.85,no:.6,have:.8},no:{yes:0,open:.6,no:1,have:.5},have:{yes:.7,open:.8,no:.5,have:.9}},J={"cofounder|cofounder":"You're both looking for a co-founder","mentee|mentor":"One of you wants to mentor; the other is looking for a mentor","hiring|job":"One of you is hiring; the other is looking for a next role","clients|network":"One of you is looking for clients; the other is out to network","clients|hiring":"One of you is looking for clients; the other is hiring","network|network":"You're both here to grow your network"},K={openness:"One of you loves the new; the other loves the familiar",conscientiousness:"One of you plans everything; the other improvises",extraversion:"One of you recharges with people; the other with quiet",agreeableness:"One of you keeps the peace; the other speaks their mind",steadiness:"You handle stress in very different ways",family:"Family plays a different role in each of your lives",adventure:"One of you craves adventure; the other values stability",growth:"You approach personal growth differently",community:"You give your time to community differently",social_energy:"One of you goes out; the other stays in",chronotype:"One of you is up early; the other stays up late",spontaneity:"One of you plans; the other is spontaneous",activity:"You live at different paces",career_drive:"Work means something different to each of you",risk:"One of you takes the leap; the other plays it safe",commitment:"You're looking for different things right now",affection:"You show affection in different ways"},Z={openness:"What's the most out-of-character thing you've each done?",extraversion:"What does a perfect Saturday look like for each of you?",adventure:"What's the biggest risk you've each taken that paid off?",social_energy:"What's the best night you've each had, in or out?",chronotype:"What are you each doing at 7am and at midnight?",spontaneity:"What's the best unplanned thing that's happened to you?",career_drive:"What would you each do if money didn't matter?",risk:"What's a bet you'd each make on the future?"},ve="What's something you've each been excited about lately?";function we(t,o){let i=t.romantic,n=o.romantic;if(!i||!n)return!1;let s=(d,l)=>d.interestedIn.includes(l.gender)&&l.age>=d.ageMin&&l.age<=d.ageMax;return i.age>=18&&n.age>=18&&s(i,n)&&s(n,i)}function ke(t,o){return["romantic","friendship","professional"].filter(n=>t.modes.includes(n)&&o.modes.includes(n)&&(n!=="romantic"||we(t,o)))}function te(t,o,i){let n=ke(t,o),s=X(t),d=X(o),l=[];for(let[e,r]of Object.entries(g)){if(s[e]===void 0||d[e]===void 0)continue;let h=f.find(c=>c.dimension===e);if(h?.modeOnly&&!n.includes(h.modeOnly))continue;let m=1-Math.abs(s[e]-d[e])/4;l.push({dimension:e,area:r.area,sim:m,weight:r.weight,posA:s[e],posB:d[e]})}let H=t.answers.r3,V=o.answers.r3,B=!1;if(n.includes("romantic")&&typeof H=="string"&&typeof V=="string"){let e=be[H]?.[V]??.5;B=e===0,l.push({dimension:"kids",area:"relationship",sim:e,weight:g.kids.weight})}let x=null,A=t.answers.pro1,M=o.answers.pro1;if(n.includes("professional")&&typeof A=="string"&&typeof M=="string"){let e=P[A]?.includes(M)||P[M]?.includes(A);l.push({dimension:"pro_goal",area:"ambition",sim:e?1:.35,weight:g.pro_goal.weight}),e&&(x=[A,M].sort().join("|"))}let S=z(t),_=z(o),p=S.filter(e=>_.includes(e)).sort((e,r)=>(v[e]??e).localeCompare(v[r]??r)),C=null;if(S.length&&_.length){let e=2*p.length/(S.length+_.length);C=Math.sqrt(e),l.push({dimension:"interests",area:"interests",sim:C,weight:g.interests.weight})}let u={};for(let e of Object.keys(I)){let r=l.filter(m=>m.area===e&&m.dimension!=="pro_goal").map(m=>({value:m.sim,weight:m.weight})),h=w(r);h!==null&&(u[e]=h)}let ie=w([["personality",1],["values",1.3],["lifestyle",.9],["ambition",.8],["interests",.8]].filter(([e])=>u[e]!==void 0).map(([e,r])=>({value:u[e],weight:r})))??0,F=W(ie),y=e=>l.find(r=>r.dimension===e)?.sim,R=e=>w(e.filter(([r])=>r!==void 0).map(([r,h])=>({value:r,weight:h})))??0,re=n.map(e=>{let r=0;if(e==="friendship")r=R([[u.interests,.4],[u.lifestyle,.35],[u.personality,.25]]);else if(e==="professional"){let m=w([y("conscientiousness"),y("spontaneity")].filter(c=>c!==void 0).map(c=>({value:c,weight:1})));r=R([[w([y("career_drive"),y("risk")].filter(c=>c!==void 0).map(c=>({value:c,weight:1})))??void 0,.35],[y("pro_goal"),.3],[m??void 0,.2],[y("growth"),.15]])}else r=R([[u.relationship,.35],[u.values,.3],[u.lifestyle,.2],[u.personality,.15]]);let h=W(r);return e==="romantic"&&B&&(h=Math.min(h,45)),{mode:e,label:G[e],score:h,tier:N(h)}}),b=[];for(let e of l){let r=g[e.dimension];if(r.sensitive)continue;if(e.dimension==="interests"){if(p.length>=2){let j=p.slice(0,2).map(q=>(v[q]??q).toLowerCase());b.push({dimension:"interests",area:"interests",text:`You share a love of ${j[0]} and ${j[1]}`,strength:.75+.05*Math.min(p.length,5)})}continue}if(e.dimension==="pro_goal"){x&&J[x]&&b.push({dimension:"pro_goal",area:"ambition",text:J[x],strength:.95});continue}if(e.posA===void 0||e.posB===void 0||e.sim<.75)continue;let h=(e.posA+e.posB)/2,m=Math.abs(h-3)/2,c=h>=3.75?r.bothHigh:h<=2.25?r.bothLow:r.bothMid;c&&b.push({dimension:e.dimension,area:e.area,text:c,strength:e.sim*(.6+.4*m)*Math.min(e.weight,1.3)})}b.sort((e,r)=>r.strength-e.strength||e.dimension.localeCompare(r.dimension));let Y=[];for(let e of b)if(!(Y.filter(r=>r.area===e.area).length>=2)&&(Y.push({...e,strength:Math.round(e.strength*100)/100}),Y.length===3))break;let Q=l.filter(e=>!g[e.dimension].sensitive&&K[e.dimension]&&e.sim<=.5).sort((e,r)=>e.sim-r.sim||e.dimension.localeCompare(r.dimension)).slice(0,3).map(e=>({dimension:e.dimension,area:e.area,text:K[e.dimension]})),se=ye(i),O=null,L=p.filter(e=>T[e]);if(L.length)O=T[L[se%L.length]];else{let e=Q.find(r=>Z[r.dimension]);O=e?Z[e.dimension]:ve}let ae=Object.keys(u).map(e=>({area:e,label:I[e],score:W(u[e])}));return{engineVersion:fe,overall:F,overallTier:N(F),modes:re,alignments:Y,sharedInterests:p.slice(0,5).map(e=>v[e]??e),starter:O,areas:ae,differences:Q,lowConfidence:Math.min($(t),$(o))<.8}}function oe(t,o){return t<ee||!o?{text:D[N(t)],exact:!1}:{text:`${t}%`,exact:!0}}function k(t,o,i){let n={};for(let s of f)s.kind==="likert"&&o[s.dimension]!==void 0&&(n[s.id]=s.reverse?6-o[s.dimension]:o[s.dimension]);return n.i1=i.interests,i.pro&&(n.pro1=i.pro),i.kids&&(n.r3=i.kids),{firstName:t,modes:i.modes??["friendship"],answers:n,romantic:i.romantic??null}}var ne={ava:{tagline:"Founder, always out, loves travel",...k("Ava",{openness:5,conscientiousness:4,extraversion:5,agreeableness:3,steadiness:4,family:4,adventure:5,growth:5,community:3,faith:2,social_energy:5,chronotype:4,spontaneity:4,activity:4,career_drive:5,risk:5,commitment:4,affection:4},{interests:["travel","music","startups","food","fitness","coffee"],pro:"cofounder",kids:"open",modes:["romantic","friendship","professional"],romantic:{gender:"woman",interestedIn:["man"],age:31,ageMin:27,ageMax:40}})},ben:{tagline:"Product designer, weekend hiker",...k("Ben",{openness:5,conscientiousness:4,extraversion:4,agreeableness:4,steadiness:4,family:4,adventure:5,growth:4,community:3,faith:2,social_energy:4,chronotype:4,spontaneity:4,activity:5,career_drive:4,risk:4,commitment:4,affection:5},{interests:["travel","hiking","music","art","coffee","startups"],pro:"cofounder",kids:"yes",modes:["romantic","friendship","professional"],romantic:{gender:"man",interestedIn:["woman"],age:33,ageMin:26,ageMax:38}})},maya:{tagline:"Librarian, homebody, cat person",...k("Maya",{openness:2,conscientiousness:5,extraversion:1,agreeableness:5,steadiness:2,family:5,adventure:1,growth:3,community:5,faith:5,social_energy:1,chronotype:1,spontaneity:1,activity:2,career_drive:2,risk:1,commitment:5,affection:2},{interests:["reading","yoga","pets","writing","volunteering"],kids:"yes",modes:["friendship"]})},leo:{tagline:"Startup mentor, golf and wine",...k("Leo",{openness:3,conscientiousness:5,extraversion:3,agreeableness:4,steadiness:5,family:5,adventure:3,growth:4,community:4,faith:3,social_energy:3,chronotype:2,spontaneity:2,activity:3,career_drive:4,risk:3},{interests:["startups","investing","wine","sports_play","food","podcasts"],pro:"mentor",modes:["friendship","professional"]})},sam:{tagline:"Night-owl musician, comedy fan",...k("Sam",{openness:5,conscientiousness:2,extraversion:4,agreeableness:3,steadiness:3,family:3,adventure:4,growth:3,community:2,faith:1,social_energy:5,chronotype:5,spontaneity:5,activity:3,career_drive:2,risk:4,commitment:2,affection:4},{interests:["music","comedy","film","gaming","food","dance"],pro:"network",modes:["friendship","romantic","professional"],romantic:{gender:"nonbinary",interestedIn:["woman","man","nonbinary"],age:28,ageMin:24,ageMax:36}})}};return de(xe);})();
+</script>
+<script>const QRS=["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h29v29H0z\"/><path stroke=\"#0b0a12\" d=\"M0 0.5h7m1 0h1m1 0h1m1 0h4m2 0h3m1 0h7M0 1.5h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h1m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m3 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m3 0h2m1 0h1m1 0h5m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m6 0h4m1 0h1M0 8.5h1m1 0h2m1 0h3m5 0h1m1 0h6m1 0h1m2 0h1m1 0h2M0 9.5h2m1 0h1m1 0h1m2 0h2m2 0h4m2 0h3m1 0h3m3 0h1M3 10.5h1m2 0h1m2 0h2m1 0h2m3 0h1m2 0h2m4 0h2M1 11.5h2m1 0h2m1 0h1m4 0h1m2 0h2m1 0h2m1 0h2m5 0h1M3 12.5h2m1 0h1m2 0h1m4 0h5m1 0h1m2 0h1m1 0h2M2 13.5h1m1 0h2m5 0h1m2 0h2m1 0h3m2 0h1m3 0h3M0 14.5h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h8m2 0h3M1 15.5h4m3 0h1m1 0h1m1 0h1m1 0h1m8 0h2m2 0h1M0 16.5h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1M1 17.5h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h2m4 0h1m2 0h1m1 0h3M0 18.5h1m3 0h1m1 0h2m1 0h2m1 0h6m4 0h1m3 0h1M2 19.5h2m5 0h1m3 0h2m2 0h1m1 0h1m2 0h2m2 0h1M1 20.5h1m1 0h7m1 0h4m2 0h1m2 0h7M8 21.5h1m1 0h3m7 0h1m3 0h5M0 22.5h7m1 0h5m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h1m2 0h1m1 0h2m3 0h3m3 0h2M0 24.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m1 0h1m2 0h5m1 0h2M0 25.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h3m1 0h3m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m4 0h1m3 0h1m1 0h2m2 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m5 0h1m1 0h2m3 0h3m3 0h1m1 0h1M0 28.5h7m1 0h2m1 0h6m2 0h4m4 0h1\"/></svg>\n","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h29v29H0z\"/><path stroke=\"#0b0a12\" d=\"M0 0.5h7m1 0h3m2 0h3m2 0h3m1 0h7M0 1.5h1m5 0h1m1 0h4m1 0h1m2 0h1m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h3m1 0h1m1 0h5m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m1 0h2m2 0h4m1 0h1M0 8.5h1m1 0h2m1 0h3m1 0h1m3 0h1m1 0h6m1 0h1m2 0h1m1 0h2M1 9.5h1m1 0h3m1 0h5m1 0h3m2 0h3m1 0h3m3 0h1M1 10.5h1m1 0h1m1 0h2m2 0h2m1 0h2m6 0h2m4 0h2M1 11.5h2m4 0h1m3 0h2m2 0h1m2 0h2m1 0h2m5 0h1M0 12.5h2m1 0h1m2 0h2m1 0h3m2 0h5m1 0h1m2 0h1m1 0h2M0 13.5h3m4 0h4m1 0h1m1 0h2m1 0h3m2 0h1m3 0h3M1 14.5h4m1 0h3m1 0h1m1 0h2m4 0h6m2 0h3M1 15.5h1m6 0h2m4 0h3m1 0h1m4 0h2m2 0h1M3 16.5h2m1 0h3m1 0h1m1 0h1m1 0h1m5 0h2m1 0h3m1 0h1M3 17.5h1m5 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3M0 18.5h1m5 0h4m2 0h4m2 0h1m3 0h1m3 0h1M3 19.5h3m1 0h8m2 0h3m2 0h2m2 0h1M1 20.5h2m1 0h3m4 0h1m1 0h2m2 0h2m1 0h7M8 21.5h1m1 0h1m7 0h1m1 0h1m3 0h5M0 22.5h7m1 0h4m2 0h1m2 0h4m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m2 0h3m3 0h2m3 0h2M0 24.5h1m1 0h3m1 0h1m2 0h4m2 0h1m1 0h2m1 0h5m1 0h2M0 25.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m1 0h4m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h4m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m3 0h1m1 0h1m2 0h4m3 0h1m1 0h1M0 28.5h7m1 0h2m5 0h2m2 0h4m4 0h1\"/></svg>\n","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 29 29\" shape-rendering=\"crispEdges\"><path fill=\"#ffffff\" d=\"M0 0h29v29H0z\"/><path stroke=\"#0b0a12\" d=\"M0 0.5h7m1 0h1m1 0h1m1 0h4m2 0h3m1 0h7M0 1.5h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m5 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m9 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h5m2 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h1m3 0h4m1 0h1M0 8.5h1m1 0h2m1 0h3m1 0h1m2 0h2m1 0h3m1 0h2m1 0h1m2 0h1m1 0h2M0 9.5h1m1 0h1m1 0h2m2 0h3m1 0h4m1 0h1m1 0h2m1 0h3m3 0h1M0 10.5h3m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h2m4 0h2M0 11.5h4m1 0h1m2 0h1m2 0h2m2 0h2m1 0h2m1 0h2m5 0h1M0 12.5h1m4 0h2m3 0h1m3 0h4m2 0h1m2 0h1m1 0h2M0 13.5h1m2 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m2 0h1m3 0h3M0 14.5h2m4 0h1m3 0h1m2 0h1m3 0h1m1 0h5m2 0h3M0 15.5h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m4 0h2m2 0h1M1 16.5h3m1 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1M3 17.5h3m2 0h1m3 0h1m1 0h3m3 0h1m2 0h1m1 0h3M0 18.5h1m4 0h5m3 0h3m6 0h1m3 0h1M4 19.5h1m2 0h1m5 0h2m1 0h4m2 0h2m2 0h1M1 20.5h1m1 0h4m2 0h3m1 0h2m1 0h2m2 0h7M8 21.5h1m1 0h3m3 0h1m3 0h1m3 0h5M0 22.5h7m1 0h2m4 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h2m2 0h4m3 0h2m3 0h2M0 24.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h4m1 0h5m1 0h2M0 25.5h1m1 0h3m1 0h1m1 0h2m5 0h1m1 0h5m2 0h2m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h2m1 0h1m7 0h2m2 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h2m3 0h2m2 0h4m3 0h1m1 0h1M0 28.5h7m1 0h4m2 0h1m3 0h5m4 0h1\"/></svg>\n"];</script>
+<script>
+{
+const P = FQ.PERSONAS, keys = Object.keys(P);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const S = { a: "ava", b: "ben", exact: true, phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false }, qi: 0, qt: Date.now() };
+
+for (const [sel, v] of [[$("pa"), S.a], [$("pb"), S.b]]) {
+  sel.innerHTML = keys.map((k) => `<option value="${k}">${esc(P[k].firstName)}: ${esc(P[k].tagline)}</option>`).join("");
+  sel.value = v;
+}
+$("pa").onchange = (e) => { S.a = e.target.value; if (S.a === S.b) { S.b = keys.find((k) => k !== S.a); $("pb").value = S.b; } reset(); };
+$("pb").onchange = (e) => { S.b = e.target.value; if (S.a === S.b) { S.a = keys.find((k) => k !== S.b); $("pa").value = S.a; } reset(); };
+$("exact").onclick = () => { S.exact = !S.exact; $("exact").setAttribute("aria-pressed", S.exact); render(true); };
+$("reset").onclick = () => reset();
+$("dA").onclick = () => show("A"); $("dB").onclick = () => show("B");
+$("phones").addEventListener("scroll", () => {
+  const el = $("phones"); const onB = el.scrollLeft > el.scrollWidth / 4;
+  $("dA").setAttribute("aria-current", !onB); $("dB").setAttribute("aria-current", onB);
+});
+
+function show(w, instant) {
+  const el = $("phones"), t = $("ph" + w);
+  el.scrollTo({ left: t.offsetLeft - el.offsetLeft - (el.clientWidth - t.clientWidth) / 2, behavior: instant ? "auto" : "smooth" });
+}
+function reset() { Object.assign(S, { phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false } }); render(); }
+
+const A = () => P[S.a], B = () => P[S.b];
+const top = (who) => `<div class="top"><span class="brand"><span class="dot"></span>Frequency</span><span>${who}</span></div>`;
+const av = (p) => `<div class="av">${esc(p.firstName[0])}</div>`;
+const qr = (i) => QRS[i % QRS.length];
+
+function cardScreen() {
+  const left = Math.max(0, 1 - (Date.now() - S.qt) / 30000);
+  return `<div class="in">${top("")}<div class="sp"></div>
+    <div class="fc"><div class="nm">${esc(A().firstName)}</div><div class="qr">${qr(S.qi)}</div>
+    <div class="bar"><i id="qbar" style="width:${left * 100}%"></i></div><div class="mut sm">Code refreshes every 30 seconds</div></div>
+    <div class="sp"></div></div>`;
+}
+
+function cameraScreen() {
+  return `<div class="in">${top("Camera")}
+    <div class="vf"><div class="mini"><div class="fc" style="padding:12px"><div class="qr">${qr(S.qi)}</div></div></div></div>
+    <p class="mut sm c" style="text-align:center">${esc(B().firstName)} points their camera at ${esc(A().firstName)}'s card.</p>
+    <div class="sp"></div><button class="btn" data-act="scan">Scan ${esc(A().firstName)}'s card</button></div>`;
+}
+
+function consentScreen(other, side) {
+  return `<div class="in c"><div class="sp"></div>${av(other)}
+    <p class="h">Reveal your Frequency with ${esc(other.firstName)}?</p>
+    <p class="mut sm">Nothing is shown unless you both say yes.</p><div class="sp"></div>
+    <button class="btn" data-act="yes" data-side="${side}">Reveal</button>
+    <button class="btn gh" data-act="no" data-side="${side}">Not now</button></div>`;
+}
+
+function waitScreen(other) {
+  return `<div class="in c"><div class="sp"></div>${av(other)}<p class="h wait">Waiting for ${esc(other.firstName)}…</p>
+    <p class="mut sm">The moment they tap Reveal, it appears on both phones.</p><div class="sp"></div></div>`;
+}
+
+function closedScreen() {
+  return `<div class="in c"><div class="sp"></div><p class="h">Not this time.</p><p class="mut sm">No results were created.</p><div class="sp"></div>
+    <button class="btn sec" data-act="reset">Try again</button></div>`;
+}
+
+function disp(score) { return FQ.displayScore(score, S.exact); }
+
+function revealScreen(other, side, animate) {
+  const r = S.result, o = disp(r.overall), low = r.overallTier === "different";
+  const st = animate ? "st" : "";
+  if (S.report[side]) {
+    return `<div class="in">${top("")}<button class="btn gh" style="text-align:left;padding:8px 0" data-act="back" data-side="${side}">← Back</button>
+      <p class="h">You &amp; ${esc(other.firstName)}</p>
+      <div class="card"><b>By area</b>${r.areas.map((a) => `<div style="padding:7px 0"><div class="mr" style="border:0;padding:0"><span>${esc(a.label)}</span><span class="mut">${esc(disp(a.score).text)}</span></div><div class="ab"><i style="width:${a.score}%"></i></div></div>`).join("")}</div>
+      <div class="card"><b>Where you align</b>${r.alignments.map((a) => `<div class="al"><i></i><span>${esc(a.text)}</span></div>`).join("")}</div>
+      ${r.differences.length ? `<div class="card"><b>Where you differ</b>${r.differences.map((d) => `<div class="al"><i class="o"></i><span>${esc(d.text)}</span></div>`).join("")}</div>` : ""}
+      <p class="mut sm">Frequency measures how answers line up, not who someone is.</p></div>`;
+  }
+  return `<div class="in">${top("")}
+    <svg class="wave" viewBox="0 0 300 120" data-match="${r.overall}" data-anim="${animate ? 1 : 0}"><defs><linearGradient id="wg${side}" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ff6b8b"/></linearGradient></defs><path stroke="url(#wg${side})"/><path stroke="#fff" stroke-opacity=".55"/></svg>
+    <div class="c" style="display:grid;justify-items:center">
+      <div class="mut sm">You &amp; ${esc(other.firstName)}</div>
+      ${o.exact ? `<div class="num" data-count="${r.overall}" data-anim="${animate ? 1 : 0}">${animate ? 0 : r.overall}%</div><div class="mut">${esc(FQ.TIER_LABELS[r.overallTier])}</div>` : `<div class="tier">${esc(o.text)}</div>`}
+      ${low ? `<div class="mut sm" style="margin-top:4px">Different wavelengths make for the best conversations.</div>` : ""}
+    </div>
+    <div class="${st}" style="display:grid;gap:10px">
+      ${r.alignments.length ? `<div class="card"><div class="mut sm">${low ? "Where you meet" : "Strongest alignment"}</div>${r.alignments.map((a) => `<div class="al"><i></i><span>${esc(a.text)}</span></div>`).join("")}</div>` : ""}
+      ${r.modes.length ? `<div class="card" style="padding:4px 14px">${r.modes.map((m) => `<div class="mr"><span>${esc(m.label)}</span><b>${esc(disp(m.score).text)}</b></div>`).join("")}</div>` : ""}
+      ${r.sharedInterests.length ? `<div class="pills">${r.sharedInterests.map((i) => `<span class="pill">${esc(i)}</span>`).join("")}</div>` : ""}
+      ${r.starter ? `<div class="card"><div class="mut sm">Ask each other</div><div style="font-size:17px;line-height:1.35;margin-top:4px">“${esc(r.starter)}”</div></div>` : ""}
+      <div>${S.saved[side]
+        ? `<div style="display:grid;gap:8px"><button class="btn sec" data-act="report" data-side="${side}">Full report</button><div class="mut sm" style="text-align:center">Saved. Contact details are shared only if you both tap Stay connected.</div></div>`
+        : `<div style="display:flex;gap:8px"><button class="btn" data-act="save" data-side="${side}">Save</button><button class="btn sec" data-act="reset">Done</button></div>`}</div>
+    </div></div>`;
+}
+
+function screenFor(side, animate) {
+  const me = side === "a" ? A() : B(), other = side === "a" ? B() : A();
+  const mine = side === "a" ? S.ca : S.cb;
+  let html;
+  if (S.phase === "revealed") html = revealScreen(other, side, animate);
+  else if (S.phase === "closed") html = closedScreen();
+  else if (S.phase === "requested") {
+    html = mine ? waitScreen(other) : (side === "a" ? cardScreen() + `<div class="sheetbg"><div class="sheet"><div style="display:flex;gap:12px;align-items:center">${av(other)}<p class="h" style="font-size:20px">Reveal your Frequency with ${esc(other.firstName)}?</p></div><button class="btn" data-act="yes" data-side="a">Reveal</button><button class="btn sec" data-act="no" data-side="a">Not now</button></div></div>` : consentScreen(other, side));
+  } else html = side === "a" ? cardScreen() : cameraScreen();
+  return `<div class="notch"></div>${html}`;
+}
+
+let last = { a: "", b: "" };
+function render(noAnim) {
+  $("laA").textContent = `Phone 1 · ${A().firstName}`;
+  $("laB").textContent = `Phone 2 · ${B().firstName}`;
+  const animate = !noAnim && S.phase === "revealed" && !S._animated;
+  for (const side of ["a", "b"]) {
+    const html = screenFor(side, animate);
+    if (html !== last[side]) { $("s" + side.toUpperCase()).innerHTML = html; last[side] = html; }
+  }
+  if (animate) S._animated = true;
+  startWaves(); startCounts();
+  const c = $("clock");
+  if (S.phase === "revealed") c.innerHTML = `Scan to reveal: <b>${((S.t1 - S.t0) / 1000).toFixed(1)}s</b>`;
+  else if (S.phase === "requested") c.textContent = "Both people need to tap Reveal.";
+  else if (S.phase === "idle") c.textContent = `Start on Phone 2: scan ${A().firstName}'s card.`;
+  else c.textContent = "";
+}
+
+function act(e) {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const a = t.dataset.act, side = t.dataset.side;
+  if (a === "scan") { S.phase = "requested"; S.t0 = performance.now(); S.ca = false; S.cb = false; S._animated = false; }
+  if (a === "yes") {
+    if (side === "a") S.ca = true; else S.cb = true;
+    if (S.ca && S.cb) { S.result = FQ.compare(A(), B(), S.a + ":" + S.b); S.phase = "revealed"; S.t1 = performance.now(); }
+    else if (window.innerWidth <= 760) setTimeout(() => show(side === "a" ? "B" : "A"), 350);
+  }
+  if (a === "no") S.phase = "closed";
+  if (a === "reset") return reset();
+  if (a === "save") S.saved[side] = true;
+  if (a === "report") S.report[side] = true;
+  if (a === "back") S.report[side] = false;
+  render(a !== "yes");
+}
+$("sA").addEventListener("click", act); $("sB").addEventListener("click", act);
+
+const waves = new Map();
+function startWaves() {
+  for (const svg of document.querySelectorAll("svg.wave")) {
+    if (waves.has(svg)) continue;
+    const match = +svg.dataset.match, anim = svg.dataset.anim === "1" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [pa, pb] = svg.querySelectorAll("path"), t0 = performance.now(), fin = (1 - match / 100) * Math.PI;
+    const path = (ph, t) => { let d = ""; for (let x = 0; x <= 300; x += 5) d += (x ? "L" : "M") + x + " " + (60 + 34 * Math.sin(x / 22 + ph + t * 4)).toFixed(1); return d; };
+    const frame = (now) => {
+      if (!svg.isConnected) { waves.delete(svg); return; }
+      const p = anim ? Math.min(1, (now - t0) / 1400) : 1, e = 1 - (1 - p) ** 3, t = now / 1000;
+      pa.setAttribute("d", path(0, t)); pb.setAttribute("d", path(Math.PI * (1 - e) + fin * e, t));
+      requestAnimationFrame(frame);
+    };
+    waves.set(svg, true); requestAnimationFrame(frame);
+  }
+}
+function startCounts() {
+  for (const el of document.querySelectorAll(".num[data-anim='1']")) {
+    el.dataset.anim = "0";
+    const target = +el.dataset.count, t0 = performance.now();
+    const tick = (now) => { const p = Math.min(1, (now - t0) / 1200); el.textContent = Math.round(target * (1 - (1 - p) ** 3)) + "%"; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+}
+
+// Rotate the card's code every 30s, like the real card.
+setInterval(() => {
+  if (Date.now() - S.qt >= 30000) { S.qt = Date.now(); S.qi++; last = { a: "", b: "" }; render(true); }
+  const bar = document.getElementById("qbar"); if (bar) bar.style.width = Math.max(0, 1 - (Date.now() - S.qt) / 30000) * 100 + "%";
+}, 250);
+
+render();
+if (window.innerWidth <= 760) show("B", true);
+}
+</script>
+</body>
+</html>
