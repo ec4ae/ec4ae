@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frequency prototype</title>
-<meta name="claude:search" content="A clickable prototype of Frequency, an app for instant in-person compatibility. Two simulated phones: one shows a rotating QR Frequency Card, the other scans it, both tap Reveal, and an animated compatibility reveal plays on both screens. Pick sample people to see high and low matches.">
+<meta name="claude:search" content="A clickable prototype of Frequency, an app for instant in-person compatibility. Two simulated phones: one shows a QR Frequency Card, the other scans it, both tap Reveal, and an animated compatibility reveal plays on both screens. Pick sample people to see high and low matches.">
 <style>
 :root{color-scheme:dark;--bg:#0b0a12;--s1:#15131f;--s2:#1f1c2d;--line:#2c2840;--ink:#f4f2fb;--mut:#a09bb8;--a:#8b5cf6;--b:#ff6b8b;--g:linear-gradient(120deg,var(--a),var(--b))}
 :root[data-theme=light]{--bg:#f3f1f8;--frame:#d9d4e6}
@@ -128,7 +128,7 @@ header h1{font-size:34px;line-height:1.05;margin:8px 0 0;letter-spacing:-.02em;m
 const P = FQ.PERSONAS, keys = Object.keys(P);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const S = { a: "ava", b: "ben", exact: true, phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false }, qi: 0, qt: Date.now() };
+const S = { a: "ava", b: "ben", exact: true, phase: "idle", ca: false, cb: false, t0: 0, t1: 0, result: null, saved: { a: false, b: false }, report: { a: false, b: false } };
 
 for (const [sel, v] of [[$("pa"), S.a], [$("pb"), S.b]]) {
   sel.innerHTML = keys.map((k) => `<option value="${k}">${esc(P[k].firstName)}: ${esc(P[k].tagline)}</option>`).join("");
@@ -156,16 +156,15 @@ const av = (p) => `<div class="av">${esc(p.firstName[0])}</div>`;
 const qr = (i) => QRS[i % QRS.length];
 
 function cardScreen() {
-  const left = Math.max(0, 1 - (Date.now() - S.qt) / 30000);
   return `<div class="in">${top("")}<div class="sp"></div>
-    <div class="fc"><div class="nm">${esc(A().firstName)}</div><div class="qr">${qr(S.qi)}</div>
-    <div class="bar"><i id="qbar" style="width:${left * 100}%"></i></div><div class="mut sm">Code refreshes every 30 seconds</div></div>
+    <div class="fc"><div class="nm">${esc(A().firstName)}</div><div class="qr">${qr(Object.keys(P).indexOf(S.a))}</div>
+    <div class="mut sm">Let them scan with their camera. This code is yours to keep.</div></div>
     <div class="sp"></div></div>`;
 }
 
 function cameraScreen() {
   return `<div class="in">${top("Camera")}
-    <div class="vf"><div class="mini"><div class="fc" style="padding:12px"><div class="qr">${qr(S.qi)}</div></div></div></div>
+    <div class="vf"><div class="mini"><div class="fc" style="padding:12px"><div class="qr">${qr(Object.keys(P).indexOf(S.a))}</div></div></div></div>
     <p class="mut sm c" style="text-align:center">${esc(B().firstName)} points their camera at ${esc(A().firstName)}'s card.</p>
     <div class="sp"></div><button class="btn" data-act="scan">Scan ${esc(A().firstName)}'s card</button></div>`;
 }
@@ -293,11 +292,6 @@ function startCounts() {
   }
 }
 
-// Rotate the card's code every 30s, like the real card.
-setInterval(() => {
-  if (Date.now() - S.qt >= 30000) { S.qt = Date.now(); S.qi++; last = { a: "", b: "" }; render(true); }
-  const bar = document.getElementById("qbar"); if (bar) bar.style.width = Math.max(0, 1 - (Date.now() - S.qt) / 30000) * 100 + "%";
-}, 250);
 
 render();
 if (window.innerWidth <= 760) show("B", true);
