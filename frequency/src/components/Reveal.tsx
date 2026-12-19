@@ -6,7 +6,8 @@ import { Wave } from "./Wave";
 
 export const TIER_EMOJI: Record<Tier, string> = { same: "🔥", strong: "⚡", good: "🌈", tuning: "📻", different: "🌗" };
 export const AREA_EMOJI: Record<Area, string> = {
-  personality: "✨", mind: "🧠", values: "💛", lifestyle: "🌙", ambition: "🚀", relationship: "💘", interests: "🎯", cosmic: "🔮",
+  personality: "✨", mind: "🧠", type: "🔤", values: "💛", lifestyle: "🌙", communication: "💬", ambition: "💼",
+  relationship: "💘", interests: "🎯", cosmic: "🔮", friendship: "🤝",
 };
 const CONFETTI_COLORS = ["#ff4d8d", "#ff9f1c", "#ffd23f", "#2ec4b6", "#3a86ff", "#8338ec"];
 
@@ -111,6 +112,16 @@ export function Reveal({ result, otherName, showExact, children }: {
           </div>
         )}
 
+        {result.types && (
+          <div className="card" style={{ background: "#d3e4ff" }}>
+            <div className="label">🔤 Personality types</div>
+            <div className="signs" style={{ font: "700 24px var(--display)" }}>
+              {result.types.types.map((t, i) => <span key={t + i}>{i > 0 && <span style={{ color: "var(--pink)", margin: "0 6px" }}>✕</span>}{t}</span>)}
+            </div>
+            <div style={{ marginTop: 2 }}>{result.types.text}</div>
+          </div>
+        )}
+
         {result.cosmic && (
           <div className="card cosmic">
             <div className="label" style={{ color: "#c9b8ff" }}>🔮 Written in the stars</div>
@@ -128,8 +139,10 @@ export function Reveal({ result, otherName, showExact, children }: {
           </div>
         )}
 
-        {result.lowConfidence && (
+        {result.lowConfidence ? (
           <div className="muted small">Based on a partial profile. Finishing your assessment sharpens results.</div>
+        ) : result.depth < 0.9 && (
+          <div className="muted small">Based on {Math.round(result.depth * 100)}% of the full quiz. The deep dive sharpens results.</div>
         )}
 
         {children}

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { compare, displayScore, mutualModes, romanticGate, tierFor, completeness, type ProfileData } from "../score";
+import { compare, displayScore, mutualModes, romanticGate, tierFor, completeness, typeLetters, dimensionPositions, type ProfileData } from "../score";
+import { QUESTIONS, quizPlan } from "../questions";
 import { randomProfile } from "../fixtures";
 import { signFromBirthdate, zodiacMatch } from "../zodiac";
 
@@ -104,7 +105,7 @@ describe("display", () => {
   it("flags low confidence for partial profiles", () => {
     const a = randomProfile(17);
     const b = clone(a);
-    for (const k of ["p1", "p2", "p3", "p4", "p5", "v1", "v2"]) delete b.answers[k];
+    for (const k of ["p1", "p2", "p3", "p4", "p5", "v1", "v2", "t1", "t2", "l1", "c1", "c2"]) delete b.answers[k];
     expect(completeness(b)).toBeLessThan(0.8);
     expect(compare(a, b, "s").lowConfidence).toBe(true);
   });
@@ -158,5 +159,72 @@ describe("how you think", () => {
     for (const id of ["m1", "m2", "m3", "m4", "m5"]) { a.answers[id] = 5; b.answers[id] = 5; }
     const r = compare(a, b, "s");
     expect(r.areas.find((x) => x.area === "mind")?.score).toBe(100);
+  });
+});
+
+describe("question bank", () => {
+  it("has 100 questions with unique ids, all asked when every mode is on", () => {
+    expect(QUESTIONS.length).toBe(100);
+    expect(new Set(QUESTIONS.map((q) => q.id)).size).toBe(100);
+    const asked = quizPlan(["romantic", "friendship", "professional"]).filter((s) => s.kind === "q");
+    expect(asked.length).toBe(100);
+  });
+
+  it("asks the quick questions before the checkpoint and the deep dive after", () => {
+    const plan = quizPlan(["friendship"]);
+    const cp = plan.findIndex((s) => s.kind === "checkpoint");
+    plan.forEach((s, i) => {
+      if (s.kind !== "q") return;
+      expect(s.q.stage === "quick" ? i < cp : i > cp).toBe(true);
+    });
+  });
+});
+
+describe("personality type", () => {
+  it("reads four letters from the type questions", () => {
+    const p = randomProfile(40);
+    for (const id of ["t1", "t3", "t5", "t7", "t9", "t11", "t13", "t15"]) p.answers[id] = 5;
+    for (const id of ["t2", "t4", "t6", "t8", "t10", "t12", "t14", "t16"]) p.answers[id] = 1;
+    expect(typeLetters(dimensionPositions(p))).toBe("ENTJ");
+  });
+
+  it("shows both types the same way on both phones", () => {
+    const a = randomProfile(41), b = randomProfile(42);
+    expect(compare(a, b, "s").types).toEqual(compare(b, a, "s").types);
+  });
+});
+
+describe("complementary matching", () => {
+  const pro = (seed: number, role: string, lead: number) => {
+    const p = clone(randomProfile(seed), { modes: ["professional"] });
+    p.answers.w1 = role; p.answers.w4 = lead;
+    return p;
+  };
+  it("scores a visionary and a builder above two visionaries", () => {
+    const a = pro(50, "visionary", 5);
+    const mixed = compare(a, clone(a, { answers: { ...a.answers, w1: "builder" } }), "s").modes[0].score;
+    const same = compare(a, clone(a), "s").modes[0].score;
+    expect(mixed).toBeGreaterThan(same);
+  });
+  it("prefers one leader and one supporter over two leaders", () => {
+    const a = pro(51, "builder", 5);
+    const two = compare(a, pro(52, "seller", 5), "s").modes[0].score;
+    const one = compare(a, pro(52, "seller", 1), "s").modes[0].score;
+    expect(one).toBeGreaterThan(two);
+  });
+});
+
+describe("love and attachment", () => {
+  it("calls out when each gives love the way the other likes to get it", () => {
+    const a = randomProfile(60), b = randomProfile(61);
+    a.answers.r4 = "time"; a.answers.r5 = "words"; b.answers.r4 = "words"; b.answers.r5 = "time";
+    const r = compare(a, b, "s");
+    expect(r.alignments.map((x) => x.text)).toContain("You each give love the way the other likes to get it");
+  });
+  it("never shows attachment security in alignments or differences", () => {
+    for (let i = 0; i < 200; i++) {
+      const r = compare(randomProfile(i), randomProfile(i + 7000), String(i));
+      expect([...r.alignments, ...r.differences].map((x) => x.dimension)).not.toContain("security");
+    }
   });
 });

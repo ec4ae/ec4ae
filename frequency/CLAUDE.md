@@ -16,6 +16,10 @@ Product spec: the "Frequency: instant in-person compatibility" doc. In short: pe
 - `sensitive` dimensions (faith, kids) count toward scores but are never shown in alignments, differences or starters.
 - Scores under 40 are always shown as a range (`displayScore`). Users can choose ranges for every score.
 - Each person has one permanent QR code (a random token, never a user id) so the card never changes. Scanning only requests a reveal; both must still tap Reveal. People can reset their code in Settings. One reveal per pair per day. Blocks are silent.
+- The quiz has 100 questions (`questions.ts`), asked in chapters by `quizPlan()`. The 42 `core` questions (quick stage, not mode-specific) unlock the card; the rest is an optional deep dive. Both the app and the demo use `quizPlan()`.
+- Frameworks: Big Five, four-letter type (E/I, S/N, T/F, J/P), thinking style, values, lifestyle, communication/conflict, work style with complementary roles, love language, attachment security (sensitive), friend role, zodiac. Don't use the names "Myers-Briggs", "MBTI" or "The 5 Love Languages" in the product: they're trademarks.
+- Most dimensions score "closer is better". `match: "complement"` (leading vs supporting) and the work-role pairing reward difference; `match: "secure"` rewards two secure people. `scoreIn` dimensions count only toward that mode.
+- Four-letter types are shown on the reveal (`types`), sorted so both phones match.
 - Zodiac comes from the birthday. It only counts, and is only shown, when neither person picked "Leave astrology out of it" (`z1`). It never appears in the top alignments; it has its own `cosmic` line.
 - A saved reveal is a snapshot. When either person changes their answers, it's marked `stale`.
 - Changing an already-answered section is limited to once every 7 days (`retake_limit`).

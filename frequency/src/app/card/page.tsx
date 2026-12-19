@@ -14,6 +14,7 @@ export default function CardPage() {
   const [qr, setQr] = useState<string | null>(null);
   const [req, setReq] = useState<Request | null>(null);
   const [name, setName] = useState("");
+  const [progress, setProgress] = useState<{ answered: number; total: number } | null>(null);
   const dismissed = useRef(new Set<string>());
 
   const load = useCallback(async () => {
@@ -27,7 +28,10 @@ export default function CardPage() {
   }, [router]);
 
   useEffect(() => {
-    api<{ profile: { first_name: string } | null }>("/api/profile").then((p) => setName(p.profile?.first_name ?? ""));
+    api<{ profile: { first_name: string } | null; progress: { answered: number; total: number } }>("/api/profile").then((p) => {
+      setName(p.profile?.first_name ?? "");
+      setProgress(p.progress);
+    });
     load();
   }, [load]);
 
@@ -78,6 +82,13 @@ export default function CardPage() {
         <div className="qr">{qr ? <img src={qr} alt="Your Frequency Card code" /> : <div className="pulse" style={{ width: "100%", height: "100%", background: "#f3ecff", borderRadius: 8 }} />}</div>
         <div className="hint">Let them scan it. This code is yours to keep 💾</div>
       </div>
+      {progress && progress.answered < progress.total && (
+        <Link href="/assess?deep=1" className="card" style={{ textDecoration: "none", display: "grid", gap: 6, background: "#fff3bf" }}>
+          <div className="label">🔍 Sharpen your matches</div>
+          <div>{progress.total - progress.answered} deep-dive questions left. Every one makes your reveals more accurate.</div>
+          <div className="bar"><div style={{ width: `${(progress.answered / progress.total) * 100}%` }} /></div>
+        </Link>
+      )}
       <div className="spacer" />
 
       {req && (

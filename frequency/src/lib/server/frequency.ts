@@ -1,7 +1,7 @@
 import "server-only";
 import { supabaseAdmin, HttpError } from "@/lib/supabase/server";
 import { compare, completeness, ENGINE_VERSION, type ProfileData, type RevealResult, type AnswerValue } from "@/lib/engine/score";
-import { QUESTION_BY_ID, type Mode, type Area } from "@/lib/engine/questions";
+import { QUESTION_BY_ID, quizProgress, type Mode, type Area } from "@/lib/engine/questions";
 import { signFromBirthdate } from "@/lib/engine/zodiac";
 
 const CONSENT_WINDOW_MS = 60_000;
@@ -75,7 +75,12 @@ export interface ProfileInput {
 
 export async function getProfile(userId: string) {
   const { row, answers } = await loadProfile(userId);
-  return { profile: row, answers, cardReady: (row?.completeness ?? 0) >= CARD_READY_COMPLETENESS };
+  return {
+    profile: row, answers,
+    cardReady: (row?.completeness ?? 0) >= CARD_READY_COMPLETENESS,
+    /** How much of the full quiz (for this person's modes) is answered. */
+    progress: quizProgress(answers, row?.modes ?? ["friendship"]),
+  };
 }
 
 export async function saveProfile(userId: string, input: ProfileInput) {

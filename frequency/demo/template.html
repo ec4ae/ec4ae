@@ -106,6 +106,7 @@ header h1 .hl2{background:var(--mint);color:#fff;border:var(--b);border-radius:1
 .h{font:700 26px/1.12 var(--display);margin:0}
 .mut{color:var(--mut)}.sm{font-size:13px;font-weight:700}
 .c{text-align:center;align-items:center}
+.c>.top,.c>.qtop{align-self:stretch;text-align:left}
 .card{background:var(--card);border:var(--b);border-radius:20px;padding:13px 14px;box-shadow:var(--sh-sm)}
 .lbl{font:600 13px var(--display);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:4px}
 
@@ -207,7 +208,8 @@ const TINTS = ["#ffd6e6", "#ffe6c4", "#fff3bf", "#c9f2ec", "#d3e4ff", "#e4d5ff"]
 const PERSON_COLOR = { you: "linear-gradient(135deg,#ff4d8d,#ff9f1c,#ffd23f)", ava: "#ff4d8d", ben: "#3a86ff", maya: "#2ec4b6", leo: "#ff9f1c", sam: "#8338ec" };
 const AREA = {
   personality: ["#ff4d8d", "✨"], mind: ["#8338ec", "🧠"], values: ["#ff9f1c", "💛"], lifestyle: ["#2ec4b6", "🌙"],
-  ambition: ["#3a86ff", "🚀"], relationship: ["#ff5a5f", "💘"], interests: ["#ffd23f", "🎯"], cosmic: ["#1b1340", "🔮"],
+  ambition: ["#3a86ff", "💼"], relationship: ["#ff5a5f", "💘"], interests: ["#ffd23f", "🎯"], cosmic: ["#1b1340", "🔮"],
+  type: ["#3a86ff", "🔤"], communication: ["#ff4d8d", "💬"], friendship: ["#2ec4b6", "🤝"],
 };
 const TIER_EMOJI = { same: "🔥", strong: "⚡", good: "🌈", tuning: "📻", different: "🌗" };
 
@@ -218,13 +220,17 @@ const Q = Object.assign({ step: 0, name: "", birthdate: "", answers: {}, modes: 
 const saveQ = () => { try { localStorage.setItem(QKEY, JSON.stringify({ ...Q, err: "" })); } catch {} };
 const ageOf = (bd) => { const m = bd.match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return null; const n = new Date(), b = new Date(+m[1], +m[2] - 1, +m[3]); let a = n.getFullYear() - b.getFullYear(); if (n < new Date(n.getFullYear(), b.getMonth(), b.getDate())) a--; return a; };
 function quizSteps() {
-  const s = [{ k: "intro" }];
-  FQ.QUESTIONS.filter((q) => q.core).forEach((q) => s.push({ k: "q", q }));
-  s.push({ k: "modes" });
-  if (Q.modes.includes("romantic")) { s.push({ k: "romantic" }); FQ.QUESTIONS.filter((q) => q.modeOnly === "romantic").forEach((q) => s.push({ k: "q", q })); }
-  if (Q.modes.includes("professional")) FQ.QUESTIONS.filter((q) => q.modeOnly === "professional").forEach((q) => s.push({ k: "q", q }));
-  s.push({ k: "done" });
-  return s;
+  return [{ k: "intro" }, ...FQ.quizPlan(Q.modes).map((s) => ({ ...s, k: s.kind })), { k: "done" }];
+}
+// Demo only: answer everything left at random, to jump ahead.
+function autofill() {
+  for (const q of FQ.QUESTIONS) {
+    if (Q.answers[q.id] !== undefined) continue;
+    if (q.kind === "likert") Q.answers[q.id] = 1 + Math.floor(Math.random() * 5);
+    else if (q.kind === "choice") Q.answers[q.id] = q.options[Math.floor(Math.random() * q.options.length)].value;
+    else Q.answers[q.id] = q.options.map((o) => o.value).sort(() => Math.random() - 0.5).slice(0, 6);
+  }
+  if (Q.modes.includes("romantic") && !Q.gender) { Q.gender = "woman"; Q.interestedIn = ["man", "woman", "nonbinary"]; }
 }
 function youProfile() {
   const age = ageOf(Q.birthdate) ?? 25;
@@ -323,6 +329,7 @@ function revealScreen(other, k, side, animate) {
       ${r.alignments.length ? `<div class="card" style="background:#fff"><div class="lbl" style="color:var(--pink)">${low ? "🤝 Where you meet" : "💞 Strongest alignment"}</div>${r.alignments.map((a, i) => `<div class="al"><span class="e" style="background:${TINTS[i * 2 % TINTS.length]}">${(AREA[a.area] || [, "✨"])[1]}</span><span>${esc(a.text)}</span></div>`).join("")}</div>` : ""}
       ${r.modes.length ? `<div class="modes">${modes}</div>` : ""}
       ${r.sharedInterests.length ? `<div><div class="lbl">🎯 You're both into</div><div class="pills">${r.sharedInterests.map((x, i) => `<span class="pill" style="background:${TINTS[i % TINTS.length]}">${FQ.emojiForInterestLabel(x)} ${esc(x)}</span>`).join("")}</div></div>` : ""}
+      ${r.types ? `<div class="card" style="background:#d3e4ff"><div class="lbl">🔤 Personality types</div><div style="font:700 24px var(--display)">${r.types.types.map(esc).join(`<span style="color:var(--pink);margin:0 6px">✕</span>`)}</div><div style="font-weight:700;font-size:14px">${esc(r.types.text)}</div></div>` : ""}
       ${r.cosmic ? `<div class="card cosmic"><div class="lbl" style="color:#c9b8ff">🔮 Written in the stars</div><div class="signs">${r.cosmic.signs.map(esc).join(`<span class="x">✕</span>`)}</div><div class="t">${esc(r.cosmic.text)}</div></div>` : ""}
       ${r.starter ? `<div class="card starter"><div class="lbl">💬 Ask each other</div><q>${esc(r.starter)}</q></div>` : ""}
       <div>${S.saved[side]
@@ -335,30 +342,49 @@ function revealScreen(other, k, side, animate) {
 function quizScreen() {
   const steps = quizSteps(); Q.step = Math.min(Q.step, steps.length - 1);
   const st = steps[Q.step], pct = (Q.step / (steps.length - 1)) * 100;
-  const head = `${top(`${Q.step + 1} / ${steps.length}`)}<div class="qtop"><div class="prog"><i style="width:${pct}%"></i></div></div>`;
+  const qTotal = steps.filter((x) => x.k === "q").length, qNo = steps.slice(0, Q.step + 1).filter((x) => x.k === "q").length;
+  const head = `${top(st.k === "q" ? `Q ${qNo} / ${qTotal}` : `${qNo} / ${qTotal} done`)}<div class="qtop"><div class="prog"><i style="width:${pct}%"></i></div></div>`;
   const back = Q.step > 0 ? `<button class="btn gh" data-act="q-back">← Back</button>` : "";
   const err = Q.err ? `<div class="err">${esc(Q.err)}</div>` : "";
   if (st.k === "intro") {
     const sign = FQ.SIGN_BY_VALUE[FQ.signFromBirthdate(Q.birthdate) || ""];
     return `<div class="in">${head}<div style="font-size:52px" class="bounce">👋</div>
-      <p class="h">Let's make your card!</p><p class="mut sm" style="margin:0">How you think, what you're into, what you value, plus your sign. About 3 minutes.</p>
+      <p class="h">Let's make your card!</p><p class="mut sm" style="margin:0">42 quick questions unlock your card, then an optional deep dive (up to 100) sharpens every match.</p>
       <label class="field">First name<input id="q-name" value="${esc(Q.name)}" autocomplete="given-name" placeholder="Your name"></label>
       <label class="field">Birthday<input id="q-bd" type="date" value="${esc(Q.birthdate)}"></label>
       <div class="sm" id="q-sign" style="min-height:20px">${sign ? `${sign.symbol} Ooh, a ${sign.label}. Noted.` : ""}</div>
       ${err}<div class="sp"></div><button class="btn" data-act="q-start">Let's go 🚀</button></div>`;
   }
+  const skip = `<button class="btn gh" style="font-size:13px;min-height:30px" data-act="q-auto">⚡ Demo shortcut: auto-fill the rest</button>`;
+  if (st.k === "chapter") {
+    const ch = FQ.CHAPTERS.find((c) => c.area === st.area), [color] = AREA[ch.area];
+    const no = FQ.CHAPTERS.indexOf(ch) + 1;
+    return `<div class="in c">${head}<div class="sp"></div>
+      <span class="area" style="align-self:center;background:${color};color:${ch.area === "interests" ? "var(--ink)" : "#fff"}">${st.stage === "deep" ? "Deep dive" : `Chapter ${no} of ${FQ.CHAPTERS.length}`}</span>
+      <div style="font-size:72px;line-height:1.1" class="bounce">${ch.emoji}</div>
+      <p class="h">${esc(ch.title)}</p><p class="mut sm" style="margin:0">${esc(ch.blurb)}</p>
+      <div class="sm">${st.count} question${st.count === 1 ? "" : "s"}</div>
+      <div class="sp"></div><button class="btn" data-act="q-next">Let's go</button>${back}${skip}</div>`;
+  }
+  if (st.k === "checkpoint") {
+    const left = steps.filter((x, i) => i > Q.step && x.k === "q").length;
+    return `<div class="in c">${head}<div class="sp"></div><div style="font-size:72px" class="bounce">🎉</div>
+      <p class="h">Your card is unlocked!</p><p class="mut sm">That's the quick start. ${left} more questions dig into love life, work style and how you argue, and make every match sharper.</p>
+      <div class="sp"></div><button class="btn" data-act="q-next">Keep going 🔍</button>
+      <button class="btn sec" data-act="q-finish">Show my card for now</button>${back}</div>`;
+  }
   if (st.k === "q") {
-    const q = st.q, [color, emoji] = AREA[q.area] || ["#ff4d8d", "✨"], v = Q.answers[q.id];
-    const tag = `<span class="area" style="background:${color};color:${q.area === "interests" ? "var(--ink)" : "#fff"}">${emoji} ${esc(q.area === "mind" ? "How you think" : q.area)}</span>`;
+    const q = st.q, area = FQ.chapterOf(q), [color, emoji] = AREA[area] || ["#ff4d8d", "✨"], v = Q.answers[q.id];
+    const tag = `<span class="area" style="background:${color};color:${area === "interests" ? "var(--ink)" : "#fff"}">${emoji} ${esc(FQ.AREA_LABELS[area])}</span>`;
     if (q.kind === "likert") {
       return `<div class="in">${head}${tag}<p class="q">${esc(q.prompt)}</p>
         <div class="lik">${[1, 2, 3, 4, 5].map((n) => `<button class="${v === n ? "on" : ""}" style="${v === n ? `background:${COLORS[n]}` : ""}" data-act="q-ans" data-id="${q.id}" data-v="${n}" aria-label="${n} of 5">${n}</button>`).join("")}</div>
-        <div class="scale"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div><div class="sp"></div>${back}</div>`;
+        <div class="scale"><span>${esc(q.low)}</span><span>${esc(q.high)}</span></div><div class="sp"></div>${back}${skip}</div>`;
     }
     if (q.kind === "choice") {
       return `<div class="in">${head}${tag}<p class="q">${esc(q.prompt)}</p>
         ${q.options.map((o) => `<button class="opt ${v === o.value ? "on" : ""}" data-act="q-ans" data-id="${q.id}" data-v="${esc(o.value)}">${esc(o.label)}</button>`).join("")}
-        <div class="sp"></div>${back}</div>`;
+        <div class="sp"></div>${back}${skip}</div>`;
     }
     const sel = Array.isArray(v) ? v : [];
     return `<div class="in">${head}${tag}<p class="q" style="font-size:22px">${esc(q.prompt)}</p>
@@ -378,8 +404,8 @@ function quizScreen() {
       <div class="field">Into</div><div class="chips">${[["woman", "Women"], ["man", "Men"], ["nonbinary", "Nonbinary people"]].map(([v, l]) => `<button class="chip ${Q.interestedIn.includes(v) ? "on" : ""}" data-act="q-into" data-v="${v}">${l}</button>`).join("")}</div>
       <div class="sp"></div><button class="btn" data-act="q-next" ${Q.gender && Q.interestedIn.length ? "" : "disabled"}>Next</button>${back}</div>`;
   }
-  return `<div class="in c">${head}<div class="sp"></div><div style="font-size:72px" class="bounce">🎉</div>
-    <p class="h">Your card is ready, ${esc(Q.name)}!</p><p class="mut sm">Now let ${esc(B().firstName)} scan it on Phone 2 and see if you're on the same wave.</p>
+  return `<div class="in c">${head}<div class="sp"></div><div style="font-size:72px" class="bounce">🏆</div>
+    <p class="h">You did the whole thing, ${esc(Q.name)}!</p><p class="mut sm">Now let ${esc(B().firstName)} scan it on Phone 2 and see if you're on the same wave.</p>
     <div class="sp"></div><button class="btn" data-act="q-finish">Show my card ✨</button>${back}</div>`;
 }
 
@@ -459,6 +485,7 @@ function act(e) {
     if (a === "q-ans") { const q = FQ.QUESTIONS.find((x) => x.id === t.dataset.id); Q.answers[q.id] = q.kind === "likert" ? +t.dataset.v : t.dataset.v; saveQ(); last.a = ""; render(true); setTimeout(() => { Q.step++; saveQ(); render(true); }, 220); return; }
     if (a === "q-multi") { const cur = Array.isArray(Q.answers[t.dataset.id]) ? Q.answers[t.dataset.id] : []; Q.answers[t.dataset.id] = cur.includes(t.dataset.v) ? cur.filter((x) => x !== t.dataset.v) : [...cur, t.dataset.v]; }
     if (a === "q-next") Q.step++;
+    if (a === "q-auto") { autofill(); Q.step = steps.length - 1; }
     if (a === "q-back") Q.step = Math.max(0, Q.step - 1);
     if (a === "q-mode") { const m = t.dataset.v; Q.modes = Q.modes.includes(m) ? Q.modes.filter((x) => x !== m) : [...Q.modes, m]; }
     if (a === "q-gender") Q.gender = t.dataset.v;

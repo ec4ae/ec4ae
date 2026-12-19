@@ -6,11 +6,11 @@
 
 import {
   AREA_LABELS, Area, DIMENSIONS, INTEREST_LABEL, INTEREST_STARTERS, MODE_LABELS, Mode,
-  PRO_GOAL_FIT, QUESTIONS, QUESTION_BY_ID,
+  PRO_GOAL_FIT, QUESTIONS, QUESTION_BY_ID, WORK_ROLE_SHORT, quizProgress,
 } from "./questions";
 import { SIGN_BY_VALUE, zodiacMatch } from "./zodiac";
 
-export const ENGINE_VERSION = "1.1.0";
+export const ENGINE_VERSION = "2.0.0";
 
 export type AnswerValue = number | string | string[];
 
@@ -65,6 +65,10 @@ export interface RevealResult {
   differences: { dimension: string; area: Area; text: string }[];
   /** Sign pairing, shown only when neither person opted out of astrology. Signs are sorted so both phones match. */
   cosmic: { signs: string[]; text: string } | null;
+  /** Four-letter personality types (e.g. ENFP), sorted so both phones match. */
+  types: { types: string[]; text: string } | null;
+  /** Share of the full quiz the less-finished person has answered (0..1). */
+  depth: number;
   lowConfidence: boolean;
 }
 
@@ -75,7 +79,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 /** Map raw similarity (0..1) to a 0..100 display score. Calibrated with scripts/simulate-scores.ts
  * so that random pairs land around the middle and identical profiles hit 100. */
 export function calibrate(raw: number): number {
-  return Math.round(clamp01((raw - 0.28) / 0.6) * 100);
+  return Math.round(clamp01((raw - 0.44) / 0.36) * 100);
 }
 
 export function tierFor(score: number): Tier {
@@ -153,23 +157,50 @@ const DIFF_TEXT: Record<string, string> = {
   extraversion: "One of you recharges with people; the other with quiet",
   agreeableness: "One of you keeps the peace; the other speaks their mind",
   steadiness: "You handle stress in very different ways",
-  family: "Family plays a different role in each of your lives",
-  adventure: "One of you craves adventure; the other values stability",
-  growth: "You approach personal growth differently",
-  community: "You give your time to community differently",
-  social_energy: "One of you goes out; the other stays in",
-  chronotype: "One of you is up early; the other stays up late",
-  spontaneity: "One of you plans; the other is spontaneous",
-  activity: "You live at different paces",
-  career_drive: "Work means something different to each of you",
-  risk: "One of you takes the leap; the other plays it safe",
   head_heart: "One of you follows the head; the other follows the heart",
   big_picture: "One of you dreams big; the other nails the details",
   reflection: "One of you overthinks; the other just goes for it",
   debate: "One of you loves to argue a point; the other would rather not",
   rabbit_holes: "One of you goes down rabbit holes; the other stays on track",
+  family: "Family plays a different role in each of your lives",
+  adventure: "One of you craves adventure; the other values stability",
+  growth: "You approach personal growth differently",
+  community: "You give your time to community differently",
+  money: "One of you saves; the other spends",
+  honesty: "One of you wants brutal truth; the other leads with kindness",
+  tradition: "Traditions matter more to one of you",
+  independence: "One of you needs more space than the other",
+  health: "Health is a bigger priority for one of you",
+  status: "Success and status mean different things to you",
+  social_energy: "One of you goes out; the other stays in",
+  chronotype: "One of you is up early; the other stays up late",
+  spontaneity: "One of you plans; the other is spontaneous",
+  activity: "You live at different paces",
+  tidiness: "One of you is neat; the other is… less so",
+  travel: "One of you wants to roam; the other loves home",
+  phone: "One of you is always online; the other isn't",
+  drinks: "Going out for drinks means more to one of you",
+  pets: "You feel differently about pets at home",
+  food: "One of you will eat anything; the other knows their order",
+  texting: "One of you texts; the other would rather call",
+  conflict_now: "One of you talks it out now; the other needs space first",
+  humor: "One of you is silly; the other is dry",
+  directness: "One of you says it straight away; the other waits",
+  feelings: "One of you talks feelings easily; the other shows them instead",
+  teasing: "Teasing lands differently for each of you",
+  reply_speed: "One of you replies instantly; the other takes their time",
+  career_drive: "Work means something different to each of you",
+  risk: "One of you takes the leap; the other plays it safe",
+  work_pace: "You work at very different speeds",
+  structure: "One of you needs structure; the other thrives without it",
+  teamwork: "One of you works best solo; the other on a team",
+  mission: "One of you works for the mission; the other for the money",
+  feedback: "You like feedback delivered differently",
+  always_on: "One of you is always on; the other protects time off",
   commitment: "You're looking for different things right now",
   affection: "You show affection in different ways",
+  rel_pace: "You like things to move at different speeds",
+  hangout: "You want to see friends at different rhythms",
 };
 
 const DIFF_STARTERS: Record<string, string> = {
@@ -186,9 +217,56 @@ const DIFF_STARTERS: Record<string, string> = {
   debate: "Pick a hill you'd each die on. Defend it.",
   rabbit_holes: "What's the weirdest thing you each looked up this month?",
   reflection: "What's something you each can't stop thinking about lately?",
+  money: "What's the best thing you've each ever spent money on?",
+  travel: "Where's home for you, and where's the farthest you've been?",
+  food: "What's the strangest thing you've each eaten?",
+  humor: "What's the last thing that made you each laugh out loud?",
+  texting: "What's your texting crime? Double texts? Voice notes?",
+  work_pace: "What does a great workday look like for each of you?",
+  mission: "What problem would you each love to spend your career on?",
+  tidiness: "Be honest: what does your place look like right now?",
 };
 
 const GENERIC_STARTER = "What's something you've each been excited about lately?";
+
+// ---------- personality type (four letters) ----------
+
+const TYPE_AXES: [string, string, string][] = [["ei", "E", "I"], ["sn", "N", "S"], ["tf", "T", "F"], ["jp", "J", "P"]];
+
+/** Four-letter type from the type-chapter answers, or null if any axis is unanswered. */
+export function typeLetters(pos: Record<string, number>): string | null {
+  let t = "";
+  for (const [dim, high, low] of TYPE_AXES) {
+    if (pos[dim] === undefined) return null;
+    t += pos[dim] >= 3 ? high : low;
+  }
+  return t;
+}
+
+function typePairText(x: string, y: string): string {
+  if (x === y) return "Same type. You just get each other";
+  const same = (i: number) => x[i] === y[i];
+  if (same(1) && same(2) && same(3)) return "Same wiring, different volume: one of you recharges out, one in";
+  if (same(1)) return x[1] === "N" ? "Two intuitives: big ideas and long, winding talks" : "Two realists: you keep each other grounded";
+  return "Different lenses: one of you sees what is, the other what could be";
+}
+
+// ---------- pair rules for choice questions ----------
+
+const LOVE_LABEL: Record<string, string> = { words: "words", time: "quality time", touch: "affection", gifts: "gifts", acts: "acts of care" };
+
+function workRoleFit(x: string, y: string): number {
+  if (x !== y) return 0.95;
+  return x === "visionary" ? 0.4 : 0.6;
+}
+
+function friendRoleFit(x: string, y: string): number {
+  return x === y ? 0.7 : 0.9;
+}
+
+const FRIEND_ROLE_SHORT: Record<string, string> = {
+  planner: "a planner", listener: "a listener", hype: "a hype person", comedian: "a comedian", adventurer: "the wild-ideas one", host: "a host",
+};
 
 // ---------- mode gating ----------
 
@@ -210,99 +288,155 @@ export function mutualModes(a: ProfileData, b: ProfileData): Mode[] {
 
 interface DimScore { dimension: string; area: Area; sim: number; weight: number; posA?: number; posB?: number }
 
+const str = (v: AnswerValue | undefined): string | null => (typeof v === "string" && v ? v : null);
+
 export function compare(a: ProfileData, b: ProfileData, seed: string): RevealResult {
   const modes = mutualModes(a, b);
   const pa = dimensionPositions(a);
   const pb = dimensionPositions(b);
-
-  // 1. Per-dimension similarity (likert).
   const dims: DimScore[] = [];
+  const extra: Alignment[] = []; // alignments from choice questions
+
+  // 1. Likert dimensions.
   for (const [dimension, info] of Object.entries(DIMENSIONS)) {
     if (pa[dimension] === undefined || pb[dimension] === undefined) continue;
-    // Romantic-only dimensions only count when romantic is mutual.
     const q = QUESTIONS.find((x) => x.dimension === dimension);
     if (q?.modeOnly && !modes.includes(q.modeOnly)) continue;
-    const sim = 1 - Math.abs(pa[dimension] - pb[dimension]) / 4;
-    dims.push({ dimension, area: info.area, sim, weight: info.weight, posA: pa[dimension], posB: pb[dimension] });
+    if (info.scoreIn && !modes.includes(info.scoreIn)) continue;
+    const x = pa[dimension], y = pb[dimension];
+    const closeness = 1 - Math.abs(x - y) / 4;
+    const sim =
+      info.match === "complement" ? clamp01(1 - Math.abs(x + y - 6) / 4)
+      : info.match === "secure" ? 0.5 * closeness + 0.5 * (((x + y) / 2 - 1) / 4)
+      : closeness;
+    dims.push({ dimension, area: info.area, sim, weight: info.weight, posA: x, posB: y });
   }
 
   // 2. Choice dimensions.
-  const kidsA = a.answers["r3"], kidsB = b.answers["r3"];
   let kidsConflict = false;
-  if (modes.includes("romantic") && typeof kidsA === "string" && typeof kidsB === "string") {
+  const kidsA = str(a.answers["r3"]), kidsB = str(b.answers["r3"]);
+  if (modes.includes("romantic") && kidsA && kidsB) {
     const sim = KIDS_FIT[kidsA]?.[kidsB] ?? 0.5;
     kidsConflict = sim === 0;
     dims.push({ dimension: "kids", area: "relationship", sim, weight: DIMENSIONS.kids.weight });
   }
+
+  const giveA = str(a.answers["r4"]), getA = str(a.answers["r5"]), giveB = str(b.answers["r4"]), getB = str(b.answers["r5"]);
+  if (modes.includes("romantic") && giveA && getA && giveB && getB) {
+    const ab = getB === giveA, ba = getA === giveB;
+    dims.push({ dimension: "love", area: "relationship", sim: ((ab ? 1 : 0.5) + (ba ? 1 : 0.5)) / 2, weight: DIMENSIONS.love.weight });
+    if (ab && ba) {
+      const text = giveA === giveB
+        ? `You both speak love through ${LOVE_LABEL[giveA]}`
+        : "You each give love the way the other likes to get it";
+      extra.push({ dimension: "love", area: "relationship", text, strength: 0.97 });
+    }
+  }
+
   let proPair: string | null = null;
-  const proA = a.answers["pro1"], proB = b.answers["pro1"];
-  if (modes.includes("professional") && typeof proA === "string" && typeof proB === "string") {
+  const proA = str(a.answers["pro1"]), proB = str(b.answers["pro1"]);
+  if (modes.includes("professional") && proA && proB) {
     const fit = PRO_GOAL_FIT[proA]?.includes(proB) || PRO_GOAL_FIT[proB]?.includes(proA);
     dims.push({ dimension: "pro_goal", area: "ambition", sim: fit ? 1 : 0.35, weight: DIMENSIONS.pro_goal.weight });
     if (fit) proPair = [proA, proB].sort().join("|");
+  }
+  if (proPair && PRO_ALIGN_TEXT[proPair]) extra.push({ dimension: "pro_goal", area: "ambition", text: PRO_ALIGN_TEXT[proPair], strength: 0.96 });
+
+  const roleA = str(a.answers["w1"]), roleB = str(b.answers["w1"]);
+  if (modes.includes("professional") && roleA && roleB) {
+    const sim = workRoleFit(roleA, roleB);
+    dims.push({ dimension: "work_role", area: "ambition", sim, weight: DIMENSIONS.work_role.weight });
+    if (roleA !== roleB) {
+      const [r1, r2] = [WORK_ROLE_SHORT[roleA], WORK_ROLE_SHORT[roleB]].sort();
+      const an = (w: string) => (/^[aeiou]/.test(w) ? "an" : "a");
+      const first = an(r1);
+      extra.push({ dimension: "work_role", area: "ambition", text: `${first[0].toUpperCase() + first.slice(1)} ${r1} and ${an(r2)} ${r2}: you cover each other's blind spots`, strength: 0.9 });
+    }
+  }
+
+  const frA = str(a.answers["f1"]), frB = str(b.answers["f1"]);
+  if (modes.includes("friendship") && frA && frB) {
+    dims.push({ dimension: "friend_role", area: "friendship", sim: friendRoleFit(frA, frB), weight: DIMENSIONS.friend_role.weight });
+    if (frA !== frB) {
+      const [x, y] = [FRIEND_ROLE_SHORT[frA], FRIEND_ROLE_SHORT[frB]].sort();
+      extra.push({ dimension: "friend_role", area: "friendship", text: `${x[0].toUpperCase() + x.slice(1)} and ${y}: a friend group in the making`, strength: 0.78 });
+    }
   }
 
   // 3. Interests (Dice coefficient, softened so 2-3 shared interests already feel meaningful).
   const ia = interestsOf(a), ib = interestsOf(b);
   const shared = ia.filter((x) => ib.includes(x)).sort((x, y) => (INTEREST_LABEL[x] ?? x).localeCompare(INTEREST_LABEL[y] ?? y));
-  let interestSim: number | null = null;
   if (ia.length && ib.length) {
     const dice = (2 * shared.length) / (ia.length + ib.length);
-    interestSim = Math.sqrt(dice); // 0.25 dice -> 0.5, 0.5 -> 0.71
-    dims.push({ dimension: "interests", area: "interests", sim: interestSim, weight: DIMENSIONS.interests.weight });
+    dims.push({ dimension: "interests", area: "interests", sim: Math.sqrt(dice), weight: DIMENSIONS.interests.weight });
   }
 
-  // 3b. Zodiac: only when both have a sign and neither turned astrology off.
-  //     Two astrology fans give it more pull; otherwise it's a light, fun nudge.
+  // 4. Zodiac: only when both have a sign and neither turned astrology off.
   const astroA = a.answers["z1"], astroB = b.answers["z1"];
-  const astroOn = astroA !== "off" && astroB !== "off";
-  const zm = astroOn && a.zodiac && b.zodiac ? zodiacMatch(a.zodiac, b.zodiac) : null;
-  const bothLoveAstro = astroA === "love" && astroB === "love";
+  const zm = astroA !== "off" && astroB !== "off" && a.zodiac && b.zodiac ? zodiacMatch(a.zodiac, b.zodiac) : null;
+  const cosmicWeight = astroA === "love" && astroB === "love" ? 0.6 : 0.25;
   let cosmic: RevealResult["cosmic"] = null;
   if (zm) {
     dims.push({ dimension: "zodiac", area: "cosmic", sim: zm.sim, weight: 1 });
-    const signs = [a.zodiac!, b.zodiac!].map((z) => `${SIGN_BY_VALUE[z].symbol} ${SIGN_BY_VALUE[z].label}`).sort();
-    cosmic = { signs, text: zm.text };
+    cosmic = { signs: [a.zodiac!, b.zodiac!].map((z) => `${SIGN_BY_VALUE[z].symbol} ${SIGN_BY_VALUE[z].label}`).sort(), text: zm.text };
   }
 
-  // 4. Area scores.
+  // 5. Four-letter types.
+  const ta = typeLetters(pa), tb = typeLetters(pb);
+  const types = ta && tb ? { types: [ta, tb].sort(), text: typePairText(ta, tb) } : null;
+
+  // 6. Area scores (dimensions that only count in one mode are left out).
   const areaRaw: Partial<Record<Area, number>> = {};
   for (const area of Object.keys(AREA_LABELS) as Area[]) {
-    const items = dims.filter((d) => d.area === area && d.dimension !== "pro_goal").map((d) => ({ value: d.sim, weight: d.weight }));
+    const items = dims
+      .filter((d) => d.area === area && d.dimension !== "pro_goal" && !DIMENSIONS[d.dimension]?.scoreIn)
+      .map((d) => ({ value: d.sim, weight: d.weight }));
     const m = weightedMean(items);
     if (m !== null) areaRaw[area] = m;
   }
 
-  // 5. Overall core score (mode-agnostic: personality, values, lifestyle, ambition, interests).
-  const cosmicWeight = bothLoveAstro ? 0.6 : 0.25;
-  const coreAreas: [Area, number][] = [["personality", 1], ["mind", 1], ["values", 1.3], ["lifestyle", 0.9], ["ambition", 0.8], ["interests", 1], ["cosmic", cosmicWeight]];
+  // 7. Overall (mode-agnostic).
+  const coreAreas: [Area, number][] = [
+    ["personality", 1], ["mind", 0.9], ["type", 0.6], ["values", 1.3], ["lifestyle", 0.9],
+    ["communication", 0.9], ["ambition", 0.7], ["interests", 1], ["cosmic", cosmicWeight],
+  ];
   const overallRaw = weightedMean(coreAreas.filter(([ar]) => areaRaw[ar] !== undefined).map(([ar, w]) => ({ value: areaRaw[ar]!, weight: w }))) ?? 0;
   const overall = calibrate(overallRaw);
 
-  // 6. Mode scores.
+  // 8. Mode scores.
   const dimSim = (d: string) => dims.find((x) => x.dimension === d)?.sim;
+  const mean = (ds: string[]) => weightedMean(ds.map(dimSim).filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 }))) ?? undefined;
   const blend = (parts: [number | undefined, number][]) =>
     weightedMean(parts.filter(([v]) => v !== undefined).map(([v, w]) => ({ value: v!, weight: w }))) ?? 0;
   const modeScores = modes.map((mode) => {
-    let raw = 0;
+    let raw: number;
     if (mode === "friendship") {
-      raw = blend([[areaRaw.interests, 0.35], [areaRaw.lifestyle, 0.25], [areaRaw.mind, 0.2], [areaRaw.personality, 0.15], [areaRaw.cosmic, cosmicWeight * 0.15]]);
+      raw = blend([
+        [areaRaw.interests, 0.25], [areaRaw.lifestyle, 0.18], [areaRaw.communication, 0.15], [areaRaw.mind, 0.12],
+        [areaRaw.personality, 0.1], [areaRaw.values, 0.08], [areaRaw.friendship, 0.12], [areaRaw.cosmic, cosmicWeight * 0.15],
+      ]);
     } else if (mode === "professional") {
-      const workStyle = weightedMean([dimSim("conscientiousness"), dimSim("spontaneity")].filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 })));
-      raw = blend([[weightedMean([dimSim("career_drive"), dimSim("risk")].filter((x): x is number => x !== undefined).map((v) => ({ value: v, weight: 1 }))) ?? undefined, 0.35], [dimSim("pro_goal"), 0.3], [workStyle ?? undefined, 0.2], [areaRaw.mind, 0.15], [dimSim("growth"), 0.1]]);
+      raw = blend([
+        [mean(["career_drive", "risk"]), 0.2], [dimSim("pro_goal"), 0.2],
+        [mean(["work_pace", "structure", "teamwork", "feedback", "always_on", "conscientiousness"]), 0.2],
+        [mean(["work_role", "lead"]), 0.15], [areaRaw.mind, 0.1], [mean(["mission", "growth"]), 0.1], [areaRaw.type, 0.05],
+      ]);
     } else {
-      raw = blend([[areaRaw.relationship, 0.3], [areaRaw.values, 0.25], [areaRaw.lifestyle, 0.15], [areaRaw.mind, 0.1], [areaRaw.personality, 0.1], [areaRaw.cosmic, cosmicWeight * 0.25]]);
+      raw = blend([
+        [areaRaw.relationship, 0.25], [dimSim("security"), 0.05], [areaRaw.values, 0.2], [areaRaw.communication, 0.15],
+        [areaRaw.lifestyle, 0.1], [areaRaw.personality, 0.1], [areaRaw.mind, 0.05], [areaRaw.type, 0.05], [areaRaw.cosmic, cosmicWeight * 0.25],
+      ]);
     }
     let score = calibrate(raw);
     if (mode === "romantic" && kidsConflict) score = Math.min(score, 45);
     return { mode, label: MODE_LABELS[mode], score, tier: tierFor(score) };
   });
 
-  // 7. Top 3 alignments (never sensitive dimensions).
-  const candidates: Alignment[] = [];
+  // 9. Top 3 alignments (never sensitive dimensions; type and zodiac have their own lines).
+  const candidates: Alignment[] = [...extra];
   for (const d of dims) {
     const info = DIMENSIONS[d.dimension];
-    if (info.sensitive) continue;
+    if (!info || info.sensitive) continue;
     if (d.dimension === "interests") {
       if (shared.length >= 2) {
         const names = shared.slice(0, 2).map((x) => (INTEREST_LABEL[x] ?? x).toLowerCase());
@@ -310,12 +444,7 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
       }
       continue;
     }
-    if (d.dimension === "zodiac") continue; // shown on its own cosmic line
-    if (d.dimension === "pro_goal") {
-      if (proPair && PRO_ALIGN_TEXT[proPair]) candidates.push({ dimension: "pro_goal", area: "ambition", text: PRO_ALIGN_TEXT[proPair], strength: 0.95 });
-      continue;
-    }
-    if (d.posA === undefined || d.posB === undefined || d.sim < 0.75) continue;
+    if (d.posA === undefined || d.posB === undefined || d.sim < 0.75 || info.match === "complement") continue;
     const mid = (d.posA + d.posB) / 2;
     const extremity = Math.abs(mid - 3) / 2;
     const text = mid >= 3.75 ? info.bothHigh : mid <= 2.25 ? info.bothLow : info.bothMid;
@@ -331,16 +460,16 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
     if (alignments.length === 3) break;
   }
 
-  // 8. Differences (for the full report, never sensitive).
+  // 10. Differences (for the full report, never sensitive).
   const differences = dims
-    .filter((d) => !DIMENSIONS[d.dimension].sensitive && DIFF_TEXT[d.dimension] && d.sim <= 0.5)
+    .filter((d) => !DIMENSIONS[d.dimension]?.sensitive && DIFF_TEXT[d.dimension] && d.sim <= 0.5)
     .sort((x, y) => x.sim - y.sim || x.dimension.localeCompare(y.dimension))
-    .slice(0, 3)
+    .slice(0, 4)
     .map((d) => ({ dimension: d.dimension, area: d.area, text: DIFF_TEXT[d.dimension] }));
 
-  // 9. Conversation starter: shared interest first, then a playful difference, then generic.
+  // 11. Conversation starter: shared interest first, then a playful difference, then generic.
   const h = hash(seed);
-  let starter: string | null = null;
+  let starter: string;
   const interestStarters = shared.filter((x) => INTEREST_STARTERS[x]);
   if (interestStarters.length) {
     starter = INTEREST_STARTERS[interestStarters[h % interestStarters.length]];
@@ -350,6 +479,7 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
   }
 
   const areas = (Object.keys(areaRaw) as Area[]).map((area) => ({ area, label: AREA_LABELS[area], score: calibrate(areaRaw[area]!) }));
+  const progressOf = (p: ProfileData) => { const { answered, total } = quizProgress(p.answers, p.modes); return total ? answered / total : 0; };
 
   return {
     engineVersion: ENGINE_VERSION,
@@ -362,6 +492,8 @@ export function compare(a: ProfileData, b: ProfileData, seed: string): RevealRes
     areas,
     differences,
     cosmic,
+    types,
+    depth: Math.round(Math.min(progressOf(a), progressOf(b)) * 100) / 100,
     lowConfidence: Math.min(completeness(a), completeness(b)) < 0.8,
   };
 }

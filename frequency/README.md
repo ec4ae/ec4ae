@@ -8,7 +8,8 @@ This is a mobile-first web app (Next.js + Supabase). Phone cameras open the QR l
 
 | Part | Where | Status |
 | --- | --- | --- |
-| Scoring engine (personality, how you think, values, lifestyle, hobbies, zodiac, modes, top 3, starters, low-score ranges) | `src/lib/engine/` | Done, 19 tests |
+| 100-question quiz in 10 chapters (42 unlock the card, the rest is an optional deep dive) | `src/lib/engine/questions.ts` | Done |
+| Scoring engine (Big Five, four-letter type, thinking style, values, lifestyle, communication, work style and roles, love and attachment, friend role, hobbies, zodiac; modes, top 3, starters, low-score ranges) | `src/lib/engine/` | Done, 27 tests |
 | Database schema, security rules, helpers | `supabase/migrations/0001_init.sql` | Done, run against Postgres 16 |
 | API: profile, permanent card codes, scan, consent, reveal, save/connect/delete/block/report | `src/app/api/`, `src/lib/server/frequency.ts` | Done, not yet run against a live Supabase project |
 | Screens: assessment, card, scan landing, consent, reveal, full report, saved, settings | `src/app/` | Done, builds |
