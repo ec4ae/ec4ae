@@ -44,3 +44,17 @@ Opened as a file, progress stays in the browser. Published as a claude.ai artifa
 `content/info.js` shows the date the facts were checked. Review it when the AICPA posts new blueprints, score dates or pass rates, and when the IRS posts new inflation amounts. Tax lessons and questions use 2026 amounts.
 
 Independent material, not affiliated with the AICPA, NASBA or any review provider. AI helped write it and no CPA has reviewed it yet.
+
+## Launching the public version
+
+The same files run as a public site with accounts once `js/config.js` is filled in. Until then the course works without accounts.
+
+1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor, once.
+2. In Authentication, URL Configuration, set the Site URL to the public address of the course and add it as a redirect URL.
+3. In Authentication, connect an email sender (custom SMTP). Supabase's built-in sender is only for testing and will not reach the public. Set the minimum password length to 8.
+4. Put the project URL and the publishable key in `js/config.js`. Never use a secret key there.
+5. In the GitHub repository settings, open Pages and deploy from the branch that holds this folder, at the root. The course appears at `https://<owner>.github.io/<repo>/cpa-course/`.
+6. Create your own account on the site, then make it a moderator in the SQL editor: `update tt.profiles set role='mod' where name='your display name';`
+
+`supabase/test.sql` checks who can read and change what. Run it only on a throwaway database: it needs `schema.sql` loaded, and it undoes its own changes.
+The AI tutor is not part of the public version, because every question would cost the site owner money.

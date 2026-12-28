@@ -16,7 +16,7 @@
   <div class="tools"><button class="btn small ghost" data-tool="calc">Calculator</button><button class="btn small ghost" data-tool="sheet">Sheet</button><button class="btn small ghost" data-tool="tutor">Tutor</button></div>
   <small id="sync"></small>
  </header>
- <main id="main"><h1>Tick and Tie</h1><p>Loading your CPA course...</p></main>
+ <div><main id="main"><h1>Tick and Tie</h1><p>Loading your CPA course...</p></main><p class="foot">Independent course, not affiliated with the AICPA, NASBA or Becker. Written with AI and not yet reviewed by a CPA. <a href="#rules">Rules and privacy</a></p></div>
 </div>
 <aside class="tool" id="calc" aria-label="Calculator" hidden><div class="thead"><b>Calculator</b><button class="btn small ghost close">Close</button></div><input id="cin" aria-label="Calculation" autocomplete="off" placeholder="(1200 - 300) * 21%"><output id="cout">0</output><div class="keys"></div></aside>
 <aside class="tool" id="sheet" aria-label="Scratch spreadsheet" hidden><div class="thead"><b>Scratch sheet</b><button class="btn small ghost" id="sclear">Clear</button><button class="btn small ghost close">Close</button></div><p class="hint">Start a formula with =, such as =A1*21% or =SUM(A1:A5)</p><div id="grid"></div></aside>
@@ -35,6 +35,8 @@
 <script src="js/quiz.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/community.js"></script>
+<script src="js/config.js"></script>
+<script src="js/public.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

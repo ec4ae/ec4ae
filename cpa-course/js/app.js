@@ -1,5 +1,5 @@
 /* Screens and startup. */
-const main=document.getElementById('main'),NAV=[['home','Today'],['course','Course'],['practice','Practice'],['sims','Simulations'],['cards','Flashcards'],['exam','Exams'],['planner','Planner'],['community','Community'],['reference','Reference']];
+const main=document.getElementById('main'),NAV=[['home','Today'],['course','Course'],['practice','Practice'],['sims','Simulations'],['cards','Flashcards'],['exam','Exams'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
 const barRow=(t,p,v)=>`<div class="brow"><span>${inline(t)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></span><b>${v}</b></div>`;
 const nice=(s,o={month:'long',day:'numeric',year:'numeric'})=>pdate(s).toLocaleDateString([],o);
 const nextMod=sec=>COURSE.of(sec).find(m=>!S.mod[m.id]?.[0])||COURSE.of(sec).map(m=>({m,s:modStat(m)})).sort((a,b)=>a.s.right/a.s.n-b.s.right/b.s.n)[0].m;
@@ -124,7 +124,7 @@ function route(){
  else if(h.startsWith('sim-')&&COURSE.tbs.some(t=>t.id===h.slice(4)))SimPage(main,COURSE.tbs.find(t=>t.id===h.slice(4)));
  else if(h==='course')Course();else if(h==='practice')Practice();
  else if(h==='sims')main.innerHTML=`<h1>Simulations</h1><p class="lead">${COURSE.tbs.length} task-based simulations with exhibits, journal entries, document review and research. Your work is kept if you leave and come back.</p>${COURSE.order.map(s=>`<h2>${s}</h2>${simList(s)}`).join('')}`;
- else if(h==='cards')Cards();else if(h==='exam')Exam(main);else if(h==='planner')Planner();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else Home();
+ else if(h==='cards')Cards();else if(h==='exam')Exam(main);else if(h==='planner')Planner();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
  if(moved)scrollTo(0,0);
 }
 const syncText=()=>{document.getElementById('sync').textContent=cloud.status==='synced'?'Progress saved to your account':'Progress saved in this browser'};
@@ -134,13 +134,13 @@ addEventListener('hashchange',route);document.addEventListener('sync',()=>{syncT
 document.addEventListener('state',()=>{if((location.hash||'#home')==='#home')Home()});
 Tools.init();syncText();route();
 (async()=>{
- const use=async n=>{try{return await globalThis.claude?.use(n)??null}catch{return null}};
+ const pub=globalThis.Public?.on?Public:null,use=async n=>{try{return await(pub||globalThis.claude)?.use(n)??null}catch{return null}};
  use('sample').then(f=>{Tutor.fn=f;Tutor.draw()});
  use('tts').then(t=>{Voice.t=t;if(t&&/^#m-/.test(location.hash)&&document.querySelector('.lesson')&&scrollY<80)route()});
  const[db,user]=await Promise.all([use('db'),use('user')]);
  cloud.user=user;cloud.id=user?await user.id():null;
  if(!db||!cloud.id){Comm.state='off';Comm.form();Comm.paint();return}
  cloud.db=db;Comm.owner=await user.isOwner().catch(()=>false);Comm.readonly=await user.can('data.write').catch(()=>null)===false;
- connectState();Comm.start();if(location.hash==='#community')Comm.form();
+ connectState();if(!pub||Comm.named())Comm.start();if(pub){if(location.hash==='#community')route();return}if(location.hash==='#community')Comm.form();
  const room=await use('room');if(room){Comm.room=room;room.onPeers(({peers})=>{Comm.peers=peers;Comm.who(peers.map(p=>p.by).filter(Boolean))},()=>{Comm.room=null})}
 })();
