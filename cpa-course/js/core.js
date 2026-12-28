@@ -1,0 +1,49 @@
+/* Course registry and the small text format that lessons are written in (see README). */
+globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
+ add(sec,txt){
+  let m=null,q=null;const areas=this.areas[sec]=[];
+  for(const raw of txt.split('\n')){
+   const l=raw.trimEnd();
+   if(l.startsWith('@ ')){const[n,w,t]=l.slice(2).split('|');areas.push({n:+n,w,t,mid:w.split('-').reduce((a,b)=>+a + +b)/2});continue}
+   if(l.startsWith('#M ')){const[id,a,t,min]=l.slice(3).split('|');m={id,sec,area:+a,title:t,min:+min,body:[],qs:[],cards:[]};this.mods.push(m);q=null;continue}
+   if(!m)continue;
+   if(l.startsWith('? ')){q={id:m.id+'.'+hash(l),mod:m.id,q:l.slice(2),opts:[],why:''};m.qs.push(q);continue}
+   if(l.startsWith('% ')){const[f,b]=l.slice(2).split(' :: ');m.cards.push({id:m.id+'.'+hash(f),mod:m.id,f,b});q=null;continue}
+   if(q&&/^[+-] /.test(l)){q.opts.push({t:l.slice(2),ok:l[0]==='+'});continue}
+   if(q&&l.startsWith('= ')){q.why=l.slice(2);continue}
+   if(!q&&l)m.body.push(l);
+  }
+ },
+ mod(id){return this.mods.find(m=>m.id===id)},
+ of(sec){return this.mods.filter(m=>m.sec===sec)}
+};
+function hash(s){let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*/g,'$1<i>$2</i>');
+const isNum=s=>/^[(\-$€]*[\d,.]+[%)]*$/.test(s.trim());
+function table(rows){
+ const c=rows.map(r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim())),h=c.shift();
+ return `<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${c.length&&c.every(r=>!r[i]||isNum(r[i]))&&c.some(r=>r[i])?' class="num"':''}>${inline(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map(x=>`<td${isNum(x)?' class="num"':''}>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+/* Lesson lines to HTML: ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example */
+function lesson(lines){
+ let out='',buf=[],kind='';
+ const flush=()=>{if(buf.length)out+=kind==='|'?table(buf):`<${kind}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${kind}>`;buf=[];kind=''};
+ const push=(k,x)=>{if(kind!==k)flush();kind=k;buf.push(x)};
+ for(const l of lines){
+  if(l[0]==='|')push('|',l);
+  else if(l.startsWith('* '))push('ul',l.slice(2));
+  else if(/^\d+\. /.test(l))push('ol',l.replace(/^\d+\. /,''));
+  else{flush();
+   if(l.startsWith('## '))out+=`<h2>${inline(l.slice(3))}</h2>`;
+   else if(l.startsWith('! '))out+=`<div class="note trap"><b>Exam trap</b><p>${inline(l.slice(2))}</p></div>`;
+   else if(l.startsWith('~ '))out+=`<div class="note mem"><b>Memory aid</b><p>${inline(l.slice(2))}</p></div>`;
+   else if(l.startsWith('$ '))out+=`<div class="note ex"><b>Worked example</b>${l.slice(2).split(' // ').map(x=>`<p>${inline(x)}</p>`).join('')}</div>`;
+   else out+=`<p>${inline(l)}</p>`;}
+ }
+ flush();return out;
+}
+/* Exhibit text: paragraphs and tables */
+const exhibit=t=>t.split(/\n\n+/).map(b=>b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
+const plain=lines=>lines.filter(l=>l[0]!=='|').map(l=>l.replace(/^(## |\* |! |~ |\$ |\d+\. )/,(m)=>m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
+if(typeof module!=='undefined')module.exports={esc,inline,lesson,exhibit,table,plain,hash};

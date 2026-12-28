@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tick and Tie CPA review</title>
+<meta name="claude:search" content="A CPA exam review course for the 2027 blueprints covering FAR, AUD, REG, BAR, ISC and TCP. Study lessons, homework questions with explanations, task-based simulations, flashcards, number drills and timed practice exams, build a study plan, and join a community with discussions, study groups and a leaderboard. White pages, black type and one yellow slab. Also called a CPA study app, test prep or question bank.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+ <header class="side">
+  <a class="brand" href="#home">Tick and Tie</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="tools"><button class="btn small ghost" data-tool="calc">Calculator</button><button class="btn small ghost" data-tool="sheet">Sheet</button><button class="btn small ghost" data-tool="tutor">Tutor</button></div>
+  <small id="sync"></small>
+ </header>
+ <main id="main"><h1>Tick and Tie</h1><p>Loading your CPA course...</p></main>
+</div>
+<aside class="tool" id="calc" aria-label="Calculator" hidden><div class="thead"><b>Calculator</b><button class="btn small ghost close">Close</button></div><input id="cin" aria-label="Calculation" autocomplete="off" placeholder="(1200 - 300) * 21%"><output id="cout">0</output><div class="keys"></div></aside>
+<aside class="tool" id="sheet" aria-label="Scratch spreadsheet" hidden><div class="thead"><b>Scratch sheet</b><button class="btn small ghost" id="sclear">Clear</button><button class="btn small ghost close">Close</button></div><p class="hint">Start a formula with =, such as =A1*21% or =SUM(A1:A5)</p><div id="grid"></div></aside>
+<aside class="tool" id="tutor" aria-label="Tutor" hidden><div class="thead"><b>Tutor</b><button class="btn small ghost" id="tstop" hidden>Stop</button><button class="btn small ghost" id="tnew">New chat</button><button class="btn small ghost close">Close</button></div><div id="tlog" aria-live="polite"></div><form id="tform"><label>Your question<textarea id="tq" rows="2" maxlength="2000"></textarea></label><button class="btn small">Send</button></form></aside>
+<script src="js/core.js"></script>
+<script src="content/info.js"></script>
+<script src="content/far.js"></script>
+<script src="content/aud.js"></script>
+<script src="content/reg.js"></script>
+<script src="content/bar.js"></script>
+<script src="content/isc.js"></script>
+<script src="content/tcp.js"></script>
+<script src="content/tbs.js"></script>
+<script src="content/drills.js"></script>
+<script src="js/store.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/community.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
