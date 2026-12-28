@@ -1,6 +1,6 @@
 /* Turns the written narration into words the voice model reads correctly. Usage: node speech.js > segments.json */
 const path=require('path'),root=path.join(__dirname,'../..');
-const{hash}=require(path.join(root,'js/core.js'));for(const s of['far','aud','reg','bar','isc','tcp'])require(path.join(root,'video',s+'.js'));
+const{hash}=require(path.join(root,'js/core.js'));for(const s of['far','aud','reg','bar','isc','tcp']){require(path.join(root,'video',s+'.js'));const f=path.join(root,'video/deep',s+'.js');if(require('fs').existsSync(f))require(f)}
 const ones='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),tens='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 const two=n=>n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?'-'+ones[n%10]:'');
 const num=n=>n<100?two(n):n<1000?two(Math.floor(n/100))+' hundred'+(n%100?' '+two(n%100):''):n<1e6?num(Math.floor(n/1000))+' thousand'+(n%1000?' '+num(n%1000):''):num(Math.floor(n/1e6))+' million'+(n%1e6?' '+num(n%1e6):'');

@@ -29,6 +29,14 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
    else if(k==='>'){v.seg.push({say:x});pend.forEach((it,i)=>{it.n=i;it.of=pend.length});pend=[]}
   }
  },
+ /* Longer second halves (video/deep). Their scenes go in before the recap of the video that is already there. */
+ videoMore(txt){
+  const old=this.videos;this.videos={};this.video(txt);const add=this.videos;this.videos=old;
+  for(const id in add){
+   const v=old[id],a=add[id],sc=a.scenes.slice(1),n=v.scenes.length-1,at=v.scenes[n].at,d=a.seg.length,mv=(x,k)=>{x.at+=k;x.items.forEach(i=>i.at+=k)};
+   sc.forEach(x=>mv(x,at));mv(v.scenes[n],d);v.scenes.splice(n,0,...sc);v.seg.splice(at,0,...a.seg);
+  }
+ },
  mod(id){return this.mods.find(m=>m.id===id)},
  of(sec){return this.mods.filter(m=>m.sec===sec)}
 };
