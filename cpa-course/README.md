@@ -5,10 +5,14 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Part | Where |
 | --- | --- |
 | Lessons, homework questions, flashcards | `content/{far,aud,reg,bar,isc,tcp}.js` |
-| Task-based simulations | `content/tbs.js` |
+| More questions, added to the same modules | `content/more.js` |
+| Task-based simulations | `content/tbs.js`, `content/tbs2.js` |
+| Literature index for research parts | `content/lit.js` |
+| Lesson videos: scripts, sound, how to change them | `video/` (see `video/README.md`) |
 | Number drills that generate new questions | `content/drills.js` |
 | Exam format, 2027 changes, dates, tax table, formulas, sources | `content/info.js` |
-| Screens | `js/app.js`, `js/quiz.js`, `js/tools.js`, `js/community.js` |
+| Screens | `js/app.js`, `js/quiz.js`, `js/video.js`, `js/tools.js`, `js/community.js` |
+| Practice test room and timed exams | `js/room.js` |
 | Progress and sync | `js/store.js` |
 
 ## Adding content
@@ -29,11 +33,13 @@ $ worked example // next line
 % card front :: card back
 ```
 
-Question ids come from the question text, so rewording a question resets saved progress on it. Check any change with:
+`#+ far-6` adds questions to a module that already exists. Question ids come from the question text, so rewording a question resets saved progress on it. Check any change with:
 
 ```bash
 node cpa-course/test/content.test.js
 ```
+
+The full-length exam uses the real counts for each section (for example 50 questions and 7 simulations for FAR). The test fails if a section no longer has enough for one.
 
 ## Where data lives
 

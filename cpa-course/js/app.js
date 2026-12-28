@@ -1,25 +1,33 @@
 /* Screens and startup. */
-const main=document.getElementById('main'),NAV=[['home','Today'],['course','Course'],['practice','Practice'],['sims','Simulations'],['cards','Flashcards'],['exam','Exams'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
+const main=document.getElementById('main'),NAV=[['home','Home'],['course','Course'],['practice','Practice'],['sims','Simulations'],['exam','Practice exams'],['cards','Flashcards'],['find','Search'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
 const barRow=(t,p,v)=>`<div class="brow"><span>${inline(t)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></span><b>${v}</b></div>`;
 const nice=(s,o={month:'long',day:'numeric',year:'numeric'})=>pdate(s).toLocaleDateString([],o);
-const nextMod=sec=>COURSE.of(sec).find(m=>!S.mod[m.id]?.[0])||COURSE.of(sec).map(m=>({m,s:modStat(m)})).sort((a,b)=>a.s.right/a.s.n-b.s.right/b.s.n)[0].m;
+/* The steps of a module, in study order: [step, name, detail, done] */
+function stepsOf(m){
+ const s=modStat(m),sm=COURSE.tbs.filter(t=>t.mod===m.id),k=m.cards.filter(c=>S.card[c.id]).length;
+ return[['watch','Watch',vidLen(m.id),!!S.vid[m.id]?.[0]],['read','Read','Lesson',s.read],['work','Questions',`${s.seen}/${s.n}`,s.seen===s.n],...(sm.length?[['sim',sm.length>1?'Simulations':'Simulation',`${sm.filter(t=>S.sim[t.id]).length}/${sm.length}`,sm.every(t=>S.sim[t.id])]]:[]),['card','Flashcards',`${k}/${m.cards.length}`,k===m.cards.length]];
+}
+const nextStep=m=>stepsOf(m).find(x=>!x[3]);
+const stepLink=(m,k)=>`#m-${m.id}-${k}`;
+const DO={watch:'Watch the video',read:'Read the lesson',work:'Do the questions',sim:'Try the simulation',card:'Learn the flashcards'};
+const nextMod=sec=>COURSE.of(sec).find(m=>{const s=modStat(m);return!s.read||s.seen<s.n})||COURSE.of(sec).map(m=>({m,s:modStat(m)})).sort((a,b)=>a.s.right/a.s.n-b.s.right/b.s.n)[0].m;
 const daysTo=d=>Math.round((pdate(d)-pdate(dkey()))/864e5);
 
 function Home(){
- const p=getset('plan',{}),sec=p.sec||'FAR',nx=nextMod(sec),ms=modStat(nx),dc=allCards().filter(c=>S.card[c.id]&&due(c)).length,mi=COURSE.mods.flatMap(m=>m.qs).filter(q=>missed(q.id)).length,d=p.date?daysTo(p.date):null;
- const ms2=COURSE.of(sec),lv=Joy.level(),t=Joy.today(),g=Joy.goal(),sk=streak(),pt=Joy.patches();
- main.innerHTML=`<section class="hero" style="--sec:var(--${sec})">${Art.sky}${Art.hills}<div class="say1"><p class="chip">${d!==null&&d>=0?`<b>${d}</b> ${d===1?'day':'days'} until ${sec}`:`<a href="#planner">Set your ${sec} exam date</a>`}</p><h1>${ms.read?'Strengthen':'Up next'}: ${esc(nx.title)}</h1><p>${nx.min} minutes to read, then ${nx.qs.length} questions.</p><div class="row"><a class="btn" href="#m-${nx.id}">${ms.read?'Review lesson':'Start climbing'}</a><button class="btn ghost" id="q10">10 mixed questions</button>${local.get(EX)?'<a class="btn ghost" href="#exam">Resume your exam</a>':''}</div></div>${Art.peak(sec,ms2,nx)}</section>
- <section class="trio"><div>${Art.ring(100*t/g,t,'')}<p><b>${t>=g?'Goal reached':`${g-t} to go today`}</b><label class="goal">Daily goal <select id="goal">${[10,20,40,60].map(n=>`<option ${n===g?'selected':''}>${n}</option>`).join('')}</select></label></p></div><div><span class="blob BAR">${Art.icon('flame')}</span><p><b>${sk}-day streak</b>${sk?t?'Safe for today':'Answer one to keep it':'Starts with one answer'}</p></div><div class="lv"><span class="blob ISC">${lv.n}</span><p><b>${lv.name}</b><span class="track"><i style="width:${lv.pct}%"></i></span>${lv.left} points to the next camp</p></div></section>
- <section class="quick"><a class="tile TCP" href="#cards">${Art.icon('cards')}<b>${dc?`${dc} ${dc===1?'card':'cards'} due`:'Flashcards'}</b><span>${dc?'Catch them before they fade':'Learn a new deck'}</span></a><a class="tile FAR" href="#practice" id="tomiss">${Art.icon('practice')}<b>${mi?`${mi} to win back`:'Nothing missed'}</b><span>${mi?'Questions you missed last time':'Missed questions collect here'}</span></a><a class="tile AUD" href="#community" id="today">${Art.icon('community')}<b>Question of the day</b><span>One question, same for everyone</span></a></section>
- <h2>Your six peaks</h2><div class="peaks">${COURSE.order.map(s=>{const x=secStat(s);return`<a class="tile ${s}" href="#s-${s.toLowerCase()}">${Art.ring(x.ready,x.ready+'%')}<b>${s}</b><span>${COURSE.sections[s].type}</span><small>${x.read}/${x.mods} lessons, ${x.acc===null?'no answers yet':Math.round(100*x.acc)+'% accuracy'}</small></a>`}).join('')}</div>
+ const p=getset('plan',{}),sec=curSec(),nx=nextMod(sec),st=stepsOf(nx),go=nextStep(nx)||st[0],dc=allCards().filter(c=>S.card[c.id]&&due(c)).length,mi=COURSE.mods.flatMap(m=>m.qs).filter(q=>missed(q.id)).length,d=p.date&&p.sec===sec?daysTo(p.date):null;
+ const all=COURSE.of(sec),lv=Joy.level(),t=Joy.today(),g=Joy.goal(),sk=streak(),pt=Joy.patches(),x=local.get(EX);
+ main.innerHTML=`<section class="hero" style="--sec:var(--${sec})">${Art.sky}${Art.hills}<div class="say1"><p class="chip">${d!==null&&d>=0?`<b>${d}</b> ${d===1?'day':'days'} until ${sec}`:`${sec}, module ${all.indexOf(nx)+1} of ${all.length}`}</p><h1>${esc(nx.title)}</h1><ol class="mini">${st.map(([k,n,v,ok])=>`<li${ok?' class="on"':k===go[0]?' class="at"':''}><a href="${stepLink(nx,k)}">${ok?Art.icon('tick'):Art.icon(k)}<span>${n}</span></a></li>`).join('')}</ol><div class="row"><a class="btn big1" href="${stepLink(nx,go[0])}">${DO[go[0]]}${go[0]==='watch'?`, ${vidLen(nx.id)} min`:''}</a><a class="btn ghost" href="#course">All ${sec} lessons</a></div></div>${Art.peak(sec,all,nx)}</section>
+ ${x&&x.stage!=="intro"?`<a class="resume" href="#exam">${Art.icon('exam')}<span><b>Your ${x.sec} practice exam is waiting</b>Pick up where you left off</span></a>`:''}
+ <h2>Jump in</h2><section class="quick four"><button class="tile FAR" id="q10">${Art.icon('practice')}<b>10 quick questions</b><span>Mixed ${sec}</span></button><a class="tile ISC" href="#sims">${Art.icon('sims')}<b>Simulations</b><span>${COURSE.tbs.filter(t=>t.sec===sec).length} for ${sec}, on an exam-style screen</span></a><a class="tile BAR" href="#exam">${Art.icon('exam')}<b>Practice exam</b><span>Full, half or mini, on the clock</span></a><a class="tile TCP" href="#cards">${Art.icon('cards')}<b>${dc?`${dc} ${dc===1?'card':'cards'} due`:'Flashcards'}</b><span>${dc?'Review before you forget':'Learn a new deck'}</span></a></section>
+ <section class="trio"><div>${Art.ring(100*t/g,t,'')}<p><b>${t>=g?'Goal reached':`${g-t} to go today`}</b><label class="goal">Daily goal <select id="goal">${[10,20,40,60].map(n=>`<option ${n===g?'selected':''}>${n}</option>`).join('')}</select></label></p></div><div><span class="blob BAR">${Art.icon('flame')}</span><p><b>${sk}-day streak</b>${sk?t?'Safe for today':'Answer one to keep it':'Starts with one answer'}</p></div><div><span class="blob FAR">${mi>99?'99+':mi}</span><p><b>${mi?'To win back':'Nothing missed'}</b>${mi?'<button class="link" id="tomiss">Retry missed questions</button>':'Missed questions collect here'}</p></div></section>
+ <h2>All sections</h2><div class="peaks">${COURSE.order.map(s=>{const x=secStat(s);return`<a class="tile ${s}" href="#s-${s.toLowerCase()}">${Art.ring(x.ready,x.ready+'%')}<b>${s}</b><span>${COURSE.sections[s].type}</span><small>${x.read}/${x.mods} lessons, ${x.acc===null?'no answers yet':Math.round(100*x.acc)+'% accuracy'}</small></a>`}).join('')}</div>
  <p class="hint">Mastery weighs questions you last got right by exam area (65%), best simulation scores (25%) and lessons read (10%). It measures progress through this course and does not predict an exam score.</p>
- <h2>Patches, ${pt.filter(x=>x[2]).length} of ${pt.length}</h2><ul class="patches">${pt.map(x=>`<li${x[2]?'':' class="off"'}>${Art.patch(x[2],x[3],x[4])}<b>${x[0]}</b><small>${x[1]}${x[2]?', earned':''}</small></li>`).join('')}</ul>
+ <h2>Patches, ${pt.filter(x=>x[2]).length} of ${pt.length}</h2><p class="lvl"><b>Level ${lv.n}: ${lv.name}.</b> ${lv.left} points to the next camp.</p><ul class="patches">${pt.map(x=>`<li${x[2]?'':' class="off"'}>${Art.patch(x[2],x[3],x[4])}<b>${x[0]}</b><small>${x[1]}${x[2]?', earned':''}</small></li>`).join('')}</ul>
  <aside class="news"><h2>What changes in 2027</h2><p>New blueprints start on January 1, 2027. Testing stops July 1 to 11 and returns on July 12 on a new exam platform, with slower Core score releases for about a year. <a href="#reference">See dates and details</a></p></aside>`;
- Art.place(main,ms2,nx);
+ Art.place(main,all,nx);
  main.querySelector('#goal').onchange=e=>{setset('goal',+e.target.value);Home()};
  main.querySelector('#q10').onclick=()=>startSet({sec,n:10,filter:'all',drills:true});
- main.querySelector('#tomiss').onclick=e=>{e.preventDefault();startSet({sec:'',n:20,filter:'missed'})};
- main.querySelector('#today').onclick=()=>{Comm.tab='today'};
+ const b=main.querySelector('#tomiss');if(b)b.onclick=()=>startSet({sec:'',n:20,filter:'missed'});
 }
 function startSet(o){PracticeRun=o;location.hash==='#practice'?route():location.hash='practice'}
 let PracticeRun=null;
@@ -33,41 +41,55 @@ function buildSet(o){
 }
 function Practice(){
  if(PracticeRun){const o=PracticeRun;PracticeRun=null;main.innerHTML='<h1>Practice</h1><div id="quiz"></div>';return Quiz(main.querySelector('#quiz'),buildSet(o),{again:()=>startSet(o)})}
- const cur=getset('plan',{}).sec||'FAR';
+ const cur=curSec();
  main.innerHTML=`<h1>Practice</h1><p class="lead">${COURSE.mods.reduce((a,m)=>a+m.qs.length,0)} written questions with explanations, plus ${COURSE.drills.length} number drills that never repeat.</p><form class="panel form" id="pf"><label>Section<select id="fsec">${secOpts(cur,'All sections')}</select></label><label>Content area<select id="farea"></select></label><label>Module<select id="fmod"></select></label><label>Questions<select id="ffil"><option value="all">All</option><option value="new">Not seen yet</option><option value="missed">Missed last time</option><option value="flagged">Flagged</option></select></label><label>How many<select id="fn"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label><label>Number drills<select id="fdr"><option value="mix">Mix some in</option><option value="no">Leave out</option><option value="only">Drills only</option></select></label><button class="btn">Start</button></form><h2>Weakest modules in <span id="ws"></span></h2><div class="bars" id="weak"></div>`;
  const $=i=>main.querySelector(i),fill=()=>{const s=$('#fsec').value,a=$('#farea').value;$('#fmod').innerHTML='<option value="">All modules</option>'+COURSE.mods.filter(m=>(!s||m.sec===s)&&(!a||m.area===+a)).map(m=>`<option value="${m.id}">${s?'':m.sec+': '}${esc(m.title)}</option>`).join('')};
  const areas=()=>{const s=$('#fsec').value;$('#farea').innerHTML='<option value="">All areas</option>'+(COURSE.areas[s]||[]).map(a=>`<option value="${a.n}">${esc(a.t)}</option>`).join('');fill();const v=s||cur;$('#ws').textContent=v;$('#weak').innerHTML=COURSE.of(v).map(m=>({m,s:modStat(m)})).sort((a,b)=>a.s.right/a.s.n-b.s.right/b.s.n).slice(0,5).map(({m,s})=>`<a href="#m-${m.id}">${barRow(m.title,100*s.right/s.n,`${s.right}/${s.n}`)}</a>`).join('')};
  $('#fsec').onchange=areas;$('#farea').onchange=fill;areas();
  $('#pf').onsubmit=e=>{e.preventDefault();const d=$('#fdr').value;startSet({sec:$('#fsec').value,area:$('#farea').value,mod:$('#fmod').value,filter:$('#ffil').value,n:+$('#fn').value,drills:d!=='no'&&($('#ffil').value==='all'||d==='only'),only:d==='only'?'drills':''})};
 }
-function Course(sec){
- if(!sec){
-  main.innerHTML=`<h1>Course</h1><p class="lead">Pass the three Core sections and one Discipline. Pick a section to see its lessons, or search everything.</p><label class="search">Search lessons, questions and cards<input id="find" type="search" autocomplete="off" placeholder="Try: goodwill, wash sale, RTO"></label><div id="found"></div><div class="secs">${COURSE.order.map(s=>{const c=COURSE.sections[s],x=secStat(s);return`<a class="sec tile ${s}" href="#s-${s.toLowerCase()}"><b>${s}</b><span>${c.name}</span><small>${c.type}. ${x.mods} modules, ${x.n} questions, 3 simulations</small><span class="track"><i style="width:${x.ready}%"></i></span></a>`}).join('')}</div>`;
-  const f=main.querySelector('#find'),o=main.querySelector('#found');
-  f.oninput=()=>{const v=f.value.trim().toLowerCase();if(v.length<2){o.innerHTML='';return}const r=COURSE.mods.map(m=>{const b=plain(m.body).join(' ')+' '+m.body.filter(l=>l[0]==='|').join(' '),i=b.toLowerCase().indexOf(v),c=m.cards.find(c=>(c.f+c.b).toLowerCase().includes(v)),q=m.qs.filter(q=>(q.q+q.why).toLowerCase().includes(v)).length,t=m.title.toLowerCase().includes(v);return{m,sc:(t?5:0)+(i>=0?3:0)+(c?2:0)+q*.5,s:i>=0?(i>50?'...':'')+b.slice(Math.max(0,i-50),i+110)+'...':c?c.f+': '+c.b:'',q}}).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc);o.innerHTML=r.length?`<ul class="plain found">${r.slice(0,12).map(x=>`<li><a href="#m-${x.m.id}"><b>${x.m.sec}: ${esc(x.m.title)}</b></a><br>${esc(x.s.replace(/\*\*/g,''))} <span class="by">${x.q?x.q+' matching question'+(x.q>1?'s':''):''}</span></li>`).join('')}</ul>`:'<p class="empty">Nothing found. Try a shorter word.</p>'};
-  return;
- }
- const c=COURSE.sections[sec];
- main.innerHTML=`<p class="crumb"><a href="#course">Course</a> / ${sec}</p><h1>${sec}: ${c.name}</h1><p class="meta">${c.type} section. ${c.mcq} multiple-choice questions and ${c.tbs} simulations in 4 hours, scored ${c.w}% and ${100-c.w}%. Cumulative 2026 pass rate through Q3: about ${c.pass}%.</p>${COURSE.areas[sec].map(a=>`<h2>${esc(a.t)} <span class="wt">${a.w}%</span></h2><ul class="trail">${COURSE.of(sec).filter(m=>m.area===a.n).map((m,i)=>{const s=modStat(m),cur=m===nextMod(sec);return`<li style="--k:${[0,1,2,1][i%4]};--d:${[1,1,-1,-1][i%4]}"><a href="#m-${m.id}"${cur?' class="cur"':''}><span class="knob${s.read?' on':''}">${Art.ring(100*s.right/s.n,s.read?Art.icon('tick'):COURSE.of(sec).indexOf(m)+1)}${cur?Art.goat():''}</span><span><b>${esc(m.title)}</b><small>${s.read?'Read. ':''}${m.min} min, ${s.right} of ${s.n} questions right</small></span></a></li>`}).join('')}</ul>`).join('')}<h2>Simulations</h2>${simList(sec)}<div class="row"><button class="btn" id="mix">Mixed ${sec} set</button><a class="btn ghost" href="#exam">Practice exam</a></div>`;
+const FIND=['goodwill','wash sale','leases','RTO','EPS','sampling'];
+let findText='';
+function Find(){
+ main.innerHTML=`<h1>Search</h1><label class="search">Search every lesson, question, card and simulation<input id="find" type="search" autocomplete="off" placeholder="Try: goodwill, wash sale, RTO"></label><div id="found"></div>`;
+ const f=main.querySelector('#find'),o=main.querySelector('#found');f.value=findText;
+ const run=()=>{
+  const v=(findText=f.value).trim().toLowerCase();if(v.length<2){o.innerHTML=`<p class="chips">${FIND.map(x=>`<button class="btn small ghost">${x}</button>`).join('')}</p>`;o.querySelectorAll('button').forEach(b=>b.onclick=()=>{f.value=b.textContent;run()});return}
+  const r=COURSE.mods.map(m=>{const b=plain(m.body).join(' ')+' '+m.body.filter(l=>l[0]==='|').join(' '),i=b.toLowerCase().indexOf(v),c=m.cards.find(c=>(c.f+c.b).toLowerCase().includes(v)),q=m.qs.filter(q=>(q.q+q.why).toLowerCase().includes(v)).length,t=m.title.toLowerCase().includes(v);return{m,sc:(t?5:0)+(i>=0?3:0)+(c?2:0)+q*.5,s:i>=0?(i>50?'...':'')+b.slice(Math.max(0,i-50),i+110)+'...':c?c.f+': '+c.b:'',q}}).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc),sm=COURSE.tbs.filter(t=>(t.title+t.task+t.ex.flat().join(' ')).toLowerCase().includes(v)).slice(0,4);
+  o.innerHTML=r.length||sm.length?`<ul class="plain found">${r.slice(0,12).map(x=>`<li><a href="#m-${x.m.id}"><b>${x.m.sec}: ${esc(x.m.title)}</b></a><br>${esc(x.s.replace(/\*\*/g,''))} <span class="by">${x.q?x.q+' matching question'+(x.q>1?'s':''):''}</span></li>`).join('')}${sm.map(t=>`<li><a href="#sim-${t.id}"><b>Simulation: ${esc(t.title)}</b></a> <span class="by">${t.sec}</span></li>`).join('')}</ul>`:'<p class="empty">Nothing found. Try a shorter word.</p>'};
+ f.oninput=run;run();if(matchMedia('(min-width:901px)').matches)f.focus();
+}
+const setCur=s=>{if(curSec()!==s)setset('cur',s);const e=document.getElementById('cursec');if(e)e.value=s};
+function Course(sec=curSec()){
+ const c=COURSE.sections[sec],nx=nextMod(sec),go=nextStep(nx)||stepsOf(nx)[0],all=COURSE.of(sec);let n=0;
+ main.innerHTML=`<nav class="secbar" aria-label="Sections">${COURSE.order.map(s=>`<a class="${s}" href="#s-${s.toLowerCase()}"${s===sec?' aria-current="page"':''}>${s}</a>`).join('')}</nav><h1>${sec}: ${c.name}</h1><p class="meta">${c.type} section. ${all.length} modules, ${all.reduce((a,m)=>a+m.qs.length,0)} questions, ${COURSE.tbs.filter(t=>t.sec===sec).length} simulations. Real exam: ${c.mcq} questions and ${c.tbs} simulations in 4 hours.</p>
+ <div class="resume2"><span>${Art.ring(secStat(sec).ready,secStat(sec).ready+'%')}</span><p><small>Continue with module ${all.indexOf(nx)+1}</small><b>${esc(nx.title)}</b></p><a class="btn" href="${stepLink(nx,go[0])}">${DO[go[0]]}</a></div>
+ ${COURSE.areas[sec].map(a=>`<h2>${esc(a.t)} <span class="wt">${a.w}% of the exam</span></h2><ol class="out">${all.filter(m=>m.area===a.n).map(m=>{n++;const st=stepsOf(m),d=st.filter(x=>x[3]).length;return`<li${m===nx?' class="cur"':''}><a class="ot" href="#m-${m.id}"><span class="onum${d===st.length?' on':''}">${d===st.length?Art.icon('tick'):n}</span><span><b>${esc(m.title)}</b><small>${d===st.length?'Complete':d?`${d} of ${st.length} steps done`:'Not started'}</small></span></a><span class="os">${st.map(([k,t,v,ok])=>`<a href="${stepLink(m,k)}" class="${ok?'on':''}" title="${t}">${ok?Art.icon('tick'):Art.icon(k)}<span>${t}</span><small>${v}</small></a>`).join('')}</span></li>`}).join('')}</ol>`).join('')}
+ <h2>Finish strong</h2><div class="row"><button class="btn" id="mix">20 mixed ${sec} questions</button><a class="btn ghost" href="#sims">All simulations</a><a class="btn ghost" href="#exam">Practice exam</a></div>`;
  main.querySelector('#mix').onclick=()=>startSet({sec,n:20,filter:'all',drills:true});
 }
-const simList=sec=>`<ul class="mods">${COURSE.tbs.filter(t=>!sec||t.sec===sec).map(t=>`<li><a href="#sim-${t.id}"><span class="tick${S.sim[t.id]?.[0]>=.75?' on':''}"></span><span>${sec?'':`<b>${t.sec}</b> `}${esc(t.title)}</span><small>${esc(t.kind)}</small><small class="num">${S.sim[t.id]?Math.round(100*S.sim[t.id][0])+'%':'Not tried'}</small></a></li>`).join('')}</ul>`;
-function Module(id,step='read'){
- const m=COURSE.mod(id);if(!m)return Course();
- const list=COURSE.of(m.sec),i=list.indexOf(m),dr=COURSE.drills.filter(d=>d.mod===id),sm=COURSE.tbs.filter(t=>t.mod===id),a=COURSE.areas[m.sec].find(a=>a.n===m.area);
- const steps=[['read','Lesson'],['work',`Homework (${m.qs.length})`],...(dr.length?[['drill','Number drills']]:[]),['card',`Flashcards (${m.cards.length})`],...(sm.length?[['sim','Simulation']]:[]),['note','My notes']];
- main.innerHTML=`<p class="crumb"><a href="#course">Course</a> / <a href="#s-${m.sec.toLowerCase()}">${m.sec}</a> / ${esc(a.t)}</p><h1>${esc(m.title)}</h1><div class="tabs scroll" role="tablist">${steps.map(([k,t])=>`<button role="tab" data-s="${k}" aria-selected="${k===step}">${t}</button>`).join('')}</div><div id="step"></div>`;
- main.querySelectorAll('.tabs [data-s]').forEach(b=>b.onclick=()=>Module(id,b.dataset.s));
+const simList=list=>`<ul class="mods">${list.map(t=>`<li><a href="#sim-${t.id}"><span class="tick${S.sim[t.id]?.[0]>=.75?' on':''}"></span><span>${esc(t.title)}</span><small>${esc(t.kind)}</small><small class="num">${S.sim[t.id]?Math.round(100*S.sim[t.id][0])+'%':'Not tried'}</small></a></li>`).join('')}</ul>`;
+function Sims(){
+ const sec=curSec();
+ main.innerHTML=`<h1>Simulations</h1><p class="lead">${COURSE.tbs.length} task-based simulations. Each opens on a full screen laid out like the test center, with exhibit windows, a calculator, a spreadsheet and a literature search.</p><nav class="secbar" aria-label="Sections">${COURSE.order.map(s=>`<button class="${s}" data-sec="${s}"${s===sec?' aria-current="true"':''}>${s}</button>`).join('')}</nav><h2>${sec}: ${COURSE.sections[sec].name}</h2>${simList(COURSE.tbs.filter(t=>t.sec===sec))}<h2>How to work one</h2><ol class="tips"><li>Read the task first, so you know what to look for.</li><li>Open every exhibit once. Dates and small notes often change the answer.</li><li>Fill in what you know. Each cell earns its own credit, and blanks earn none.</li><li>Leave after about 18 minutes and come back at the end.</li></ol>`;
+ main.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{setCur(b.dataset.sec);Sims()});
+}
+function Module(id,step){
+ const m=COURSE.mod(id);if(!m)return Course();Video.stop();
+ const st=stepsOf(m);step=step||(nextStep(m)||st[0])[0];
+ const list=COURSE.of(m.sec),i=list.indexOf(m),dr=COURSE.drills.filter(d=>d.mod===id),sm=COURSE.tbs.filter(t=>t.mod===id),k=st.findIndex(x=>x[0]===step),nxt=k>=0?st[k+1]:null,go=s=>{const h=`m-${id}-${s}`;location.hash.slice(1)===h?Module(id,s):location.hash=h};
+ main.innerHTML=`<p class="crumb"><a href="#s-${m.sec.toLowerCase()}">${m.sec} lessons</a> / Module ${i+1} of ${list.length}</p><h1>${esc(m.title)}</h1><nav class="stepbar" aria-label="Steps in this module"><ol>${st.map(([s,t,v,ok],n)=>`<li><a href="${stepLink(m,s)}" class="${ok?'on':''}"${s===step?' aria-current="step"':''}><i>${ok?Art.icon('tick'):n+1}</i><span>${t}</span></a></li>`).join('')}</ol><span class="more2">${dr.length?`<a href="${stepLink(m,'drill')}"${step==='drill'?' aria-current="step"':''}>Number drills</a>`:''}<a href="${stepLink(m,'note')}"${step==='note'?' aria-current="step"':''}>My notes</a></span></nav><div id="step"></div><nav class="pager">${list[i-1]?`<a class="btn ghost" href="#m-${list[i-1].id}">Previous module</a>`:''}<span class="grow"></span>${nxt?`<a class="btn${step==='watch'||step==='note'?'':' ghost'}" id="nextstep" href="${stepLink(m,nxt[0])}">Next: ${DO[nxt[0]].toLowerCase()}</a>`:list[i+1]?`<a class="btn" href="#m-${list[i+1].id}">Next module: ${esc(list[i+1].title)}</a>`:`<a class="btn" href="#exam">Take a practice exam</a>`}</nav>`;
  const el=main.querySelector('#step');
- if(step==='read'){
-  el.innerHTML=`<div class="row"><span class="hint">About ${m.min} minutes with notes</span>${Voice.t?'<button class="btn small ghost" id="say">Listen to the lesson</button>':''}<button class="btn small ghost" id="askl">Ask the tutor</button></div><article class="lesson">${lesson(m.body)}</article><div class="row end"><button class="btn" id="did">${S.mod[id]?.[0]?'Go to homework':'Mark as read and start homework'}</button><span class="grow"></span>${list[i-1]?`<a class="btn ghost" href="#m-${list[i-1].id}">Previous</a>`:''}${list[i+1]?`<a class="btn ghost" href="#m-${list[i+1].id}">Next lesson</a>`:''}</div>`;
-  el.querySelector('#did').onclick=()=>{if(!S.mod[id]?.[0]){put('mod',id,[1]);Joy.confetti(50);Joy.note([523,784]);Joy.check()}Module(id,'work');scrollTo(0,0)};
+ if(step==='watch')VideoBox(el,id,{next:['Next: read the lesson',()=>go('read')],done:()=>{const a=main.querySelector('.stepbar li a');if(a&&step==='watch'){a.classList.add('on');a.querySelector('i').innerHTML=Art.icon('tick')}Joy.check()}});
+ else if(step==='read'){
+  el.innerHTML=`<div class="row"><a class="btn small ghost" href="${stepLink(m,'watch')}">Watch the ${vidLen(id)} video first</a>${Voice.t?'<button class="btn small ghost" id="say">Listen to the lesson</button>':''}<button class="btn small ghost" id="askl">Ask the tutor</button></div><article class="lesson">${lesson(m.body)}</article><div class="row end"><button class="btn" id="did">${S.mod[id]?.[0]?'Go to the questions':'I read it. Start the questions'}</button></div>`;main.querySelector('#nextstep')?.remove();
+  el.querySelector('#did').onclick=()=>{if(!S.mod[id]?.[0]){put('mod',id,[1]);Joy.confetti(50);Joy.note([523,784]);Joy.check()}go('work')};
   el.querySelector('#askl').onclick=()=>Tutor.open(`Lesson: ${m.sec}, ${m.title}\n${m.body.join('\n')}`);
   const s=el.querySelector('#say');if(s)s.onclick=()=>Voice.toggle(m,s);
  }else if(step==='work')Quiz(el,shuffle(m.qs).map(makeQ),{again:()=>Module(id,'work')});
- else if(step==='drill')Quiz(el,Array.from({length:10},()=>makeDrill(dr[Math.floor(Math.random()*dr.length)])),{again:()=>Module(id,'drill')});
+ else if(step==='drill'&&dr.length)Quiz(el,Array.from({length:10},()=>makeDrill(dr[Math.floor(Math.random()*dr.length)])),{again:()=>Module(id,'drill')});
  else if(step==='card')Deck(el,m.cards,()=>Module(id,'card'));
- else if(step==='sim')el.innerHTML=`<ul class="mods">${sm.map(t=>`<li><a href="#sim-${t.id}"><span class="tick${S.sim[t.id]?.[0]>=.75?' on':''}"></span><span>${esc(t.title)}</span><small>${esc(t.kind)}</small><small class="num">${S.sim[t.id]?Math.round(100*S.sim[t.id][0])+'%':'Not tried'}</small></a></li>`).join('')}</ul>`;
+ else if(step==='sim')el.innerHTML=`<p>Put the lesson to work. Simulations make up ${100-COURSE.sections[m.sec].w}% of your ${m.sec} score.</p>${simList(sm)}`;
  else{el.innerHTML='<label class="wide">Private notes for this module<textarea id="nt" rows="12" maxlength="8000" placeholder="Write the rule in your own words. That is the part you will remember."></textarea></label><p class="hint" id="ns" role="status"></p>';const t=el.querySelector('#nt');t.value=S.notes[id]?.[0]||'';let k;t.oninput=()=>{clearTimeout(k);k=setTimeout(()=>{put('notes',id,[t.value]);if(el.isConnected)el.querySelector('#ns').textContent='Saved'},500)}}
 }
 function Deck(el,cards,again){
@@ -85,7 +107,7 @@ function Deck(el,cards,again){
  document.addEventListener('keydown',key);if(!n){el.innerHTML='<p class="empty">No cards here yet.</p>';return}draw();
 }
 function Cards(){
- const all=allCards(),cur=getset('plan',{}).sec||'FAR',mine=all.filter(c=>c.mine);
+ const all=allCards(),cur=curSec(),mine=all.filter(c=>c.mine);
  main.innerHTML=`<h1>Flashcards</h1><p class="lead">Spaced repetition: each card returns just before you would forget it.</p><div class="bars">${COURSE.order.map(s=>{const c=all.filter(c=>c.mod?.startsWith(s.toLowerCase())),k=c.filter(c=>S.card[c.id]?.[0]>=3).length;return barRow(s,100*k/c.length,`${k}/${c.length} learned`)}).join('')}</div><form class="panel form" id="df"><label>Section<select id="dsec">${secOpts(cur,'All sections')}</select></label><label>Cards<select id="dset"><option value="due">Due and new</option><option value="rev">Due for review only</option><option value="all">All, shuffled</option><option value="mine">My own cards (${mine.length})</option></select></label><label>How many<select id="dn"><option>10</option><option selected>20</option><option>40</option></select></label><button class="btn">Start deck</button></form><div id="deck"></div><details class="panel"><summary>Write your own card</summary><form class="form" id="nf"><label>Module<select id="cmod">${COURSE.mods.map(m=>`<option value="${m.id}">${m.sec}: ${esc(m.title)}</option>`).join('')}</select></label><label class="wide">Front<input id="cf" maxlength="300" required></label><label class="wide">Back<textarea id="cb" rows="2" maxlength="600" required></textarea></label><button class="btn">Add card</button></form></details>${mine.length?`<details class="panel"><summary>My cards</summary><ul class="plain">${mine.map(c=>`<li><b>${esc(c.f)}</b><br>${esc(c.b)} <button class="link" data-rm="${c.id}">Delete</button></li>`).join('')}</ul></details>`:''}`;
  const $=i=>main.querySelector(i);
  $('#df').onsubmit=e=>{e.preventDefault();const s=$('#dsec').value.toLowerCase(),k=$('#dset').value;let c=allCards().filter(c=>!s||c.mod.startsWith(s));if(k==='mine')c=c.filter(c=>c.mine);if(k==='rev')c=c.filter(c=>S.card[c.id]&&due(c));if(k==='due')c=shuffle(c.filter(due)).sort((a,b)=>!!S.card[b.id]-!!S.card[a.id]);else c=shuffle(c);$('#df').hidden=true;Deck($('#deck'),c.slice(0,+$('#dn').value),Cards)};
@@ -94,9 +116,9 @@ function Cards(){
 }
 function window4(sec,d){const core=COURSE.sections[sec].type==='Core';return(core?COURSE.core:COURSE.disc).find(r=>d>=r[0]&&d<=r[1])}
 function Planner(){
- const p=getset('plan',{}),sec=p.sec||'FAR';
+ const p=getset('plan',{}),sec=p.sec||curSec();
  main.innerHTML=`<h1>Planner</h1><p class="lead">Set one exam at a time. The plan spreads its lessons over your weeks and keeps the end free for review.</p><form class="panel form" id="plf"><label>Section<select id="plsec">${secOpts(sec)}</select></label><label>Exam date<input type="date" id="pldate" value="${esc(p.date||'')}" min="${dkey()}" required></label><label>Hours a week<input type="number" id="plh" min="2" max="60" value="${+p.h||12}" required></label><button class="btn">Build my plan</button></form><div id="plan"></div>`;
- main.querySelector('#plf').onsubmit=e=>{e.preventDefault();setset('plan',{sec:main.querySelector('#plsec').value,date:main.querySelector('#pldate').value,h:+main.querySelector('#plh').value,from:dkey()});Planner()};
+ main.querySelector('#plf').onsubmit=e=>{e.preventDefault();setset('plan',{sec:main.querySelector('#plsec').value,date:main.querySelector('#pldate').value,h:+main.querySelector('#plh').value,from:dkey()});setCur(main.querySelector('#plsec').value);Planner()};
  if(!p.date)return;
  const box=main.querySelector('#plan'),left=daysTo(p.date);
  if(left<0){box.innerHTML='<p class="empty">That exam date has passed. Choose the next one.</p>';return}
@@ -119,25 +141,26 @@ function Reference(){
 }
 let shown='';
 function route(){
- const h=location.hash.slice(1)||'home',moved=h!==shown;shown=h;if(Voice.on)Voice.t.stop();clearInterval(Comm.rt);
- const tab=h.startsWith('m-')||h.startsWith('s-')?'course':h.startsWith('sim-')?'sims':h;
+ const h=location.hash.slice(1)||'home',moved=h!==shown;shown=h;if(Voice.on)Voice.t.stop();Video.stop();Room.close();clearInterval(Comm.rt);
+ const md=/^m-([a-z]+-\d+)(?:-(\w+))?$/.exec(h),in3=/^(?:m|s|sim)-([a-z]{3})/.exec(h),tab=/^[ms]-/.test(h)?'course':h.startsWith('sim-')?'sims':h;
+ if(in3&&COURSE.sections[in3[1].toUpperCase()])setCur(in3[1].toUpperCase());
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});if(moved)moreMenu(false);Joy.run=moved?0:Joy.run;
- if(h.startsWith('m-'))Module(h.slice(2));
+ if(md)Module(md[1],md[2]);
  else if(h.startsWith('s-')&&COURSE.sections[h.slice(2).toUpperCase()])Course(h.slice(2).toUpperCase());
  else if(h.startsWith('sim-')&&COURSE.tbs.some(t=>t.id===h.slice(4)))SimPage(main,COURSE.tbs.find(t=>t.id===h.slice(4)));
- else if(h==='course')Course();else if(h==='practice')Practice();
- else if(h==='sims')main.innerHTML=`<h1>Simulations</h1><p class="lead">${COURSE.tbs.length} task-based simulations with exhibits, journal entries, document review and research. Your work is kept if you leave and come back.</p>${COURSE.order.map(s=>`<h2>${s}</h2>${simList(s)}`).join('')}`;
- else if(h==='cards')Cards();else if(h==='exam')Exam(main);else if(h==='planner')Planner();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
+ else if(h==='course')Course();else if(h==='practice')Practice();else if(h==='sims')Sims();else if(h==='find')Find();
+ else if(h==='cards')Cards();else if(h==='exam')ExamStart(main);else if(h==='planner')Planner();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
  if(moved)scrollTo(0,0);
 }
 const syncText=()=>{document.getElementById('sync').textContent=cloud.status==='synced'?'Progress saved to your account':'Progress saved in this browser'};
-document.getElementById('nav').innerHTML=`<ul>${NAV.map(([k,t])=>`<li${['home','course','practice','cards'].includes(k)?'':' class="xtra"'}><a href="#${k}">${Art.icon(k)}<span>${t}</span></a></li>`).join('')}<li class="morebtn"><button id="more" aria-expanded="false">${Art.icon('more')}<span>More</span></button></li></ul>`;document.getElementById('logo').innerHTML=Art.goat();
+document.getElementById('nav').innerHTML=`<ul>${NAV.map(([k,t])=>`<li${['home','course','practice','sims'].includes(k)?'':' class="xtra"'}><a href="#${k}">${Art.icon(k)}<span>${t}</span></a></li>`).join('')}<li class="morebtn"><button id="more" aria-expanded="false">${Art.icon('more')}<span>More</span></button></li></ul>`;document.getElementById('logo').innerHTML=Art.goat();
+const cs=document.getElementById('cursec');cs.innerHTML=COURSE.order.map(x=>`<option>${x}</option>`).join('');cs.value=curSec();cs.onchange=()=>{setset('cur',cs.value);const h=location.hash.slice(1);if(h.startsWith('m-')||h.startsWith('s-')||h.startsWith('sim-'))location.hash='s-'+cs.value.toLowerCase();else route()};
 const moreMenu=v=>{document.getElementById('nav').classList.toggle('open',v);document.getElementById('more').setAttribute('aria-expanded',v)};document.getElementById('more').onclick=()=>moreMenu(!document.getElementById('nav').classList.contains('open'));
 const snd=document.getElementById('snd'),sndText=()=>{const o=!!getset('sound',0);snd.innerHTML=Art.icon('sound')+`<span>${o?'Sound on':'Sound off'}</span>`;snd.setAttribute('aria-pressed',o)};snd.onclick=()=>{setset('sound',getset('sound',0)?0:1);sndText();Joy.note([523,784])};sndText();
 new MutationObserver(banner).observe(main,{childList:true});
 document.querySelectorAll('[data-tool]').forEach(b=>{b.innerHTML=Art.icon(b.dataset.tool)+`<span>${b.textContent}</span>`;b.onclick=()=>Tools.open(b.dataset.tool)});
 addEventListener('hashchange',route);document.addEventListener('sync',()=>{syncText();Comm.board()});
-document.addEventListener('state',()=>{Joy.mark();sndText();if((location.hash||'#home')==='#home')Home()});
+document.addEventListener('state',()=>{Joy.mark();sndText();cs.value=curSec();if((location.hash||'#home')==='#home')Home()});
 if(!local.get('tt-joy'))Joy.mark();Tools.init();syncText();route();
 (async()=>{
  const pub=globalThis.Public?.on?Public:null,use=async n=>{try{return await(pub||globalThis.claude)?.use(n)??null}catch{return null}};

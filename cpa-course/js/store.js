@@ -1,7 +1,7 @@
 /* Study state. Every entry is an array whose last item is a timestamp, so two copies merge by "newest wins".
    Saved in this browser at once, and in the signed-in person's private storage when the page runs on claude.ai. */
-const KEY='tick-and-tie-1',PARTS={answers:['q','flags'],study:['mod','sim','days','exams','set'],cards:['card','my'],notes:['notes']};
-const S={q:{},flags:{},mod:{},sim:{},days:{},exams:{},set:{},card:{},my:{},notes:{}};
+const KEY='tick-and-tie-1',PARTS={answers:['q','flags'],study:['mod','vid','sim','days','exams','set'],cards:['card','my'],notes:['notes']};
+const S={q:{},flags:{},mod:{},vid:{},sim:{},days:{},exams:{},set:{},card:{},my:{},notes:{}};
 const now=()=>Date.now(),pad=n=>String(n).padStart(2,'0');
 const dkey=(d=new Date())=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const pdate=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d)};
@@ -12,6 +12,7 @@ const cloud={db:null,user:null,id:null,ready:false,status:'local',timer:{},busy:
 function put(part,key,val){S[part][key]=[...val,now()];local.set(KEY,S);const doc=Object.keys(PARTS).find(d=>PARTS[d].includes(part));queue(doc)}
 const getset=(k,d)=>S.set[k]?S.set[k][0]:d;
 const setset=(k,v)=>put('set',k,[v]);
+const curSec=()=>getset('cur','')||getset('plan',{}).sec||'FAR';
 const slice=doc=>JSON.parse(JSON.stringify(Object.fromEntries(PARTS[doc].map(p=>[p,S[p]]))));
 function queue(doc,ms=2500){if(!cloud.db||!cloud.id||!cloud.seen[doc]||cloud.status==='off')return;clearTimeout(cloud.timer[doc]);cloud.timer[doc]=setTimeout(()=>push(doc),ms)}
 async function push(doc){

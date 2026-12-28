@@ -1,17 +1,32 @@
 /* Course registry and the small text format that lessons are written in (see README). */
 globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
  add(sec,txt){
-  let m=null,q=null;const areas=this.areas[sec]=[];
+  let m=null,q=null;const areas=this.areas[sec]||(this.areas[sec]=[]);
   for(const raw of txt.split('\n')){
    const l=raw.trimEnd();
    if(l.startsWith('@ ')){const[n,w,t]=l.slice(2).split('|');areas.push({n:+n,w,t,mid:w.split('-').reduce((a,b)=>+a + +b)/2});continue}
    if(l.startsWith('#M ')){const[id,a,t,min]=l.slice(3).split('|');m={id,sec,area:+a,title:t,min:+min,body:[],qs:[],cards:[]};this.mods.push(m);q=null;continue}
+   if(l.startsWith('#+ ')){m=this.mod(l.slice(3));q=null;continue}
    if(!m)continue;
    if(l.startsWith('? ')){q={id:m.id+'.'+hash(l),mod:m.id,q:l.slice(2),opts:[],why:''};m.qs.push(q);continue}
    if(l.startsWith('% ')){const[f,b]=l.slice(2).split(' :: ');m.cards.push({id:m.id+'.'+hash(f),mod:m.id,f,b});q=null;continue}
    if(q&&/^[+-] /.test(l)){q.opts.push({t:l.slice(2),ok:l[0]==='+'});continue}
    if(q&&l.startsWith('= ')){q.why=l.slice(2);continue}
    if(!q&&l)m.body.push(l);
+  }
+ },
+ /* Video scripts (see video/README.md). Segments (seg) are the spoken lines; everything on screen is tied to one of them. */
+ videos:{},
+ video(txt){
+  let v=null,sc=null,pend=[];
+  for(const raw of txt.split('\n')){
+   const l=raw.trimEnd(),k=l[0],x=l.slice(2);
+   if(l.startsWith('#V ')){v=this.videos[l.slice(3)]={id:l.slice(3),scenes:[],seg:[]};sc={type:'title',head:'',items:[],at:0};v.scenes.push(sc);pend=[]}
+   else if(!v||!l)continue;
+   else if(k==='@'){const[t,h]=x.split(' | ');sc={type:t,head:h||'',items:[],at:v.seg.length};v.scenes.push(sc);pend=[]}
+   else if(k==='-'||k==='='||k==='+'){const m=/^\[(\w+)\] /.exec(x),b=(m?x.slice(m[0].length):x).split('|').map(y=>y.trim()),it={k,ic:m?m[1]:'',c:b,at:v.seg.length};sc.items.push(it);pend.push(it)}
+   else if(k==='~')v.seg.push({pause:5});
+   else if(k==='>'){v.seg.push({say:x});pend.forEach((it,i)=>{it.n=i;it.of=pend.length});pend=[]}
   }
  },
  mod(id){return this.mods.find(m=>m.id===id)},
