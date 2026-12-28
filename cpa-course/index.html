@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tick and Tie CPA review</title>
-<meta name="claude:search" content="A CPA exam review course for the 2027 blueprints covering FAR, AUD, REG, BAR, ISC and TCP. Study lessons, homework questions with explanations, task-based simulations, flashcards, number drills and timed practice exams, build a study plan, and join a community with discussions, study groups and a leaderboard. White pages, black type and one yellow slab. Also called a CPA study app, test prep or question bank.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<meta name="claude:search" content="A CPA exam review course for the 2027 blueprints covering FAR, AUD, REG, BAR, ISC and TCP. Study lessons, homework questions with explanations, task-based simulations, flashcards, number drills and timed practice exams, build a study plan, and join a community with discussions, study groups and a leaderboard. A goat in a necktie climbs an illustrated mountain trail as lessons are finished, with a bright color per section, points and patches. Also called a CPA study app, test prep or question bank.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="app">
  <header class="side">
-  <a class="brand" href="#home">Tick and Tie</a>
+  <a class="brand" href="#home"><span id="logo"></span>Tick and Tie</a>
   <nav id="nav" aria-label="Main"></nav>
-  <div class="tools"><button class="btn small ghost" data-tool="calc">Calculator</button><button class="btn small ghost" data-tool="sheet">Sheet</button><button class="btn small ghost" data-tool="tutor">Tutor</button></div>
+  <div class="tools"><button class="btn small ghost" data-tool="calc">Calculator</button><button class="btn small ghost" data-tool="sheet">Sheet</button><button class="btn small ghost" data-tool="tutor">Tutor</button><button class="btn small ghost" id="snd" aria-pressed="false">Sound off</button></div>
   <small id="sync"></small>
  </header>
  <div><main id="main"><h1>Tick and Tie</h1><p>Loading your CPA course...</p></main><p class="foot">Independent course, not affiliated with the AICPA, NASBA or Becker. Written with AI and not yet reviewed by a CPA. <a href="#rules">Rules and privacy</a></p></div>
@@ -32,6 +32,8 @@
 <script src="content/tbs.js"></script>
 <script src="content/drills.js"></script>
 <script src="js/store.js"></script>
+<script src="js/art.js"></script>
+<script src="js/joy.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/tools.js"></script>
 <script src="js/community.js"></script>
