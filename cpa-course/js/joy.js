@@ -12,8 +12,10 @@ const Joy={
   for(const x of b)if(!o.b.includes(x[0]))this.toast(`${Art.patch(1,x[3],x[4])}<span><b>New patch: ${x[0]}</b>${x[1]}</span>`);
   if(l.n>o.l){this.toast(`${Art.goat('happy')}<span><b>You reached ${l.name}</b>Level ${l.n}</span>`);this.confetti()}
   this.mark()},
- toast(h){let t=document.getElementById('toasts');if(!t){t=document.createElement('div');t.id='toasts';t.setAttribute('role','status');document.body.append(t)}const d=document.createElement('div');d.className='toast';d.innerHTML=h;t.append(d);setTimeout(()=>d.remove(),4600)},
- confetti(n=70){if(this.calm()||!document.body.animate)return;const c=['#ff8364','#4cc3f0','#46c98b','#ffc93c','#b19cff','#ff8cbc'],w=document.createElement('div');w.className='confetti';document.body.append(w);
+ q:[],
+ toast(h){this.q.push(h);if(this.q.length===1)this.next()},
+ next(){if(!this.q.length)return;let t=document.getElementById('toasts');if(!t){t=document.createElement('div');t.id='toasts';t.setAttribute('role','status');document.body.append(t)}t.innerHTML=`<div class="toast">${this.q[0]}</div>`;setTimeout(()=>{t.innerHTML='';this.q.shift();this.next()},2600)},
+ confetti(n=70){if(this.calm()||!document.body.animate||document.querySelector('.confetti'))return;const c=['#ff8364','#4cc3f0','#46c98b','#ffc93c','#b19cff','#ff8cbc'],w=document.createElement('div');w.className='confetti';document.body.append(w);
   for(let i=0;i<n;i++){const s=document.createElement('i'),x=Math.random()*100;s.style.cssText=`left:${x}%;background:${c[i%6]};border-radius:${i%3?2:9}px`;w.append(s);s.animate([{transform:'translateY(-20px) rotate(0)'},{transform:`translate(${(Math.random()-.5)*220}px,${innerHeight+40}px) rotate(${Math.random()*1400-700}deg)`}],{duration:1500+Math.random()*1400,delay:Math.random()*350,easing:'cubic-bezier(.2,.5,.6,1)',fill:'both'})}
   setTimeout(()=>w.remove(),3400)},
  note(f){if(!getset('sound',0))return;try{const a=this.a=this.a||new AudioContext();a.resume();f.forEach((h,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.09;o.type='triangle';o.frequency.value=h;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.3)})}catch{}},
