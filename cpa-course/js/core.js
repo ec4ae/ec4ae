@@ -58,7 +58,7 @@ function lesson(lines){
   else if(l.startsWith('* '))push('ul',l.slice(2));
   else if(/^\d+\. /.test(l))push('ol',l.replace(/^\d+\. /,''));
   else{flush();
-   if(l.startsWith('## '))out+=`<h2>${inline(l.slice(3))}</h2>`;
+   if(l.startsWith('## ')){const d=l.startsWith('## Deep dive: ');out+=`<h2${d?' class="deep"':''} tabindex="-1">${d?'<small>Deep dive</small>':''}${inline(d?l[14].toUpperCase()+l.slice(15):l.slice(3))}</h2>`}
    else if(l.startsWith('! '))out+=`<div class="note trap"><b>Exam trap</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('~ '))out+=`<div class="note mem"><b>Memory aid</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('$ '))out+=`<div class="note ex"><b>Worked example</b>${l.slice(2).split(' // ').map(x=>`<p>${inline(x)}</p>`).join('')}</div>`;

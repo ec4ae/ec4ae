@@ -7,12 +7,12 @@ const num=n=>n<100?two(n):n<1000?two(Math.floor(n/100))+' hundred'+(n%100?' '+tw
 const dec=s=>{const[a,b]=s.replace(/,/g,'').split('.');return num(+a)+(b?' point '+[...b].map(d=>ones[+d]).join(' '):'')};
 const year=n=>n>=2010?'twenty '+two(n%100):n>=2000?'two thousand'+(n%100?' '+two(n%100):''):two(Math.floor(n/100))+' '+(n%100?two(n%100):'hundred');
 const code=n=>n>=1000?two(Math.floor(n/100))+' '+(n%100<10?'oh '+ones[n%100]:two(n%100)):n>=100?ones[Math.floor(n/100)]+' '+(n%100===0?'hundred':n%100<10?'oh '+ones[n%100]:two(n%100)):two(n);
-const ord={19:'nineteenth',4:'fourth',15:'fifteenth',31:'thirty-first',1:'first'};
+const OR='zeroth first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split(' '),ord=n=>n<=20?OR[n]:n===30?'thirtieth':tens[Math.floor(n/10)]+'-'+OR[n%10];
 const WORDS={'GAAP':'gap','CECL':'see-sull','FASB':'fazz-bee','GILTI':'guilty','NCTI':'N C T I','FDII':'F D I I','FDDEI':'F D D E I','COSO':'co-so','COBIT':'co-bit','NIST':'nist','HIPAA':'hippa','CRIME':'crime','CAPE':'cape','ARC':'ark','STOPP':'stop','PaaS':'pass','DuPont':'doo-pont','A I':'A I','O C I':'O C I','OCI':'O C I','ERP':'E R P','DNI':'D N I','MACRS':'makers','UCC':'U C C','LLC':'L L C','SEC':'S E C','PCAOB':'P C A O B','AICPA':'A I C P A','AGI':'A G I','IRS':'I R S','RPO':'R P O','RTO':'R T O','GDPR':'G D P R','PCI':'P C I','SQL':'sequel','SOC':'sock','CIS':'C I S','LIFO':'lie-foe','FIFO':'fie-foe','PIN':'pin','AUD':'A U D','FAR':'far','REG':'reg','BAR':'bar','US':'U S','ISC':'I S C'};
 function speech(t){
  return t.replace(/\*\*/g,'')
-  .replace(/form 8-K/g,'form eight K').replace(/[Ff]orm (\d{3,4})/g,(_,n)=>'form '+code(+n)).replace(/Circular 230/g,'Circular two-thirty')
-  .replace(/January 19/g,'January nineteenth').replace(/July 4/g,'July fourth').replace(/December 15/g,'December fifteenth')
+  .replace(/\b(\d{1,2}):(\d\d)\b/g,(_,h,m)=>num(+h)+(+m?' '+num(+m):' o\'clock')).replace(/form 8-K/g,'form eight K').replace(/[Ff]orm (\d{3,4})/g,(_,n)=>'form '+code(+n)).replace(/Circular 230/g,'Circular two-thirty')
+  .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})\b/g,(_,m,d)=>m+' '+ord(+d))
   .replace(/[Ss]ection (\d{3,4})/g,(_,n)=>'section '+code(+n)).replace(/\b(Unlike) 179\b/g,'$1 one seventy-nine')
   .replace(/\$?([\d,.]*\d) million( dollars)?/g,(m,a,b)=>dec(a)+' million'+(m[0]==='$'||b?' dollars':''))
   .replace(/\$(\d+)\.(\d\d)\b/g,(_,a,b)=>num(+a)+(+a===1?' dollar':' dollars')+' and '+num(+b)+' cents')

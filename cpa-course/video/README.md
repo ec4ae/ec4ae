@@ -1,8 +1,9 @@
 # Lesson videos
 
-Each module has one short video. The page draws the scenes itself and plays a narration file, so a video is text plus about half a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
+Each module has one video of about four to five minutes. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
+- `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays just before the recap.
 - `<module>.mp3`: the narration.
 - `times.js`: when each spoken line starts. It is generated.
 - `../js/video.js`: the player.
@@ -23,7 +24,7 @@ Each module has one short video. The page draws the scenes itself and plays a na
 > The answer, spoken.
 ```
 
-`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz` and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` a five-second pause. Icons are the names in `VI` in `js/video.js`.
+`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz`, `part` (opens the second half) and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` a five-second pause. Icons are the names in `VI` in `js/video.js`.
 
 ## Making the sound again
 
@@ -36,4 +37,4 @@ node video/build/times.js out
 node test/content.test.js
 ```
 
-Only videos whose words changed are recorded again. The content test fails if a script and its sound do not match.
+Only videos whose words changed are recorded again, and lines already recorded are reused from `out/lines`. The content test fails if a script and its sound do not match.

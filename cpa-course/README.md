@@ -8,6 +8,7 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | More questions, added to the same modules | `content/more.js` |
 | Task-based simulations | `content/tbs.js`, `content/tbs2.js` |
 | Literature index for research parts | `content/lit.js` |
+| Deeper lesson parts, with their questions and cards | `content/deep/` |
 | Lesson videos: scripts, sound, how to change them | `video/` (see `video/README.md`) |
 | Number drills that generate new questions | `content/drills.js` |
 | Exam format, 2027 changes, dates, tax table, formulas, sources | `content/info.js` |
