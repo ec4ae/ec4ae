@@ -37,6 +37,19 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
    sc.forEach(x=>mv(x,at));mv(v.scenes[n],d);v.scenes.splice(n,0,...sc);v.seg.splice(at,0,...a.seg);
   }
  },
+ /* The opening of a video (video/intro): the topic, then '@ plan', '@ why' and '@ test'. The old first lines become the start of the lesson. */
+ videoIntro(txt){
+  const heads={plan:"What we'll cover",why:'Why it matters',test:'How the exam tests it'},old=this.videos;this.videos={};this.video(txt);const add=this.videos;this.videos=old;
+  for(const id in add){
+   const v=old[id],a=add[id],d=a.seg.length,mv=x=>{x.at+=d;x.items.forEach(i=>i.at+=d)};
+   v.seg[0].say=v.seg[0].say.replace("Hi, I'm Tick. ",'');
+   const hook=v.seg.slice(0,v.scenes[1].at).map(s=>s.say).join(' ').match(/.+?[.?!]+(?=\s|$)/g).map(x=>x.trim());let big=hook.shift();
+   while(hook.length&&!big.endsWith('?')&&(big+hook[0]).length<100)big+=' '+hook.shift();
+   a.scenes.slice(1).forEach(s=>s.head=heads[s.type]);
+   Object.assign(v.scenes[0],{type:'start',head:big});
+   v.scenes.forEach(mv);v.scenes=[...a.scenes,...v.scenes];v.seg=[...a.seg,...v.seg];
+  }
+ },
  mod(id){return this.mods.find(m=>m.id===id)},
  /* 'far-g1~52' is version 52 of a changing simulation (content/gen.js) */
  sim(id){const[b,v]=id.split('~'),t=this.tbs.find(t=>t.id===b);return t&&v&&t.gen?{...t,...t.gen(+v),id}:t},

@@ -7,7 +7,7 @@ const vidLen=id=>VTIMES[id]?mmss(VTIMES[id].d):'';
 /* Modules with a third part cover the topics that come up most */
 const hot=id=>COURSE.videos[id]?.scenes.filter(s=>s.type==='part').length>1;
 const keyList=(v,f)=>v.scenes.filter(f).flatMap(s=>s.items.filter(x=>x.c[0])).map(x=>`<li><b>${inline(x.c[0])}</b>${x.c[1]?`<span>${inline(x.c[1])}</span>`:''}</li>`).join('');
-const vidTitle=(v,s)=>s.type==='title'?'Introduction':s.head;
+const vidTitle=(v,s)=>s.type==='title'?'What this topic is':s.type==='start'?'Part one: the big idea':s.head;
 
 /* One scene as HTML. Every item keeps its place from the start and fades in when it is spoken about. */
 function sceneHTML(v,s){
@@ -15,9 +15,10 @@ function sceneHTML(v,s){
  const blob=(x,n)=>x.ic?`<i class="vb">${vic(x.ic)}</i>`:x.c.length>1&&/^[A-Z](, [A-Z])?$/.test(x.c[0])?`<i class="vb">${x.c[0]}</i>`:n?`<i class="vb">${n}</i>`:'<i class="vdot"></i>';
  const text=x=>{const l=!x.ic&&x.c.length>1&&/^[A-Z](, [A-Z])?$/.test(x.c[0]);return l?`<span><b>${c(x,1)}</b></span>`:`<span><b>${c(x,0)}</b>${x.c[1]?`<small>${c(x,1)}</small>`:''}</span>`};
  if(s.type==='title')return`<p class="vsec">${m.sec}</p><h2>${esc(m.title)}</h2>`;
+ if(s.type==='start')return`<p class="vtag">Part one</p>${h}`;
  if(s.type==='part')return`<p class="vtag">Part ${['two','three','four'][v.scenes.filter(x=>x.type==='part').indexOf(s)]}</p>${h}<ol class="vl">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
- if(s.type==='list'||s.type==='recap')return h+`<ul class="vl${s.type==='list'&&it.length<4&&it.every(x=>x.ic)?' cards':it.length>4?' two':''}">${it.map((x,i)=>I(x,i,(s.type==='recap'?`<i class="vb">${vic('check')}</i>`:blob(x))+text(x))).join('')}</ul>`;
- if(s.type==='steps')return h+`<ol class="vl${it.length>4?' two':''}">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
+ if(['list','recap','why','test'].includes(s.type))return h+`<ul class="vl${s.type!=='recap'&&it.length<4&&it.every(x=>x.ic)?' cards':it.length>4?' two':''}">${it.map((x,i)=>I(x,i,(s.type==='recap'?`<i class="vb">${vic('check')}</i>`:blob(x))+text(x))).join('')}</ul>`;
+ if(s.type==='steps'||s.type==='plan')return h+`<ol class="vl${it.length>4?' two':''}">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
  if(s.type==='flow')return h+`<ol class="vflow${it.length>4?" long":""}">${it.map((x,i)=>I(x,i,`<b>${c(x,0)}</b>`)).join('')}</ol>`;
  if(s.type==='vs'||s.type==='table')return h+`<table class="v${s.type}${it.length>4?' tight':''}">${it.map((x,i)=>I(x,i,x.c.map((_,n)=>`<${i?'td':'th'}>${c(x,n)}</${i?'td':'th'}>`).join(''),'tr',i?'':'hd')).join('')}</table>`;
  if(s.type==='math')return h+`<ul class="vmath">${it.map((x,i)=>I(x,i,`<span>${c(x,0)}</span><b>${c(x,1)}</b>`,'li',x.k==='='?'tot':'')).join('')}</ul>`;
