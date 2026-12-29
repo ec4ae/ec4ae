@@ -16,6 +16,7 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Number drills that generate new questions | `content/drills.js` |
 | Exam format, 2027 changes, dates, tax table, formulas, sources | `content/info.js` |
 | Screens | `js/app.js`, `js/quiz.js`, `js/video.js`, `js/tools.js`, `js/community.js` |
+| Live classes: booking, teaching, payments | `js/classes.js`, `supabase/classes.sql`, `supabase/functions/classes/` |
 | Practice test room and timed exams | `js/room.js` |
 | Progress and sync | `js/store.js` |
 
@@ -70,3 +71,22 @@ The same files run as a public site with accounts once `js/config.js` is filled 
 
 `supabase/test.sql` checks who can read and change what. Run it only on a throwaway database: it needs `schema.sql` loaded, and it undoes its own changes.
 The AI tutor is not part of the public version, because every question would cost the site owner money.
+
+## Turning on live classes
+
+Members can ask to teach. A moderator approves them on the Reports page, they set a price, students pay by card, and the teacher collects the earnings 48 hours after class. Without a backend the same screens run as a preview with sample classes.
+
+1. Finish the public launch above, then run `supabase/classes.sql` in the SQL editor, once.
+2. Open a Stripe account in the owner's name, and turn on Connect. Start in test mode.
+3. Add three secrets to the Supabase project: `SITE_URL` (the public address of the course, ending in `/`), `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
+4. Deploy the function from this folder: `supabase functions deploy classes`. The setting in `supabase/config.toml` lets Stripe reach it. The function checks sign-in, or Stripe's signature, on every call.
+5. In Stripe, add a webhook to `https://<project>.supabase.co/functions/v1/classes` for `checkout.session.completed`, `checkout.session.expired`, `charge.refunded`, `charge.dispute.created` and `charge.dispute.closed`. Its signing secret is `STRIPE_WEBHOOK_SECRET`.
+6. In test mode, book a class with Stripe's test card, leave it, cancel one, and send a payout. Then switch to live keys.
+
+**The site's share** is 15%. Change it, and the lowest and highest price, in the SQL editor: `update tt.config set fee=20, least_cents=1500;`. A sale keeps the share that applied when the seat was booked.
+
+**Who carries the cost.** The site takes the payment, so it pays Stripe's card and payout fees out of its share, and it is responsible for refunds and disputed charges. Stripe does not give the card fee back on a refund. Stripe also bills a monthly fee for each teacher who is paid that month, so a teacher with one cheap seat can cost more than the share brings in. Check Stripe's current prices before setting the share.
+
+**Before taking real money**, have a lawyer read the terms and the refund rules, and ask an accountant about sales tax on live classes and tax forms for teachers. Only teachers in the United States can be paid as it is written.
+
+`test/classes.test.mjs` runs booking, payment, refunds, payouts and access rules against a throwaway database and a stand-in for Stripe. It has not been run against Stripe itself.

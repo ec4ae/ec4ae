@@ -4,6 +4,9 @@ const VI={doc:'M6 3h8l4 4v14H6zM9 12h6M9 16h6',x:'M6 6l12 12M18 6L6 18',check:'M
 const vic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${VI[k]}"/></svg>`;
 const mmss=s=>{s=Math.max(0,Math.floor(s));return`${Math.floor(s/60)}:${pad(s%60)}`};
 const vidLen=id=>VTIMES[id]?mmss(VTIMES[id].d):'';
+/* Modules with a third part cover the topics that come up most */
+const hot=id=>COURSE.videos[id]?.scenes.filter(s=>s.type==='part').length>1;
+const keyList=(v,f)=>v.scenes.filter(f).flatMap(s=>s.items.filter(x=>x.c[0])).map(x=>`<li><b>${inline(x.c[0])}</b>${x.c[1]?`<span>${inline(x.c[1])}</span>`:''}</li>`).join('');
 const vidTitle=(v,s)=>s.type==='title'?'Introduction':s.head;
 
 /* One scene as HTML. Every item keeps its place from the start and fades in when it is spoken about. */
@@ -12,7 +15,7 @@ function sceneHTML(v,s){
  const blob=(x,n)=>x.ic?`<i class="vb">${vic(x.ic)}</i>`:x.c.length>1&&/^[A-Z](, [A-Z])?$/.test(x.c[0])?`<i class="vb">${x.c[0]}</i>`:n?`<i class="vb">${n}</i>`:'<i class="vdot"></i>';
  const text=x=>{const l=!x.ic&&x.c.length>1&&/^[A-Z](, [A-Z])?$/.test(x.c[0]);return l?`<span><b>${c(x,1)}</b></span>`:`<span><b>${c(x,0)}</b>${x.c[1]?`<small>${c(x,1)}</small>`:''}</span>`};
  if(s.type==='title')return`<p class="vsec">${m.sec}</p><h2>${esc(m.title)}</h2>`;
- if(s.type==='part')return`<p class="vtag">Part two</p>${h}<ol class="vl">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
+ if(s.type==='part')return`<p class="vtag">Part ${['two','three'][v.scenes.filter(x=>x.type==='part').indexOf(s)]}</p>${h}<ol class="vl">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
  if(s.type==='list'||s.type==='recap')return h+`<ul class="vl${s.type==='list'&&it.length<4&&it.every(x=>x.ic)?' cards':it.length>4?' two':''}">${it.map((x,i)=>I(x,i,(s.type==='recap'?`<i class="vb">${vic('check')}</i>`:blob(x))+text(x))).join('')}</ul>`;
  if(s.type==='steps')return h+`<ol class="vl${it.length>4?' two':''}">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
  if(s.type==='flow')return h+`<ol class="vflow${it.length>4?" long":""}">${it.map((x,i)=>I(x,i,`<b>${c(x,0)}</b>`)).join('')}</ol>`;
@@ -66,7 +69,7 @@ function Player(el,id,o={}){
 /* Player with its chapter list and the words underneath */
 function VideoBox(el,id,o){
  const v=COURSE.videos[id],T=VTIMES[id];
- el.innerHTML=`<div class="vwrap"><div id="vbox"></div><nav class="chaps" aria-label="Video chapters"><b>In this video</b>${v.scenes.map((s,i)=>`<button data-ch="${i}"><span>${inline(s.type==='quiz'?'Pause and think':vidTitle(v,s))}</span><small>${mmss(i?T.t[s.at]:0)}</small></button>`).join('')}</nav></div><details class="words"><summary>Read the words instead</summary>${v.scenes.map((s,i)=>`<h3>${inline(vidTitle(v,s))}</h3><p>${v.seg.slice(s.at,v.scenes[i+1]?.at).filter(x=>x.say).map(x=>inline(x.say)).join(' ')}</p>`).join('')}</details>`;
+ el.innerHTML=`<div class="vwrap"><div id="vbox"></div><nav class="chaps" aria-label="Video chapters"><b>In this video</b>${v.scenes.map((s,i)=>`<button data-ch="${i}"><span>${inline(s.type==='quiz'?'Pause and think':vidTitle(v,s))}</span><small>${mmss(i?T.t[s.at]:0)}</small></button>`).join('')}</nav><section class="keys2"><h2>Key things to remember${hot(id)?' <span class="tag">Heavily tested</span>':''}</h2><ul>${keyList(v,s=>s.type==='recap'||s.type==='list'&&s.head==='Know these cold')}</ul>${v.scenes.some(s=>s.type==='trap')?`<h3>Traps to avoid</h3><ul class="tr">${keyList(v,s=>s.type==='trap')}</ul>`:''}</section></div><details class="words"><summary>Read the words instead</summary>${v.scenes.map((s,i)=>`<h3>${inline(vidTitle(v,s))}</h3><p>${v.seg.slice(s.at,v.scenes[i+1]?.at).filter(x=>x.say).map(x=>inline(x.say)).join(' ')}</p>`).join('')}</details>`;
  const p=Player(el.querySelector('#vbox'),id,o);
  el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ch;p.go(i?T.t[v.scenes[i].at]:0);p.play();el.querySelector('.vid').scrollIntoView({block:'nearest'})});
  return p;

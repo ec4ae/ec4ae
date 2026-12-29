@@ -1,9 +1,10 @@
 # Lesson videos
 
-Each module has one video of about four to five minutes. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
+Each module has one video, about five hours in all. Topics the exam tests most have a third part and run longest. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
-- `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays just before the recap.
+- `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays after the first half.
+- `exam/far.js` to `exam/tcp.js`: a third part, "Exam focus", for the 41 modules tested most: more worked examples and a "Know these cold" list. The page marks these modules "Heavily tested".
 - `<module>.mp3`: the narration.
 - `times.js`: when each spoken line starts. It is generated.
 - `../js/video.js`: the player.
@@ -24,7 +25,7 @@ Each module has one video of about four to five minutes. The page draws the scen
 > The answer, spoken.
 ```
 
-`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz`, `part` (opens the second half) and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` a five-second pause. Icons are the names in `VI` in `js/video.js`.
+`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz`, `part` (opens part two or three) and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` a five-second pause. The recap, the "Know these cold" list and the traps also appear under the video as "Key things to remember". Icons are the names in `VI` in `js/video.js`.
 
 ## Making the sound again
 

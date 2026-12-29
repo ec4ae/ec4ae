@@ -1,5 +1,5 @@
 /* Screens and startup. */
-const main=document.getElementById('main'),NAV=[['home','Home'],['course','Course'],['practice','Practice'],['sims','Simulations'],['exam','Practice exams'],['cards','Flashcards'],['find','Search'],['blueprint','Exam checklist'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
+const main=document.getElementById('main'),NAV=[['home','Home'],['course','Course'],['practice','Practice'],['sims','Simulations'],['exam','Practice exams'],['cards','Flashcards'],['find','Search'],['blueprint','Exam checklist'],['planner','Planner'],['community','Community'],['classes','Live classes'],['reference','Reference'],...NAVX];
 const barRow=(t,p,v)=>`<div class="brow"><span>${inline(t)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></span><b>${v}</b></div>`;
 const nice=(s,o={month:'long',day:'numeric',year:'numeric'})=>pdate(s).toLocaleDateString([],o);
 /* The steps of a module, in study order: [step, name, detail, done] */
@@ -64,7 +64,7 @@ function Course(sec=curSec()){
  const c=COURSE.sections[sec],nx=nextMod(sec),go=nextStep(nx)||stepsOf(nx)[0],all=COURSE.of(sec);let n=0;
  main.innerHTML=`<nav class="secbar" aria-label="Sections">${COURSE.order.map(s=>`<a class="${s}" href="#s-${s.toLowerCase()}"${s===sec?' aria-current="page"':''}>${s}</a>`).join('')}</nav><h1>${sec}: ${c.name}</h1><p class="meta">${c.type} section. ${all.length} modules, ${all.reduce((a,m)=>a+m.qs.length,0)} questions, ${COURSE.tbs.filter(t=>t.sec===sec).length} simulations. Real exam: ${c.mcq} questions and ${c.tbs} simulations in 4 hours.</p>
  <div class="resume2"><span>${Art.ring(secStat(sec).ready,secStat(sec).ready+'%')}</span><p><small>Continue with module ${all.indexOf(nx)+1}</small><b>${esc(nx.title)}</b></p><a class="btn" href="${stepLink(nx,go[0])}">${DO[go[0]]}</a></div>
- ${COURSE.areas[sec].map(a=>`<h2>${esc(a.t)} <span class="wt">${a.w}% of the exam</span></h2><ol class="out">${all.filter(m=>m.area===a.n).map(m=>{n++;const st=stepsOf(m),d=st.filter(x=>x[3]).length;return`<li${m===nx?' class="cur"':''}><a class="ot" href="#m-${m.id}"><span class="onum${d===st.length?' on':''}">${d===st.length?Art.icon('tick'):n}</span><span><b>${esc(m.title)}</b><small>${d===st.length?'Complete':d?`${d} of ${st.length} steps done`:'Not started'}</small></span></a><span class="os">${st.map(([k,t,v,ok])=>`<a href="${stepLink(m,k)}" class="${ok?'on':''}" title="${t}">${ok?Art.icon('tick'):Art.icon(k)}<span>${t}</span><small>${v}</small></a>`).join('')}</span></li>`}).join('')}</ol>`).join('')}
+ ${COURSE.areas[sec].map(a=>`<h2>${esc(a.t)} <span class="wt">${a.w}% of the exam</span></h2><ol class="out">${all.filter(m=>m.area===a.n).map(m=>{n++;const st=stepsOf(m),d=st.filter(x=>x[3]).length;return`<li${m===nx?' class="cur"':''}><a class="ot" href="#m-${m.id}"><span class="onum${d===st.length?' on':''}">${d===st.length?Art.icon('tick'):n}</span><span><b>${esc(m.title)}</b><small>${hot(m.id)?'Heavily tested. ':''}${d===st.length?'Complete':d?`${d} of ${st.length} steps done`:'Not started'}</small></span></a><span class="os">${st.map(([k,t,v,ok])=>`<a href="${stepLink(m,k)}" class="${ok?'on':''}" title="${t}">${ok?Art.icon('tick'):Art.icon(k)}<span>${t}</span><small>${v}</small></a>`).join('')}</span></li>`}).join('')}</ol>`).join('')}
  <h2>Finish strong</h2><div class="row"><a class="btn ghost" href="#blueprint">Exam checklist</a><button class="btn" id="mix">20 mixed ${sec} questions</button><a class="btn ghost" href="#sims">All simulations</a><a class="btn ghost" href="#exam">Practice exam</a></div>`;
  main.querySelector('#mix').onclick=()=>startSet({sec,n:20,filter:'all',drills:true});
 }
@@ -154,14 +154,14 @@ function Blueprint(){
 let shown='';
 function route(){
  const h=location.hash.slice(1)||'home',moved=h!==shown;shown=h;if(Voice.on)Voice.t.stop();Video.stop();Room.close();clearInterval(Comm.rt);
- const md=/^m-([a-z]+-\d+)(?:-(\w+))?$/.exec(h),in3=/^(?:m|s|sim)-([a-z]{3})/.exec(h),tab=/^[ms]-/.test(h)?'course':h.startsWith('sim-')?'sims':h;
+ const md=/^m-([a-z]+-\d+)(?:-(\w+))?$/.exec(h),in3=/^(?:m|s|sim)-([a-z]{3})/.exec(h),tab=/^[ms]-/.test(h)?'course':h.startsWith('sim-')?'sims':h==='teach'||h==='classes-paid'?'classes':h;
  if(in3&&COURSE.sections[in3[1].toUpperCase()])setCur(in3[1].toUpperCase());
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});if(moved)moreMenu(false);Joy.run=moved?0:Joy.run;
  if(md)Module(md[1],md[2]);
  else if(h.startsWith('s-')&&COURSE.sections[h.slice(2).toUpperCase()])Course(h.slice(2).toUpperCase());
  else if(h.startsWith('sim-')&&COURSE.tbs.some(t=>t.id===h.slice(4)))SimPage(main,COURSE.sim(h.slice(4)));
  else if(h==='course')Course();else if(h==='practice')Practice();else if(h==='sims')Sims();else if(h==='find')Find();
- else if(h==='cards')Cards();else if(h==='exam')ExamStart(main);else if(h==='planner')Planner();else if(h==='blueprint')Blueprint();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
+ else if(h==='cards')Cards();else if(h==='exam')ExamStart(main);else if(h==='planner')Planner();else if(h==='blueprint')Blueprint();else if(h==='community')CommunityPage(main);else if(h==='classes'||h==='classes-paid')Live.classes(h!=='classes');else if(h==='teach')Live.teach();else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
  if(moved)scrollTo(0,0);
 }
 const syncText=()=>{document.getElementById('sync').textContent=cloud.status==='synced'?'Progress saved to your account':'Progress saved in this browser'};
