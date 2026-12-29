@@ -65,17 +65,18 @@ function table(rows){
  const num=h.map((_,i)=>{const v=c.map(r=>r[i]).filter(Boolean);return v.filter(isNum).length*2>v.length});
  return `<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${num[i]?' class="num"':''}>${inline(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map((x,i)=>`<td${isNum(x)&&num[i]?' class="num"':''}>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-/* Lesson lines to HTML: ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example */
+/* Lesson lines to HTML: # part, ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example */
 function lesson(lines){
- let out='',buf=[],kind='';
+ let out='',buf=[],kind='',part=0;
  const flush=()=>{if(buf.length)out+=kind==='|'?table(buf):`<${kind}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${kind}>`;buf=[];kind=''};
  const push=(k,x)=>{if(kind!==k)flush();kind=k;buf.push(x)};
- for(const l of lines){
+ for(const[i,l]of lines.entries()){
   if(l[0]==='|')push('|',l);
   else if(l.startsWith('* '))push('ul',l.slice(2));
   else if(/^\d+\. /.test(l))push('ol',l.replace(/^\d+\. /,''));
   else{flush();
-   if(l.startsWith('## ')){const d=l.startsWith('## Deep dive: ');out+=`<h2${d?' class="deep"':''} tabindex="-1">${d?'<small>Deep dive</small>':''}${inline(d?l[14].toUpperCase()+l.slice(15):l.slice(3))}</h2>`}
+   if(l.startsWith('# '))out+=`<h2 tabindex="-1"><i>${++part}</i>${inline(l.slice(2))}</h2>`;
+   else if(l.startsWith('## ')){if(l.slice(3)!==lines[i-1]?.slice(2))out+=`<h3 tabindex="-1">${inline(l.slice(3))}</h3>`}
    else if(l.startsWith('! '))out+=`<div class="note trap"><b>Exam trap</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('~ '))out+=`<div class="note mem"><b>Memory aid</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('$ '))out+=`<div class="note ex"><b>Worked example</b>${l.slice(2).split(' // ').map(x=>`<p>${inline(x)}</p>`).join('')}</div>`;
@@ -90,5 +91,5 @@ function chart(b){
 }
 /* Exhibit text: paragraphs, tables and charts */
 const exhibit=t=>t.split(/\n\n+/).map(b=>b.startsWith('@chart ')?chart(b.slice(7)):b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
-const plain=lines=>lines.filter(l=>l[0]!=='|').map(l=>l.replace(/^(## |\* |! |~ |\$ |\d+\. )/,(m)=>m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
+const plain=lines=>lines.filter(l=>l[0]!=='|').map(l=>l.replace(/^(##? |\* |! |~ |\$ |\d+\. )/,(m)=>m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
 if(typeof module!=='undefined')module.exports={esc,inline,lesson,exhibit,table,plain,hash};

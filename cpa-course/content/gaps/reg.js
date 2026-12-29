@@ -457,4 +457,140 @@ $ Loan of $20,000, cut to $8,000 by losses. The company repays all $20,000. // T
 = A diagnostic shows a conflict, not the answer. The source documents decide which number to fix.
 % LLC with two owners, no election :: Partnership
 % Default for a one-owner LLC :: Disregarded entity
+
+#+ reg-1
+## Blueprint focus: what a preparer owes the client
+Penalties come from the IRS. Lawsuits come from the people who were hurt. A client who loses money because of your work can sue you under state **common law**, the rules judges have built up over time.
+| Claim | What the client must show | What the client can recover |
+| Breach of contract | You did not do what the engagement letter promised | Losses that follow from the breach. No punitive damages |
+| Negligence | You owed a duty, you fell below a reasonable CPA's care, and that caused a loss | The loss, reduced if the client was careless too |
+| Fraud | A knowing false statement of an important fact, which the client relied on | The loss, and often punitive damages |
+| Constructive fraud | Reckless work, also called gross negligence | Much the same as fraud |
+* The standard is **due care**: what a reasonably careful CPA would do. It is not a promise to be perfect.
+* The engagement letter is your best defense. It says what you agreed to do, and what you did not.
+$ A CPA forgets to file a client's S election by the deadline. The client pays $18,000 more tax. // Duty: yes, the letter covered the election. Breach: yes. Cause and loss: $18,000. // The client can recover the **$18,000** for negligence or breach of contract.
+## Blueprint focus: who else can sue?
+Sometimes the person who loses money was never your client, such as a bank that relied on your work. For **negligence**, states follow three views:
+| View | Who can sue for negligence |
+| Privity, from the *Ultramares* case | Only the client and someone the CPA knew would rely on the work, with dealings close to a contract |
+| Foreseen users, the most common view | Also a limited group the CPA knew would get the work |
+| Foreseeable users, in a few states | Anyone the CPA could reasonably expect to rely on it |
+! Privity is no shield against **fraud**. Anyone who relied on a fraudulent statement and lost money can sue.
+~ Careless hurts a few, crooked hurts all: negligence reaches a limited group, and fraud reaches everyone who relied.
+## Blueprint focus: which talks stay private?
+A **privilege** lets a client keep a conversation out of court. Federal common law gives one to a lawyer's client. It gives none to an accountant's client.
+Congress added a limited one for tax advice in **section 7525**. It covers advice from anyone allowed to practice before the IRS, including a CPA.
+| Situation | Protected under section 7525? |
+| Tax advice, in a civil IRS matter | Yes |
+| Tax advice, in a civil federal court case with the IRS | Yes |
+| A criminal tax matter | No |
+| Preparing a return | No |
+| Written communication that promotes a tax shelter | No |
+| A lawsuit between two private parties, or a state matter | No, unless state law gives its own privilege |
+* The privilege belongs to the **client**, and only the client can give it up. Telling an outsider usually gives it up.
+* An accountant hired by a lawyer to help the lawyer advise a client can be covered by the **lawyer's** privilege. This is called a *Kovel* arrangement.
+* Privacy is a separate rule. Section 7216 stops a preparer from sharing tax return information without consent, even when no privilege applies.
+! A choice that says "all talks between a CPA and a client are privileged" is wrong. The federal rule stops at civil tax matters with the IRS.
+? A CPA carelessly omits a deduction, and the client overpays tax. Which must the client prove to win a negligence claim?
++ The CPA fell below the care of a reasonable CPA, and that caused the loss
+- The CPA meant to cause the loss
+- The CPA was paid a contingent fee
+- The IRS has already penalized the CPA
+= Negligence needs a duty, a breach of due care, a cause and a loss. Intent belongs to fraud.
+? A state follows the strict privity view from *Ultramares*. A CPA prepares negligent work, and a bank the CPA had never heard of relies on it. Can the bank win for negligence?
++ No, because the bank had no contract with the CPA or anything close to one
+- Yes, because banks always rely on such work
+- Yes, but only for punitive damages
+- No, because third parties can never sue a CPA for anything
+= Under strict privity a stranger cannot sue for negligence. The same bank could still sue for fraud.
+? A CPA knowingly signs false statements for a client. An unknown investor relies on them and loses money. The investor may sue for:
++ Fraud, even without any contract with the CPA
+- Nothing, because there is no privity
+- Breach of contract only
+- Negligence only
+= Lack of privity does not protect a CPA against a fraud claim by a third party who relied on the statement.
+? A CPA agreed in an engagement letter to file a client's return by April 15 and never filed it. Which claim fits most directly?
++ Breach of contract
+- Constructive fraud
+- Breach of privilege
+- Undue influence
+= The CPA failed to do what the contract promised. The client can recover the losses that followed.
+? Which best describes the care a CPA owes a tax client under common law?
++ The skill and care of a reasonably careful CPA
+- A guarantee that the return has no errors
+- The care of an average person with no training
+- Only honesty, whatever the quality of the work
+= The duty is due professional care. It is not a guarantee of perfect work.
+? Under the most common view, a CPA who is negligent can be liable to which third party?
++ A lender the CPA knew would receive and rely on the work
+- Any member of the public who later reads it
+- Nobody outside the contract
+- Only a government agency
+= Most states extend negligence liability to a limited group of users that the CPA knew about.
+? A client asks a CPA for tax planning advice. In which matter would the section 7525 privilege protect that talk?
++ A civil IRS examination of the client
+- A criminal tax investigation of the client
+- A divorce case in state court
+- A contract lawsuit brought by a supplier
+= Section 7525 reaches noncriminal tax matters before the IRS or in federal court against the government.
+? Which communication with a CPA is privileged under section 7525 in a civil IRS matter?
++ Advice on whether a planned sale would be taxable
+- Figures given to the CPA to put on a return
+- A written pitch that promotes a tax shelter
+- Notes on bookkeeping services
+= The privilege covers tax advice. It leaves out return preparation, shelter promotion and general accounting work.
+? Who can give up the section 7525 privilege?
++ The client
+- The CPA
+- The IRS
+- The state board of accountancy
+= The privilege belongs to the client, so only the client can waive it.
+? A lawyer hires an accountant to explain a client's books so the lawyer can give legal advice. The accountant's talks with the client are best described as:
++ Possibly covered by the lawyer's own privilege
+- Never privileged, because an accountant took part
+- Privileged only if the accountant prepares the return
+- Public once the accountant sends a bill
+= Under a Kovel arrangement the accountant works for the lawyer, so the attorney-client privilege can extend to that help.
+? A client emails a CPA's privileged tax advice to a business rival. What is the likely result?
++ The privilege is lost for that advice
+- The privilege gets stronger
+- The CPA is guilty of a crime
+- Nothing, because privilege can never be lost
+= Sharing privileged advice with an outsider usually waives the privilege.
+% Four things to prove for negligence :: Duty, breach of due care, cause and loss
+% Ultramares view :: For negligence, only the client and those in near-privity can sue
+% Privity and fraud :: Lack of privity is no defense against fraud
+% Section 7525 privilege :: Tax advice in civil tax matters with the IRS. Not criminal matters, return preparation or shelter promotion
+#+ reg-2
+? Which source ranks highest as authority for a federal tax position?
++ The Internal Revenue Code
+- A revenue ruling
+- A private letter ruling issued to someone else
+- A tax textbook
+= The Code is the law passed by Congress. Regulations interpret it, and rulings rank below them.
+? A client wants to rely on a private letter ruling that was issued to a different taxpayer. The ruling:
++ Cannot be relied on as precedent by this client
+- Binds the IRS for every taxpayer
+- Ranks above Treasury regulations
+- Has the force of a Supreme Court decision
+= A private letter ruling may be relied on only by the taxpayer who asked for it. It can still show how the IRS thinks.
+? Which carries more weight than a revenue procedure?
++ A final Treasury regulation
+- An IRS publication
+- A proposed regulation that is not yet final
+- An article in a tax journal
+= Final regulations rank just under the Code. Publications and articles are not authority.
+? The Tax Court is deciding a case for a taxpayer in Texas. The appeals court that covers Texas has already ruled on the same issue. The Tax Court will:
++ Follow the ruling of that appeals court
+- Follow whichever appeals court ruled most recently
+- Ignore every appeals court
+- Send the case to the Supreme Court
+= The Tax Court follows the court of appeals to which the case would go.
+? Which source cannot support a claim of substantial authority?
++ A treatise written by a respected professor
+- A Treasury regulation
+- A court decision
+- A revenue ruling
+= Substantial authority comes from the Code, regulations, rulings and cases. Books and articles do not count.
+% Order of tax authority :: Code, Treasury regulations, revenue rulings and procedures. Court decisions interpret them all
 `);

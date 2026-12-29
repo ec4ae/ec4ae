@@ -11,6 +11,8 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Deeper lesson parts, with their questions and cards | `content/deep/` |
 | Blueprint topics that needed more, and extra practice per topic | `content/gaps/` |
 | Checklist of every topic in the 2027 blueprints, and the words that pick its questions | `content/blueprint.js` |
+| Guide to each exam: what every topic is, what you do with it, what to know, the trap | `content/guide/`, shown by `js/guide.js` |
+| Reading order of every lesson, in numbered parts | `content/order.js` |
 | Simulations that draw new facts each time | `content/gen.js`, `content/gen2.js` |
 | Lesson videos: scripts, sound, how to change them | `video/` (see `video/README.md`) |
 | Number drills that generate new questions | `content/drills.js` |

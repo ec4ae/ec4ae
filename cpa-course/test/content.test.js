@@ -1,6 +1,8 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
 r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','blueprint'])r(`content/${f}.js`);
+const before=Object.fromEntries(COURSE.mods.map(m=>[m.id,m.body.length]));r('content/order.js');
+const G={};{const g=/COURSE\.guide=[\s\S]*?\n\};/.exec(require('fs').readFileSync(path.join(__dirname,'../js/guide.js'),'utf8'))[0];COURSE.guides=G;eval(g);for(const s of COURSE.order)r('content/guide/'+s.toLowerCase())}
 const C=COURSE,ids=new Set();let q=0,c=0;
 for(const m of C.mods){
  assert(m.body.length>8,m.id+' body');assert(C.areas[m.sec].some(a=>a.n===m.area),m.id+' area');
@@ -9,6 +11,9 @@ for(const m of C.mods){
 }
 // the AICPA outline: every topic has a lesson that covers it and at least five questions
 let topics=0;for(const s of C.order)for(const t of C.blueprint[s]){topics++;assert(t.mods.every(m=>C.mod(m)?.sec===s),t.t);assert(C.areas[s].some(a=>a.n===t.area),t.t);assert(C.topicQs(t).length>=5,`${s} ${t.t}: too few questions`);assert(t.mods.some(m=>C.mod(m).body.some(l=>t.re.test(l))),s+' '+t.t+': not in the lesson')}
+// lessons: the order names every section once. Guides: every outline topic is explained
+for(const m of C.mods){const n=C.lessonOrder[m.id].flatMap(p=>p.n).sort((a,b)=>a-b);assert.deepEqual(n,Array.from({length:m.sections},(_,i)=>i+1),m.id+' lesson order');assert.equal(m.body.length,before[m.id]+m.parts.length,m.id+' lost lines')}
+for(const s of C.order){assert.deepEqual(Object.keys(G[s].topics),C.blueprint[s].map(t=>t.t),s+' guide topics');assert.equal(Object.keys(G[s].areas).length,C.areas[s].length);for(const[t,x]of Object.entries(G[s].topics))assert(x.what&&x.do.length&&x.know.length&&x.trap,s+' '+t)}
 // practice exams have the testlets of the real exam
 const SHAPE=eval('('+/SHAPE=(\{.*?\})/.exec(require('fs').readFileSync(path.join(__dirname,'../js/room.js'),'utf8'))[1]+')'),REAL={AUD:[39,39,2,3,2],FAR:[25,25,2,3,2],REG:[36,36,2,3,3],BAR:[25,25,2,3,2],ISC:[41,41,1,3,2],TCP:[34,34,2,3,2]};
 for(const s in REAL)assert.deepEqual([C.sections[s].mcq/2,C.sections[s].mcq/2,...SHAPE[s]],REAL[s],s+' testlets');

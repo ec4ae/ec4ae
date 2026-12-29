@@ -126,6 +126,10 @@ Licensing and discipline > reg-1 > board|license|disciplin|AICPA|state
 Audits, appeals and courts > reg-2 > court|audit|appeal|letter|IRS|assess
 Substantiation and disclosure > reg-2 > disclos|record|substant|proof|document|receipt|foreign
 Taxpayer penalties > reg-2 > penalt|late|fraud
+Which tax authority is stronger > reg-2 > authority|regulation|ruling|Code|court
+= Legal duties and privacy
+Duties to clients and third parties > reg-1 > negligen|privity|breach of contract|due professional care|fraud
+Privileged and private communications > reg-1 > privilege|7525|7216|consent|disclos
 #2
 = Agency and contracts
 Authority of agents and principals > reg-3 > agent|authority|principal
