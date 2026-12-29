@@ -16,7 +16,7 @@ function sceneHTML(v,s){
  if(s.type==='list'||s.type==='recap')return h+`<ul class="vl${s.type==='list'&&it.length<4&&it.every(x=>x.ic)?' cards':it.length>4?' two':''}">${it.map((x,i)=>I(x,i,(s.type==='recap'?`<i class="vb">${vic('check')}</i>`:blob(x))+text(x))).join('')}</ul>`;
  if(s.type==='steps')return h+`<ol class="vl${it.length>4?' two':''}">${it.map((x,i)=>I(x,i,blob(x,i+1)+text(x))).join('')}</ol>`;
  if(s.type==='flow')return h+`<ol class="vflow${it.length>4?" long":""}">${it.map((x,i)=>I(x,i,`<b>${c(x,0)}</b>`)).join('')}</ol>`;
- if(s.type==='vs'||s.type==='table')return h+`<table class="v${s.type}${it.length>5?' tight':''}">${it.map((x,i)=>I(x,i,x.c.map((_,n)=>`<${i?'td':'th'}>${c(x,n)}</${i?'td':'th'}>`).join(''),'tr',i?'':'hd')).join('')}</table>`;
+ if(s.type==='vs'||s.type==='table')return h+`<table class="v${s.type}${it.length>4?' tight':''}">${it.map((x,i)=>I(x,i,x.c.map((_,n)=>`<${i?'td':'th'}>${c(x,n)}</${i?'td':'th'}>`).join(''),'tr',i?'':'hd')).join('')}</table>`;
  if(s.type==='math')return h+`<ul class="vmath">${it.map((x,i)=>I(x,i,`<span>${c(x,0)}</span><b>${c(x,1)}</b>`,'li',x.k==='='?'tot':'')).join('')}</ul>`;
  if(s.type==='je')return h+`<ul class="vmath">${it.map((x,i)=>I(x,i,`<span>${c(x,0).replace(/^(Dr|Cr) /,'')}</span><b>${c(x,1)}</b>`,'li',x.c[0].startsWith('Cr')?'cr':'dr')).join('')}</ul>`;
  if(s.type==='trap')return`<p class="vtag">${vic('warn')}Exam trap</p>${h}<ul class="vplain">${it.map((x,i)=>I(x,i,`<b>${c(x,0)}</b>${x.c[1]?`<small>${c(x,1)}</small>`:''}`)).join('')}</ul>`;

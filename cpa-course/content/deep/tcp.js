@@ -149,7 +149,7 @@ $ A municipal bond pays 3.6%. The investor is in the 35% bracket. // Equal taxab
 - $71,000
 - $90,000
 - $0
-= 90,000 - 2 x 19,000.
+= 90,000 - 2 x 19,000. Gift splitting gives one annual exclusion for each spouse.
 ? A father puts $50,000 in a trust. The income goes to his sister for 10 years, and then the principal goes to his son. Which part gets no annual exclusion?
 + The son's interest
 - The sister's interest
@@ -161,7 +161,7 @@ $ A municipal bond pays 3.6%. The investor is in the 35% bracket. // Equal taxab
 - 4.49%
 - 3.40%
 - 2.31%
-= 3.4% / (1 - 0.32).
+= 3.4% / (1 - 0.32). Dividing by what is left after tax gives the matching taxable yield.
 ? A person dies holding a traditional IRA with no basis, worth $200,000. What does the daughter who inherits it face?
 + Ordinary income as she withdraws it, usually within 10 years
 - A basis of $200,000 and no tax
@@ -221,7 +221,7 @@ $ Income $2,000,000; 30% of sales are in State A, which uses sales only. // Taxe
 - $4,000,000
 - $1,333,333
 - $0
-= 4,000,000 x 15%.
+= 4,000,000 x 15%. With a sales-only formula, payroll and property do not matter.
 % Brother-sister corporations and consolidated returns :: Not allowed; there must be a parent corporation
 % Section 382, old business dropped within 2 years :: Limit is zero
 % 163(j) limit :: 30% of adjusted taxable income + business interest income

@@ -46,7 +46,8 @@ const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\
 const isNum=s=>/^[(\-$€]*[\d,.]+[%)]*$/.test(s.trim());
 function table(rows){
  const c=rows.map(r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim())),h=c.shift();
- return `<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${c.length&&c.every(r=>!r[i]||isNum(r[i]))&&c.some(r=>r[i])?' class="num"':''}>${inline(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map(x=>`<td${isNum(x)?' class="num"':''}>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+ const num=h.map((_,i)=>{const v=c.map(r=>r[i]).filter(Boolean);return v.filter(isNum).length*2>v.length});
+ return `<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${num[i]?' class="num"':''}>${inline(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map((x,i)=>`<td${isNum(x)&&num[i]?' class="num"':''}>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 /* Lesson lines to HTML: ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example */
 function lesson(lines){

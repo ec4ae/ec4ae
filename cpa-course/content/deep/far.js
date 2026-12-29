@@ -154,7 +154,7 @@ $ COGS $700,000; inventory up $30,000; payables up $12,000. // 700,000 + 30,000 
 - Add $30,000
 - Add $50,000
 = Only the 30,000 is operating cash, so take out the 50,000 that did not arrive in cash.
-% Cash paid to suppliers :: COGS + increase in inventory - increase in payables
+% Cash paid for operating expenses :: Expense + increase in prepaids - increase in accrued liabilities
 % Bond discount amortization in the indirect method :: Add back (premium: subtract)
 % Principal on a finance lease :: Financing
 % Equity method in operating cash flow :: Subtract income above dividends received
@@ -681,7 +681,7 @@ $ An operating lease has rent of $0 in Year 1, $30,000 in Year 2 and $33,000 in 
 % Operating lease asset reduction :: Straight-line lease cost minus interest on the liability
 % Rent based on sales :: Not in the liability; expense as incurred
 % Lease prepaid at signing :: Adds to the right-of-use asset, not the liability
-% Short-term lease election :: 12 months or less, no purchase option expected; no asset or liability
+% Lease discount rate, lessee :: The rate in the lease if known; if not, the borrowing rate. Private companies may elect a risk-free rate
 #+ far-14
 ## Deep dive: sorting every difference
 | Item | Type | Result |

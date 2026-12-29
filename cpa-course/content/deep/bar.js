@@ -49,7 +49,7 @@ $ High: 9,000 hours, $71,000. Low: 4,000 hours, $41,000. // Variable = 30,000 / 
 - 125 days
 - 55 days
 - 25 days
-= 50 + 35 - 40.
+= 50 + 35 - 40. Inventory and receivable days tie up cash. Payable days give it back.
 ? A division has operating profit of $90,000 and assets of $500,000. The required return is 12%. What is residual income?
 + $30,000
 - $60,000
@@ -61,7 +61,7 @@ $ High: 9,000 hours, $71,000. Low: 4,000 hours, $41,000. // Variable = 30,000 / 
 - 8%
 - 20%
 - 50%
-= 20% x (1 - 0.40).
+= 20% x (1 - 0.40). Only the profit that is kept pays for growth.
 % Same increase in current assets and liabilities, ratio above 1 :: Ratio falls toward 1
 % Sustainable growth :: Return on equity x (1 - payout ratio)
 % Residual income :: Operating profit - required return x assets
@@ -107,7 +107,7 @@ $ **Scarce hours**: X earns $30 and takes 3 hours. Y earns $24 and takes 2. // X
 - 5,000
 - 4,000
 - 4,700
-= 4,000 + 1,000 x 30%.
+= 4,000 finished + 1,000 x 30%. Unfinished units count only for the work done on them.
 ? Standard is 3 hours a unit at $20. A team made 1,000 units in 2,900 hours and was paid $60,900. What is the labor efficiency variance?
 + $2,000 favorable
 - $2,000 unfavorable
@@ -224,7 +224,7 @@ $ Pat has bonds outstanding with a carrying amount of $205,000. Sam buys all of 
 - $140,000
 - $88,000
 - $30,000
-= 480 + 110 - 490.
+= 480 + 110 - 490. Goodwill is the whole company's value less its net assets at fair value.
 ? Contingent consideration, recorded as a liability of $50,000, is worth $35,000 a year later as targets were missed. What is recorded?
 + A $15,000 gain in income
 - A $15,000 reduction of goodwill
