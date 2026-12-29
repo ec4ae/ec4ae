@@ -1,5 +1,5 @@
 /* Exam facts. Checked by web search on 28 December 2026; each block lists where it came from. */
-COURSE.checked='28 December 2026';
+COURSE.checked='29 December 2026';
 COURSE.sections={
  AUD:{name:'Auditing and Attestation',type:'Core',mcq:78,tbs:7,w:50,hours:'90 to 120',pass:50.0},
  FAR:{name:'Financial Accounting and Reporting',type:'Core',mcq:50,tbs:7,w:50,hours:'130 to 160',pass:43.5},
