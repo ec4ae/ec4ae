@@ -47,7 +47,7 @@ await fails(as(A,'srv_hold',{who:A,cls:id}),/permission denied/);await fails(as(
 assert.equal((await see(A)).link,'');assert.equal((await see(T)).link,'https://meet.example/secret');
 // Paying
 await fails(act(null,{do:'buy',id}),/Sign in/);await fails(act(T,{do:'buy',id}),/You teach/);await fails(act(A,{do:'constructor'}),/Unknown/);
-const a1=await act(A,{do:'buy',id});assert.equal((await act(A,{do:'buy',id})).url,a1.url);assert.equal((await see(A)).seat,false);assert.equal((await see(A)).left,1);
+const a1=await act(A,{do:'buy',id});assert.equal((await act(A,{do:'buy',id})).url,a1.url);assert.equal((await see(A)).seat,false);assert.equal((await see(A)).left,2);assert.equal((await see(B)).left,1);
 const sa=await pay(a1.url);
 assert.equal(await hook('checkout.session.completed',sa,raw=>sign(raw,undefined,'wrong')),400);assert.equal(await hook('checkout.session.completed',sa,raw=>sign(raw,Math.floor(Date.now()/1e3)-900)),400);assert.equal((await see(A)).seat,false);
 assert.equal(await hook('checkout.session.completed',sa),200);assert.equal(await hook('checkout.session.completed',sa),200);assert.equal(st.refunds.length,0);

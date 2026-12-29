@@ -19,7 +19,7 @@ create function tt.ends(c tt.classes) returns timestamptz language sql immutable
 -- What everyone signed in can see. The meeting link goes only to the teacher and to people with a seat.
 create function public.tt_classes() returns jsonb language plpgsql stable security definer set search_path='' as $$
 declare u uuid:=auth.uid();begin if u is null then raise exception 'Sign in first.';end if;
- return(select coalesce(jsonb_agg(o order by s),'[]') from(select c.starts s,jsonb_build_object('id',c.id,'title',c.title,'about',c.about,'sec',c.sec,'when',extract(epoch from c.starts)*1000,'mins',c.mins,'cents',c.cents,'seats',c.seats,'left',greatest(0,c.seats-tt.taken(c.id)),'off',c.off,
+ return(select coalesce(jsonb_agg(o order by s),'[]') from(select c.starts s,jsonb_build_object('id',c.id,'title',c.title,'about',c.about,'sec',c.sec,'when',extract(epoch from c.starts)*1000,'mins',c.mins,'cents',c.cents,'seats',c.seats,'left',greatest(0,c.seats-tt.taken(c.id)+(select count(*) from tt.seats h where h.class=c.id and h.uid=u and h.state='hold' and h.until>now())),'off',c.off,
    'uid',c.uid,'teacher',coalesce(p.name,c.teacher),'bio',coalesce(t.bio,''),'mine',c.uid is not distinct from u,'seat',(m.id is not null),'paid',coalesce(m.cents,0),'problem',m.problem is not null,'stars',m.stars,
    'rating',(select round(avg(x.stars),1) from tt.seats x join tt.classes k on k.id=x.class where k.uid=c.uid and x.stars is not null),'ratings',(select count(*) from tt.seats x join tt.classes k on k.id=x.class where k.uid=c.uid and x.stars is not null),
    'link',case when(m.id is not null or c.uid=u) and not c.off then c.link else '' end) o
