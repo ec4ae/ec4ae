@@ -2,13 +2,13 @@
 COURSE.add('BAR',String.raw`
 #+ bar-1
 ## Deep dive: one company, every ratio
-Sales $1,200,000 (all on credit); cost of goods sold $720,000; interest $20,000; tax $30,000; net income $90,000. Averages: receivables $100,000, inventory $80,000, payables $60,000, assets $750,000, equity $450,000.
+Sales $1,200,000 (all on credit); cost of goods sold $720,000; interest $20,000; tax $30,000; net income $90,000. Averages: receivables $100,000, inventory $80,000, payables $60,000, assets $750,000, equity $450,000. The year-end balances are the same as the averages here, to keep it short.
 | Ratio | Working | Answer |
 | Receivable turnover | 1,200 / 100 | 12 times |
-| Days in receivables | 365 / 12 | 30.4 days |
+| Days in receivables | 100 / (1,200 / 365) | 30.4 days |
 | Inventory turnover | 720 / 80 | 9 times |
-| Days in inventory | 365 / 9 | 40.6 days |
-| Days in payables | 365 / (720 / 60) | 30.4 days |
+| Days in inventory | 80 / (720 / 365) | 40.6 days |
+| Days in payables | 60 / (720 / 365) | 30.4 days |
 | **Cash cycle** | 40.6 + 30.4 - 30.4 | **40.6 days** |
 | Times interest earned | (90 + 30 + 20) / 20 | 7 times |
 | Return on assets | 90 / 750 | 12% |
@@ -27,8 +27,7 @@ Say current assets are $200,000 and current liabilities are $100,000, a ratio of
 ## Deep dive: market ratios
 * **Price-earnings** = price / earnings per share. High means investors expect growth.
 * **Dividend payout** = dividends / net income. **Dividend yield** = dividend per share / price.
-* **Sustainable growth** = return on equity x (1 - payout).
-$ Price $48, earnings per share $4, dividend $1.20, return on equity 15%. // Price-earnings 12. Payout 30%. Yield 2.5% // Growth = 15% x 70% = **10.5%**
+$ Price $48, earnings per share $4, dividend $1.20. // Price-earnings **12**. Payout **30%**. Yield **2.5%**
 ## Deep dive: forecasting and regression
 Cost = fixed + variable x activity. **High-low** uses only the busiest and slowest months.
 $ High: 9,000 hours, $71,000. Low: 4,000 hours, $41,000. // Variable = 30,000 / 5,000 = $6 an hour // Fixed = 71,000 - 54,000 = **$17,000**
@@ -56,14 +55,7 @@ $ High: 9,000 hours, $71,000. Low: 4,000 hours, $41,000. // Variable = 30,000 / 
 - $90,000
 - $10,800
 = 90,000 - 12% x 500,000.
-? Return on equity is 20% and the payout ratio is 40%. What is the sustainable growth rate?
-+ 12%
-- 8%
-- 20%
-- 50%
-= 20% x (1 - 0.40). Only the profit that is kept pays for growth.
 % Same increase in current assets and liabilities, ratio above 1 :: Ratio falls toward 1
-% Sustainable growth :: Return on equity x (1 - payout ratio)
 % Residual income :: Operating profit - required return x assets
 % High-low variable cost :: Change in cost / change in activity
 #+ bar-2

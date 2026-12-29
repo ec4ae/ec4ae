@@ -13,11 +13,11 @@ COURSE.video(String.raw`
 @ list | Moving fast
 - [box] Inventory turnover | Cost of goods sold / average inventory
 - [people] Receivable turnover | Credit sales / average receivables
-- [calendar] In days | 365 / turnover
-> To check speed, see how many times inventory or receivables turn over in a year. Then divide 365 by that, and you get days.
+- [calendar] In days | Year-end balance / one day of sales or cost
+> To check speed, see how many times inventory or receivables turn over in a year. For days, take the year-end balance, and divide it by one day of sales, or one day of cost.
 @ trap | Use cost and use averages
 - Inventory uses cost of goods sold, not sales
-> For inventory, use cost of goods sold, not sales. And use the average balance, not just the ending one.
+> For inventory, use cost of goods sold, not sales. And for turnover, use the average balance. Only the days formulas use the ending one.
 @ flow | DuPont: where the return comes from
 - Margin 6%
 - Turnover 2.0
@@ -328,4 +328,80 @@ COURSE.video(String.raw`
 - Taxes are general revenue
 - Fiduciary funds stay out
 > Two pictures, one bridge. You've finished BAR. Fantastic.
+
+#V bar-9
+> Three short topics. Mostly memory. And that means easy points, if you know them.
+@ vs | Two rule books at the SEC
+- Regulation S-X|Regulation S-K
+- The numbers|The talk
+- Statements, notes, audits|Business, risks, lawsuits, executive pay
+> Public companies follow two rule books. Regulation S-X covers the financial statements. Think, X marks the numbers. Regulation S-K covers everything else, the words. Think, K, as in talk.
+@ list | How many years?
+- [scale] Balance sheets | 2 years
+- [chart] Income, cash flows, equity | 3 years
+- [house] Smaller companies | 2 years of each
+> How many years do you show? Two balance sheets. Three years of income, cash flows, and equity. Smaller companies show two of each.
+@ list | XBRL: a tag on every number
+- [tag] A tag says what it is, when, and in what unit
+- [doc] The taxonomy is the dictionary of tags
+- [warn] Make your own tag only if none fits
+> XBRL puts a tag on every number, so a computer can read it. The tag says what the number is, for what date, and in what unit. The list of tags is called a taxonomy. You make your own tag only if none fits.
+@ list | What's a segment?
+- [building] Part of the business that earns money
+- [person] The top decision maker looks at its results
+> Now segments. A segment is a part of the business that earns money, and whose results the top decision maker looks at. Think of a company that makes both planes and toasters. You'd want to see each one.
+@ steps | Three tests, at 10%
+- Sales, including sales to other segments
+- Profit or loss
+- Assets
+> When must you show a segment by itself? If it's at least 10% of all segments, in sales, or in profit or loss, or in assets. Just one of the three is enough.
+@ part | Going deeper
+- The profit test, with numbers
+- The 75% check
+- Pension plans and 401(k) plans
+> The profit test is the tricky one. Let's do it with numbers.
+@ math | The profit test
+- Segments with profits: 500 and 300 | 800
+- Segments with losses: 90 and 60 | 150
+= 10% of the bigger one | 80
+> Two segments made money, 800 in all. Two lost money, 150 in all. Take the bigger pile, 800. Ten percent is 80. So a segment passes if it made, or lost, at least 80. The one that lost 90 counts. The one that lost 60 doesn't.
+@ trap | Then check 75%
+- The segments you show must cover 75% of sales to outsiders
+> You're not done. The segments you show must cover at least 75% of sales to outside customers. If not, add more.
+@ list | What must you tell?
+- [scale] Profit, assets and the big expenses
+- [person] Who the decision maker is, and how they use the numbers
+- [people] Any customer with 10% or more of sales
+> Then tell the reader about each one. Its profit, its assets, and its big expenses. Say who the decision maker is. And say if any one customer is 10% or more of sales. Even a company with only one segment has to do this.
+@ vs | Two kinds of retirement plan
+- Defined benefit|Defined contribution
+- A pension: "We'll pay you $2,000 a month"|A 401(k): "You get what's in the account"
+> Last topic. Retirement plans have their own statements. A pension promises a set payment. That's defined benefit. A 401(k) promises nothing, only what's in the account. That's defined contribution.
+@ table | What does each plan show?
+- Statement|Pension|401(k)
+- Net assets for benefits|Yes|Yes
+- Changes in net assets|Yes|Yes
+- What was promised|Yes|No
+> Both plans show their net assets, and what changed. Only the pension shows what was promised, because only the pension promised something.
+@ math | A 401(k), one year
+- Opening net assets | 3,000,000
+- Money put in | 650,000
+- Earned on investments | 180,000
+- Paid out, and costs | (410,000)
+= Closing net assets | 3,420,000
+> Here's one for a year. Start with 3 million. Workers and the company put in 650,000. Investments earned 180,000. Payments and costs took 410,000. It ends at $3,420,000.
+@ trap | A loan to a worker isn't an investment
+- Show it as a note receivable
+> One trap. When a worker borrows from the 401(k), that loan isn't an investment. It's a note receivable.
+@ quiz | Your turn
+- Profits add up to 400. Losses add up to 480. What's the cutoff for the profit test?
+> Your turn. Profits add up to 400. Losses add up to 480. What's the cutoff for the profit test?
+~
++ 48
+> 48. Take the bigger pile, even if it's the losses.
+@ recap | Remember this
+- S-X: numbers. S-K: talk
+- 10% of any one, then 75% of outside sales
+- Only a pension shows what it promised
+> Short topics, sure points. Well done.
 `);

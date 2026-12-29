@@ -1,6 +1,6 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
-r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp'])r(`content/${f}.js`);
+r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp'])r(`content/${f}.js`);
 const C=COURSE,ids=new Set();let q=0,c=0;
 for(const m of C.mods){
  assert(m.body.length>8,m.id+' body');assert(C.areas[m.sec].some(a=>a.n===m.area),m.id+' area');

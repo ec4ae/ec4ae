@@ -14,7 +14,7 @@ COURSE.add('BAR', String.raw`
 | Times interest earned | EBIT / interest expense | Ability to pay interest |
 | Return on assets | Net income / average total assets | Use of assets |
 | Return on equity | Net income / average equity | Return to owners |
-* Days in receivables or inventory = 365 / turnover. **Cash conversion cycle** = days inventory + days receivables - days payables.
+* **Days** = **ending** balance / (sales or cost of goods sold / 365). **Cash conversion cycle** = days inventory + days receivables - days payables.
 * **DuPont ROE** = profit margin x asset turnover x equity multiplier (assets / equity).
 $ Net income $60,000, sales $1,000,000, average assets $500,000, average equity $200,000. // 6% x 2.0 x 2.5 = **30%**
 ## Reading movements
@@ -24,7 +24,7 @@ When the current ratio is **above 1**, paying a current liability with cash rais
 * Non-GAAP measures such as EBITDA must be reconciled to the nearest GAAP measure in SEC filings.
 ## Data for decisions
 Descriptive analytics (what happened), diagnostic (why), predictive (what will), prescriptive (what to do). **R-squared** is the share of variation explained by a regression; **correlation** runs from -1 to +1 and does not prove cause.
-! Turnover ratios use **averages** for balance sheet amounts, and COGS for inventory, not sales.
+! On the AICPA formula sheet, **turnover** uses the **average** balance and **days** uses the **ending** balance. Inventory uses COGS, not sales.
 ? A company has a current ratio of 2.0 and pays $50,000 of accounts payable in cash. What happens?
 + The current ratio rises and working capital does not change
 - The current ratio falls and working capital falls

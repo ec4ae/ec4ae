@@ -83,7 +83,7 @@ A written agreement each year for issuers; for nonissuers, recurring audits may 
 ~ Audit premise: management is responsible for **the statements, internal control, and access**.
 ## Quality management
 * Nonissuers: AICPA **SQMS No. 1**, a risk-based system, had to be designed and implemented by **December 15, 2025**.
-* Issuers: PCAOB **QC 1000** carries a December 15, 2026 effective date, with an annual evaluation reported to the PCAOB. It becomes testable with the 2027 blueprints.
+* Issuers: PCAOB **QC 1000**, in effect since **December 15, 2026**. The firm evaluates its system every year and reports on **Form QC** within 60 days. The parts that were never changed are tested from January 2027. The changes that the SEC approved in November 2026 are tested from **July 2027**: a firm may pick its own evaluation date (not only September 30), keeps records 5 years in place of 7, and no longer needs an outside quality control function.
 * SQMS 1 components: risk assessment process, governance and leadership, ethics, acceptance and continuance, engagement performance, resources, information and communication, and monitoring and remediation.
 * An engagement quality review is required for issuers; for nonissuers it depends on firm policy.
 ## Documentation
@@ -127,7 +127,7 @@ The 14-day period under AS 1215 was phased in with AS 1000; the older limit was 
 % Issuer file assembly deadline (AS 1215 as amended) :: 14 days after report release
 % Issuer documentation retention :: 7 years
 % Management's responsibilities in the audit premise :: Fair financial statements, internal control, unrestricted access
-% PCAOB quality control standard with 2026 effective date :: QC 1000
+% PCAOB quality control standard, in effect December 15, 2026 :: QC 1000
 % Documentation standard: understandable by whom? :: An experienced auditor with no previous connection to the audit
 
 #M aud-3|2|Audit risk, materiality and planning|50

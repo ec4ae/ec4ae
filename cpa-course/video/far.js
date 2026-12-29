@@ -598,4 +598,83 @@ COURSE.video(String.raw`
 - Total = now + deferred
 - Enacted rates only
 > Permanent or timing? Now or later? Answer those, and the bridge builds itself. That's all of FAR. Amazing.
+
+#V far-15
+> A set of statements is like a car's dashboard. All the dials are there. Today you learn to read them.
+@ list | Four questions
+- [chart] Does it make money? | Profit ratios
+- [cash] Can it pay its bills soon? | Short-term ratios
+- [scale] Does it owe too much? | Debt ratios
+- [star] How does it perform? | EBITDA, price to earnings
+> Ratios answer four questions. Does it make money? Can it pay its bills soon? Does it owe too much? And how well does it perform?
+@ vs | Turnover or days?
+- Turnover|Days
+- Uses the average balance|Uses the year-end balance
+> One small thing trips up almost everyone. Turnover uses the average of the opening and closing balances. Days uses only the year-end balance. That's how the A I C P A's own formula sheet does it.
+@ math | How fast do customers pay?
+- Sales for the year | 1,460,000
+- One day of sales | 4,000
+- Receivables at year-end | 180,000
+= Days to collect | 45
+> Let's try. Sales are $1,460,000. That's $4,000 a day. Customers owe us $180,000 at year-end. Divide, and that's 45 days. If we ask customers to pay in 30, that's a warning light.
+@ vs | Current or quick?
+- Current ratio|Quick ratio
+- All current assets|Cash, short-term securities, receivables
+> Can it pay its bills? The current ratio uses all current assets. The quick ratio is stricter. No inventory, and no prepaid costs.
+@ table | Two ways to say "it owes a lot"
+- Total assets 900, debts 600, equity 300|Answer
+- Debt to equity: 600 / 300|2.0
+- Equity multiplier: 900 / 300|3.0
+> Say a company has $900 of assets, $600 of debts, and $300 of equity. Debt to equity is two. The equity multiplier is three. Read which one the question wants.
+@ math | EBITDA
+- Net income | 210,000
+- Tax | 70,000
+- Interest | 40,000
+- Depreciation and amortization | 70,000
+= EBITDA | 390,000
+> EBITDA sounds scary, but you just add things back. Start with net income. Add back tax, interest, depreciation, and amortization. Banks like it, because it's close to the cash a business makes.
+@ trap | Use the contract's own words
+- A loan agreement can define a ratio its own way
+> When you check a loan promise, use the definition in the loan agreement, not the one in your textbook. The exam loves that.
+@ vs | Budget against actual
+- More revenue than planned|More cost than planned
+- Favorable|Unfavorable
+> Budgets are simple. More revenue than planned is favorable. More cost than planned is unfavorable. Divide the difference by the budget to get a percent.
+@ part | Going deeper
+- Statements that aren't GAAP
+- From cash to accrual
+> Now for the second half. Some small businesses don't use GAAP at all. And that's allowed.
+@ list | Other ways to keep score
+- [cash] Cash basis | Only cash in and cash out
+- [box] Modified cash | Plus things like equipment and loans
+- [doc] Income tax basis | Follow the tax return's rules
+> The cash basis counts only cash in, and cash out. Modified cash adds a few things, like equipment and loans. The income tax basis follows the rules of the tax return.
+@ table | Change the name on the door
+- GAAP name|Cash or tax basis name
+- Balance sheet|Statement of assets and liabilities arising from cash transactions
+- Income statement|Statement of revenues and expenses, income tax basis
+> You can't call it a balance sheet or an income statement. Readers would think it's GAAP. So the title has to change, and a note must explain the basis. And there's no statement of cash flows.
+@ math | From cash to accrual: sales
+- Cash from customers | 200,000
+- Customers owe 7,000 more than before | 7,000
+- We took 5,000 more in advance payments | (5,000)
+= Sales we earned | 202,000
+> Turning cash into accrual is a favorite. We collected $200,000. Customers owe us 7,000 more than last year. We earned that, so add it. But 5,000 is money paid ahead, and we haven't earned it. Take it off. Sales are $202,000.
+@ math | From cash to accrual: wages
+- Cash paid for wages | 88,000
+- We owed 2,500 more last year than now | (2,500)
+= This year's wage cost | 85,500
+> Now a cost. We paid $88,000 of wages. But what we owe workers went down by 2,500. So part of that cash was for last year's work. This year's cost is $85,500.
+@ quiz | Your turn
+- We paid suppliers 420,000. We owe them 15,000 more than last year, and inventory went up 22,000. What's cost of goods sold?
+> Your turn. We paid suppliers $420,000. We owe them 15,000 more than before. And inventory went up by 22,000. What's cost of goods sold?
+~
++ $413,000
+> $413,000. We bought 435,000 in all. But 22,000 of it is still sitting on the shelf.
+@ recap | Remember this
+- Turnover: average. Days: year-end
+- Quick ratio: no inventory
+- Cash and tax basis: change the titles
+- Cash to accrual: ask when it was earned
+> Read the dials, ask why, and compare. That's analysis. Nicely done.
 `);

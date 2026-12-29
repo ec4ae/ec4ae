@@ -297,35 +297,17 @@ $ Buyer pays $100,000 for a 25% interest; share of inside basis is $60,000. // W
 | Outside debt for basis | Partnership |
 | Cut SE tax for an active owner | S corporation, with **reasonable wages** |
 | Keep earnings to grow at 21% | C corporation |
-| Tax-free exit for investors | C corporation with section 1202 stock |
+| Easy to bring in many investors | C corporation |
 | Foreign or corporate owners | C corporation or partnership |
 * **C to S**: watch built-in gains tax (5 years), LIFO recapture (paid over 4 years), and E&P with passive income.
 * **S or C to partnership**: treated as a taxable liquidation. Usually expensive.
 * 20% QBI deduction is permanent for pass-throughs, against a flat 21% plus dividend tax for C corporations.
 $ $100,000 earned and paid out. C corp: 21,000 + 79,000 x 20% = 36,800. Owner at 37% with full QBI deduction: 100,000 x 80% x 37% = **29,600**
-## Section 1202 stock
-Original-issue stock of a domestic C corporation in an active qualified trade.
-| Acquired | Hold | Exclude |
-| After September 27, 2010 to July 4, 2025 | Over 5 years | 100% |
-| After July 4, 2025 | 3 years | 50% |
-| | 4 years | 75% |
-| | 5 years | 100% |
-Newer stock: per-issuer limit **$15 million** (or 10 times basis), and gross assets up to **$75 million**. Older stock: $10 million and $50 million.
-## Reorganizations
-Type **A** merger (at least about 40% stock for continuity), **B** stock for stock (only voting stock, 80% control), **C** stock for assets, **D** division (spin-off), **E** recapitalization, **F** change of name or place, **G** bankruptcy.
-* Needs business purpose, continuity of interest and continuity of business. Gain is recognized up to boot.
 ## Liquidations
 * Regular: corporation recognizes gain or loss as if it sold the assets (336). Shareholder has capital gain or loss; basis is FMV (331).
 * **80% subsidiary** (332 and 337): no gain or loss; **carryover** basis.
 ## Asset or stock sale
 Buyers like **assets** (step-up and new 15-year amortization). Sellers like **stock** (one level of capital gain). A **section 338(h)(10)** or 336(e) election treats a stock sale as an asset sale.
-! In a type B reorganization, any cash boot spoils the deal, except for fractional shares.
-? An investor buys original-issue qualified small business stock on September 1, 2025 and sells it four and a half years later. What part of an eligible gain is excluded?
-+ 75%
-- 100%
-- 50%
-- 0%
-= Stock acquired after July 4, 2025 has tiers: 50% at three years, 75% at four and 100% at five.
 ? A parent owns 100% of a subsidiary and liquidates it. The parent's stock basis is $200,000, the subsidiary's assets have a basis of $300,000 and an FMV of $500,000. What is recognized, and what is the parent's basis in the assets?
 + No gain; $300,000
 - $300,000 gain; $500,000
@@ -347,13 +329,10 @@ Buyers like **assets** (step-up and new 15-year amortization). Sellers like **st
 ? Which acquisition form usually suits a buyer who wants higher depreciation deductions?
 + An asset purchase
 - A stock purchase without any election
-- A type B reorganization
+- A stock dividend
 - A purchase of a minority interest
 = Buying assets gives a cost basis at FMV. A plain stock purchase leaves the target's inside basis as it was.
-% QSBS exclusion for stock acquired after July 4, 2025 :: 50% at 3 years, 75% at 4, 100% at 5
-% QSBS limits after July 4, 2025 :: $15 million per issuer or 10x basis; $75 million gross assets
 % Liquidation of an 80% subsidiary :: No gain or loss; carryover basis
-% Type B reorganization consideration :: Solely voting stock
 % Section 338(h)(10) election :: Treats a stock sale as an asset sale
 % Reasonable compensation issue arises for :: S corporation shareholder-employees
 
@@ -379,8 +358,6 @@ $ Insurance $600,000 on a building with basis $350,000; replacement costs $560,0
 * Worthless securities: treated as sold on the **last day of the year**.
 * Nonbusiness bad debt: always **short-term** capital loss, only when wholly worthless.
 * **Section 1231 lookback**: net gain is ordinary to the extent of net 1231 losses in the last 5 years.
-## Opportunity zones
-Made permanent, with new zones from January 1, 2027. Gains invested from then are deferred for up to 5 years, with a 10% basis step-up at 5 years (30% for rural funds). After 10 years, growth is excluded.
 ! Section 1239 looks like a normal 1231 gain but is fully ordinary, because the buyer will depreciate the property.
 ? Land with a basis of $120,000 is sold for $200,000: $50,000 now and the rest over three years. What gain is recognized this year?
 + $20,000

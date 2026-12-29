@@ -28,7 +28,6 @@ $ A traditional IRA has $90,000, of which $18,000 was never deducted. The owner 
 * **Self-employed**: a SEP allows up to 25% of pay, or about 20% of net self-employment earnings. A solo 401(k) can allow more.
 ## Deep dive: health and family tools
 * **Health savings account**: needs a high-deductible plan. Deduct going in, grow tax-free, tax-free out for medical costs. Other use before 65 costs 20% extra.
-* **Trump accounts** (from 2026): a type of traditional IRA for children under 18, up to $5,000 a year. Children born 2025 through 2028 may get $1,000 from the government.
 * **Low-interest loans** to family: over $10,000, interest is imputed. If the total is $100,000 or less, it is capped at the borrower's investment income, and is zero if that is $1,000 or less.
 ! The incentive option spread is not wages and has no payroll tax, but it can trigger AMT with no cash in hand.
 ? 500 incentive options at $20 are used when the stock is at $50. The shares are sold 5 months later at $44. What is ordinary income?
@@ -128,7 +127,6 @@ In 2026 a widow gives: cash $60,000 to her son; $25,000 straight to her niece's 
 $ A person dies in 2026 owning: home $2,000,000; stock $14,000,000; life insurance they owned $3,000,000; half of a joint account with the spouse, total $1,000,000. Debts and costs $400,000. $1,500,000 goes to the spouse and $600,000 to charity. Lifetime taxable gifts were $800,000. // Gross = 2,000 + 14,000 + 3,000 + 500 = $19,500,000 // Taxable = 19,500 - 400 - 1,500 - 600 = 17,000,000 // Add gifts = 17,800,000. Less exclusion 15,000,000 = 2,800,000 x 40% = **$1,120,000**
 * **Form 706** is due **9 months** after death, with a 6-month extension. The **alternate valuation date**, 6 months after, may be used only if it lowers **both** the estate and the tax.
 * Income earned but not received at death is **income in respect of a decedent**: taxed to whoever collects it, with no step-up. IRAs are the main example.
-* **Generation-skipping tax**: 40%, on transfers to people two or more generations below, with its own exclusion.
 ## Deep dive: which asset, to whom, and when?
 | Asset | Best move |
 | Basis $5,000, value $50,000, giver age 88 | Hold until death: basis steps up |
@@ -192,7 +190,6 @@ $ **Net CFC tested income**, 2026: $1,000,000 of tested income, with foreign tax
 * A **controlled foreign corporation** is over 50% owned by US shareholders who each own 10% or more. **Subpart F** income (passive, and some related-party sales) is taxed to them at once.
 * A **branch** abroad is taxed directly. A **subsidiary** abroad pays dividends that may get a **100% deduction** if 10% owned and held over one year.
 * **Forms**: 5471 for foreign corporations, 8865 for foreign partnerships, 1118 for the credit. Penalties for not filing start at $10,000.
-* **BEAT**: a minimum tax on large companies that pay much to foreign affiliates, 10.5% from 2026. **Corporate AMT**: 15% of book income over $1 billion.
 ## Deep dive: states
 **Nexus**: a link strong enough to tax. **Business income** is split by formula, often by **sales only**. **Nonbusiness** income goes to one state.
 $ Income $2,000,000; 30% of sales are in State A, which uses sales only. // Taxed in A: **$600,000**
@@ -292,26 +289,10 @@ One active owner in 2026, 35% personal rate, who needs $120,000 to live on. Reas
 * **Too little pay** from an S corporation: the IRS can treat distributions as wages, with penalties.
 * **Too much pay** from a C corporation: the extra is a dividend, and is not deductible.
 $ Combined tax on C profit paid out: 21% + 79% x 23.8% = **39.8%** for a top-rate owner
-## Deep dive: small business stock (1202)
-$ In August 2025 Kai buys new stock in a qualifying company for $200,000. Kai sells in October 2029 for $5,200,000. // Held over 4 years: **75%** of the $5,000,000 gain is excluded // Taxed gain 1,250,000 at up to **28%**
-* Not allowed: health, law, accounting, consulting, finance, farming, hotels and restaurants.
-* The company must have been a C corporation, and use 80% of assets in the trade.
-* **Section 1045**: roll the gain into other such stock within 60 days, if held over 6 months.
 ## Deep dive: selling a company, two ways
 $ A C corporation's assets are worth $1,000,000 with a basis of $400,000. The owner's stock basis is $100,000 and capital gains are taxed at 20%. // **Asset sale**: corporation pays 21% x 600,000 = 126,000. Owner gets 874,000, gain 774,000, tax 154,800. Left: **$719,200** // **Stock sale** at $1,000,000: gain 900,000, tax 180,000. Left: **$820,000** // The buyer of stock gets no step-up, and so will offer less
 **Splitting the price** (section 1060): Class I cash, II traded securities, III receivables, IV inventory, V other assets such as equipment and buildings, VI intangibles, VII goodwill. Fill in order. Both sides file **Form 8594**.
 * **Hidden costs of stock**: unknown lawsuits and taxes come with it.
-## Deep dive: reorganizations by example
-| Story | Type |
-| Target merges into Buyer under state law, for half stock and half cash | A |
-| Buyer swaps only its voting stock for 90% of Target's stock | B |
-| Buyer gives voting stock for nearly all of Target's assets, and Target closes | C |
-| Company splits off a 5-year-old division to its owners | D, with section 355 |
-| Old preferred stock is swapped for new common | E |
-| Company moves from Ohio to Delaware | F |
-$ In a type A merger, Lou gives stock with basis $30,000 and gets Buyer stock worth $70,000 and cash of $10,000. // Realized 50,000, recognized **$10,000** // New stock basis = 30,000 + 10,000 - 10,000 = 30,000
-* **Spin-off** needs: control given out (80%), both businesses active for 5 years, a business purpose, and not a device to pay out profits.
-* Tax history, such as losses and earnings, moves with the target (section 381), under section 382 limits.
 ## Deep dive: timing and shifting
 * **Defer income, speed up deductions** if rates stay level. Reverse if your rate will rise.
 * **Cash method** for small businesses: bill later, pay sooner. Prepaid costs over 12 months must be spread.
@@ -319,18 +300,6 @@ $ In a type A merger, Lou gives stock with basis $30,000 and gets Buyer stock wo
 * **Pass-through entity tax**: many states let the business pay state tax, so owners get around the federal cap on state taxes.
 * Law doctrines: **economic substance**, substance over form, step transaction, assignment of income.
 ! Changing from S or C corporation to a partnership is a taxable sale of everything. Going the other way is usually free.
-? Stock that qualifies under section 1202 was bought in September 2025 and is sold after 3 years and 2 months at a $400,000 gain. How much is excluded?
-+ $200,000
-- $400,000
-- $300,000
-- $0
-= Stock acquired after July 4, 2025 has a 50% exclusion after 3 years, 75% after 4 and 100% after 5.
-? A buyer exchanges voting stock and $50,000 cash for all of a target's stock. The parties wanted a type B reorganization. What is the result?
-+ It fails as a type B because cash was paid
-- It works, with $50,000 of gain
-- It works if the cash is under 20%
-- It works as a type F
-= A type B allows only voting stock, apart from cash for fractional shares.
 ? In an asset purchase, what is left of the price after all other classes are filled goes to which?
 + Goodwill
 - Inventory
@@ -344,7 +313,6 @@ $ In a type A merger, Lou gives stock with basis $30,000 and gets Buyer stock wo
 - The corporation loses its limited liability
 = Owners who work must take reasonable pay first.
 % Asset or stock: who likes which? :: Buyers like assets (step-up); sellers like stock (one tax)
-% Spin-off activity test :: Both businesses active for at least 5 years
 % Section 1060 order ends with :: Goodwill, Class VII
 % Unreasonably high pay in a C corporation :: Treated as a dividend; not deductible
 #+ tcp-7

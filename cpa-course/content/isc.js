@@ -17,7 +17,7 @@ COURSE.add('ISC', String.raw`
 * Deployment: public, private, hybrid, community.
 ! Under the **shared responsibility** model the customer always keeps responsibility for its data and user access.
 ## Frameworks for cloud and IT governance
-* **COBIT 2019**: 40 objectives in five domains: **EDM** (evaluate, direct, monitor: governance), **APO** (align, plan, organize), **BAI** (build, acquire, implement), **DSS** (deliver, service, support), **MEA** (monitor, evaluate, assess).
+* **COBIT** splits **governance** (evaluate, direct, monitor: the board) from **management** (plan, build, run, check). See the change-over dates below.
 * **COSO** guidance applies ERM to cloud choices: decide the risk appetite before choosing the provider.
 ## Accounting information systems and ERP
 An ERP shares one database across modules. Subsystems: revenue, purchasing, payroll, production, general ledger. The 2027 ISC blueprint drops the separate COSO-and-blockchain task. **Blockchain** and **electronic data interchange** now appear as examples of systems that interact with ERP and accounting systems.
@@ -42,7 +42,7 @@ Robotic process automation follows rules in steps. Machine learning finds patter
 - Hypervisor
 - Modem
 = Routers work at the network layer. Switches move frames inside one network.
-? Which COBIT 2019 domain belongs to governance rather than management?
+? Under COBIT, which work belongs to governance and not to management?
 + Evaluate, direct and monitor
 - Align, plan and organize
 - Build, acquire and implement
@@ -56,7 +56,7 @@ Robotic process automation follows rules in steps. Machine learning finds patter
 = Integrity after entry is strong, but wrong data stays wrong. Oracles and input controls still matter.
 % IaaS: customer manages :: Operating system, applications, data, access
 % SaaS: customer manages :: Data, user access, configuration
-% COBIT 2019 governance domain :: EDM: evaluate, direct and monitor
+% COBIT: what governance does :: Evaluate, direct and monitor
 % OSI layers, bottom to top :: Physical, data link, network, transport, session, presentation, application
 % Hypervisor :: Software that runs several virtual machines on one physical host
 

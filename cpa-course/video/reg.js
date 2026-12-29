@@ -57,14 +57,14 @@ COURSE.video(String.raw`
 @ trap | An extension to file isn't an extension to pay
 - Late filing: 5% a month. Late payment: 0.5% a month
 > An extension gives you more time to file, not to pay. Late filing costs 5% a month. Late payment is only half a percent. So if you can't pay, still file.
-@ list | When someone sues the CPA
-- [doc] Broke the contract | The client can sue
-- [warn] Careless (negligence) | Client, and some others you knew would rely on it
-- [x] Fraud | Anyone who was harmed
-> If a CPA does bad work, who can sue? For a broken contract, the client. For carelessness, the client, and a limited group who were meant to rely on it. For fraud, anyone who was hurt.
-@ list | Is what you say secret?
-- [lock] Federal tax advice: some privilege | Not for preparing returns, crimes or shelters
-> Tax advice has some privacy protection in federal civil tax matters. But not for preparing a return, or in a criminal case.
+@ list | Money in other countries
+- [globe] All foreign accounts together | Over $10,000 at any time in the year?
+- [doc] File the FBAR | Online, apart from the tax return
+> Do you have bank accounts in other countries? Add them all up. If the total went over $10,000 on any day of the year, you must report them. It's called the F Bar, and you file it online, apart from your tax return.
+@ list | Where's your proof?
+- [star] A gift of $250 or more | A letter from the charity
+- [people] A business dinner | Who, when, where, why, how much
+> A deduction needs proof. For a gift of $250 or more, you need a letter from the charity. For a business dinner, write down who, when, where, why, and how much. A guess won't do.
 @ quiz | Your turn
 - You owe tax and have no cash in April. What should you do?
 > Your turn. It's April. You owe tax and have no cash. What should you do?
@@ -75,7 +75,7 @@ COURSE.video(String.raw`
 - 30 days: Appeals. 90 days: Tax Court
 - 3 years, 6 years, forever
 - File even if you can't pay
-- Fraud: anyone harmed can sue
+- Foreign accounts over $10,000: report them
 > Three, six, forever. And always file. You've got it.
 
 #V reg-3

@@ -62,7 +62,7 @@ Treasury rules for those who practice before the IRS: CPAs, attorneys, enrolled 
 % Disclosed position standard :: Reasonable basis (about 20%)
 % Conflict of interest under Circular 230 :: Reasonable belief of competent service plus written informed consent
 
-#M reg-2|1|Tax procedures, penalties and CPA liability|45
+#M reg-2|1|Tax procedures, disclosure and penalties|45
 ## Audits and appeals
 1. Examination, then **30-day letter**: agree, or go to IRS Appeals.
 2. **90-day letter** (notice of deficiency): petition **Tax Court** within 90 days without paying first.
@@ -81,11 +81,6 @@ Treasury rules for those who practice before the IRS: CPAs, attorneys, enrolled 
 ! An extension gives six more months to **file**, not to **pay**.
 ## Estimated tax safe harbors, individuals
 Owe under $1,000, or pay 90% of the current year's tax, or 100% of last year's (**110%** if last year's AGI was over $150,000).
-## Common law liability of CPAs
-* **Contract**: client and intended third-party beneficiaries.
-* **Negligence** elements: duty, breach, causation, damages. Third parties: *Ultramares* needs privity or near privity; the Restatement extends to a limited foreseen class.
-* **Fraud**: misstatement of material fact, **scienter**, intent to induce reliance, justifiable reliance, damages. Anyone injured may sue. **Constructive fraud** replaces scienter with gross negligence.
-* **Privilege**: federal tax-practitioner privilege covers noncriminal tax matters before the IRS or in federal court against the US; it does not cover return preparation or tax shelters.
 ? A taxpayer filed a Year 1 return on March 1, Year 2, reporting $100,000 of gross income and omitting $30,000. By when must the IRS assess, absent fraud?
 + April 15, Year 8
 - March 1, Year 5
@@ -110,18 +105,11 @@ Owe under $1,000, or pay 90% of the current year's tax, or 100% of last year's (
 - $45,000
 - $50,000
 = 110% of last year's tax = 33,000, less than 90% of this year's (45,000). 100% applies only with prior AGI at or under $150,000.
-? Which element separates fraud from negligence in a suit against a CPA?
-+ Scienter
-- Damages
-- Causation
-- A misstatement
-= Fraud needs knowledge of falsity or intent to deceive. Damages and causation are common to both.
 % Omit more than 25% of gross income: assessment period :: 6 years
 % Refund claim deadline :: Later of 3 years from filing or 2 years from payment
 % Failure-to-file penalty :: 5% per month or part, maximum 25%
 % Court available without paying first :: US Tax Court (within 90 days of the notice of deficiency)
 % Estimated tax safe harbor, prior AGI over $150,000 :: 110% of prior-year tax or 90% of current-year tax
-% Elements of negligence :: Duty, breach, causation, damages
 
 #M reg-3|2|Contracts, sales and agency|50
 ## Which law

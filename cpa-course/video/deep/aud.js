@@ -324,6 +324,19 @@ COURSE.videoMore(String.raw`
 - [eye] Did a person check it?
 - [lock] Is client data safe?
 > The same goes for A I. Say a tool reads 5,000 leases and pulls out the terms. Check a sample against the real contracts. Check that it read all 5,000. And look hardest at the ones it wasn't sure about. The tool helps. You decide.
+@ math | Is the file complete?
+- Last year's ending receivables | 2,000,000
+- Add invoices in the file | 18,000,000
+- Take away cash in the file | (17,400,000)
+- Take away write-offs | (100,000)
+= It should be | 2,500,000
+> Before you draw a single chart, ask if the data is all there. Here's how. Start with last year's receivables, which you audited. Add the invoices in the file. Take away the cash, and the write-offs. You should land on this year's ledger. If you don't, something's missing. Find it first.
+@ vs | Two odd customers
+- Customer A|Customer B
+- Buys less and less, pays later and later|Buys a mountain, every December
+> Now look at the charts for the customer who doesn't act like the others. Customer A buys less each month, and pays later each month. Customer B buys a mountain of goods every December, while its whole industry is shrinking.
+- Risk: they can't pay|Risk: the sales aren't real
+> Two very different risks. Customer A may not be able to pay, so the allowance could be too low. Customer B's sales may not be real, above all if managers earn a bonus on sales. What next? Don't just ask. Get the contracts, the shipping papers, and the cash received later.
 @ quiz | One more
 - You worry that some purchases were never recorded. Where do you start?
 > Your turn. You worry that some purchases were never recorded. Where do you start?

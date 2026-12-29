@@ -55,7 +55,7 @@ COURSE.videoMore(String.raw`
 @ part | Going deeper
 - Late and unpaid, with numbers
 - How the clock works
-- Suing a CPA
+- How sure must you be?
 > Penalties and deadlines sound like a list to memorize. But with a few examples, they stick.
 @ math | Late to file, late to pay
 - Tax not paid | 20,000
@@ -97,12 +97,12 @@ COURSE.videoMore(String.raw`
 - IRS rulings
 - A private letter, only for the person who asked
 > Which tax source is strongest? The law. Then regulations. Then IRS rulings. A private letter ruling only helps the person who asked for it.
-@ vs | Two ways to sue over bad statements
-- New shares: 1933 Act|Trading: 1934 Act
-- Show a mistake and a loss|Show the CPA meant to deceive
-> Investors can sue a CPA two ways. If they bought new shares, the 1933 Act is easy on them. Just show a big mistake, and a loss.
-- The CPA must prove careful work|You must prove you relied on it
-> Then the CPA has to prove the work was careful. If they traded old shares, the 1934 Act is hard. They have to show that the CPA meant to deceive, and that they relied on it.
+@ table | How sure must you be?
+- Your chance of winning|What to do
+- About 40%: substantial authority|Take it. No need to tell
+- About 20%: reasonable basis|Take it, but disclose it
+- Almost none|Don't take it
+> How sure must you be to take a position on a return? If you have about a 40% chance, that's called substantial authority. You can take it, and say nothing extra. At around 20%, you have a reasonable basis. You can take it, but you must disclose it, on Form 8275. With almost no chance, don't take it at all.
 @ quiz | One more
 - A return is 45 days late, and $10,000 is unpaid. What's the total penalty?
 > Your turn. A return is forty-five days late, and $10,000 is unpaid. What's the total penalty?

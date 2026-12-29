@@ -224,11 +224,12 @@ COURSE.video(String.raw`
 > Let's compare. A business earns 100,000, and pays it all out. In a C corporation, the company pays 21,000. The owner then pays 20% on the 79,000 left. That's 36,800 in total.
 - Pass-through: 80% x 37% | 29,600
 > In a pass-through, with the full 20% deduction, the owner pays 37% on 80,000. That's 29,600. But if the C corporation keeps the money, it pays only 21,000 for now.
-@ steps | Small business stock (1202)
-- Held 3 years | 50% of the gain is free
-- Held 4 years | 75%
-- Held 5 years | 100%
-> Here's the C corporation's superpower: section 1202 stock. For stock acquired after July 4, 2025, hold it three years, and half the gain is tax-free. Four years, 75%. Five years, all of it, up to a limit.
+@ table | Easy in. Easy out?
+- Land worth more than it cost|Putting it in|Taking it out
+- C corporation|No tax|Taxed twice
+- S corporation|No tax|Taxed once
+- Partnership|No tax|Usually no tax
+> Here's a trap for owners who hold land or buildings. Putting property in is usually free in all three. Taking it out is not. A C corporation is taxed on the growth, and so is the owner. An S corporation is taxed once. From a partnership, it usually comes out with no tax at all.
 @ vs | Selling the business
 - Buyer likes assets|Seller likes stock
 - New, higher basis to deduct|One tax, at capital gain rates
@@ -246,7 +247,7 @@ COURSE.video(String.raw`
 @ recap | Remember this
 - Ask what the owner wants
 - C: 21% to stay in, taxed again coming out
-- 1202: 3, 4, 5 years
+- Property comes out easily only from a partnership
 - Buyers want assets, sellers want stock
 > No best form. Just the best fit. Now you can choose.
 

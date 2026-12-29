@@ -76,16 +76,6 @@ $ A 2025 return is filed on February 10, 2026. It is treated as filed on April 1
 3. Revenue rulings, then revenue procedures
 4. Private letter rulings: may be relied on only by the taxpayer who asked
 * A Supreme Court ruling binds all. The Tax Court follows the appeals court where the taxpayer lives.
-## Deep dive: who can sue the CPA?
-| Claim | Who | What must be shown |
-| Contract | Client, intended beneficiaries | Agreement, breach, loss |
-| Negligence | Client, and few or some third parties by state | Duty, breach, cause, loss |
-| Gross negligence | Anyone foreseeable | Reckless disregard |
-| Fraud | Anyone injured | Intent to deceive |
-* **1933 Act, section 11** (new offerings): a buyer shows a loss and a material misstatement. No need to show reliance or intent. The CPA's defense is **due diligence**.
-* **1934 Act, rule 10b-5** (trading): a buyer or seller must show **scienter**, reliance and loss.
-* Working papers belong to the CPA, yet client secrets stay private. A valid **subpoena** must be obeyed: there is no federal accountant-client privilege in criminal cases.
-! Section 11 is easy for the investor. Rule 10b-5 is hard.
 ? A return is filed 45 days late with $10,000 of unpaid tax. What is the combined failure-to-file and failure-to-pay penalty, paid with the return?
 + $1,000
 - $1,100
@@ -104,15 +94,8 @@ $ A 2025 return is filed on February 10, 2026. It is treated as filed on April 1
 - Nothing, if the business is a corporation
 - 50% of the withheld taxes
 = The trust fund recovery penalty equals the full amount and pierces the corporate form.
-? An investor sues a CPA under section 11 of the 1933 Act. Which must the investor prove?
-+ A material misstatement in the audited statements and a loss
-- That the CPA intended to deceive
-- Reliance on the statements
-- A contract with the CPA
-= Section 11 shifts the burden. The CPA must prove due diligence.
 % Part of a month in penalties :: Counts as a full month
 % Trust fund recovery penalty :: 100% of withheld taxes, owed personally
-% Section 11 versus 10b-5 :: No scienter or reliance needed, versus both needed
 % IRS collection period :: 10 years after assessment
 #+ reg-3
 ## Deep dive: is it an offer?
@@ -256,7 +239,6 @@ $ 100 shares bought for $2,400, then a 20% stock dividend. // 2,400 / 120 = **$2
 3. A net long-term gain is taxed at 0%, 15% or 20%. Collectibles are taxed at up to 28%. Net short-term gain is taxed as ordinary income.
 $ Short-term: gain $4,000, loss $9,000. Long-term: gain $11,000, loss $20,000. // Net short: -5,000. Net long: -9,000 // Deduct 3,000 this year, short-term first // Carry forward: short **-2,000**, long **-9,000**
 * **High earners** pay an extra **3.8%** on net investment income over $200,000 ($250,000 joint) of modified AGI.
-* **Small business stock (section 1202)**: stock issued after July 4, 2025 has an exclusion of 50% after 3 years, 75% after 4 and 100% after 5. Older stock needs over 5 years.
 * **Section 1244**: up to $50,000 ($100,000 joint) of loss on qualifying small business stock is **ordinary**.
 ## Deep dive: selling business equipment
 $ A machine cost $100,000, with $70,000 of depreciation. // Sold for $45,000: gain 15,000, all **ordinary** (section 1245) // Sold for $120,000: gain 90,000: **70,000 ordinary**, 20,000 section 1231 // Sold for $25,000: loss 5,000, section 1231

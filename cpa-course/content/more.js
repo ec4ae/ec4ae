@@ -258,12 +258,12 @@ COURSE.add('REG',String.raw`
 `);
 COURSE.add('BAR',String.raw`
 #+ bar-1
-? Net credit sales are $730,000. Receivables were $70,000 at the start and $90,000 at the end of the year. How many days, on a 365-day year, are sales in receivables?
-+ 40 days
-- 45 days
+? Net credit sales are $730,000. Receivables were $70,000 at the start and $90,000 at the end of the year. How many days of sales are in ending receivables, on a 365-day year?
++ 45 days
+- 40 days
 - 35 days
 - 50 days
-= Average receivables are 80,000. Turnover is 9.125 and 365 / 9.125 = 40 days.
+= One day of sales is 730,000 / 365 = 2,000. 90,000 / 2,000 = 45. Using the average of 80,000 would give 40, but days use the ending balance.
 ? A company reports adjusted EBITDA in an SEC filing. What must go with it?
 + A reconciliation to the most directly comparable GAAP measure
 - An auditor's opinion on the measure
@@ -351,12 +351,6 @@ COURSE.add('ISC',String.raw`
 - Balances web requests across servers
 - Stores backup copies off site
 = A hypervisor shares the physical hardware among virtual machines, each with its own operating system.
-? Which COBIT 2019 domain covers building and acquiring solutions?
-+ BAI
-- DSS
-- MEA
-- EDM
-= BAI stands for build, acquire and implement. DSS is deliver, service and support. MEA is monitor, evaluate and assess.
 ? A process copies figures from emailed invoices into an ERP by following fixed screen steps. Which technology is this?
 + Robotic process automation
 - Machine learning
@@ -797,12 +791,6 @@ COURSE.add('TCP',String.raw`
 - All $70,000 is a dividend
 = With no E&P, distributions are tax-free up to stock basis, whatever the AAA balance is.
 #+ tcp-6
-? In a type B reorganization, the buyer may give the target's shareholders:
-+ Only its own or its parent's voting stock
-- Voting stock and up to 20% cash
-- Nonvoting preferred stock
-- Any mix with at least 40% stock
-= A type B is stock for stock, solely for voting stock, with 80% control afterward. The 40% guide is about continuity in a type A.
 ? A C corporation sells all its assets and liquidates. The assets have a $500,000 gain. What is the tax result in general?
 + The corporation is taxed on the gain, and shareholders are taxed on the amount above stock basis
 - Only the shareholders are taxed
@@ -821,12 +809,6 @@ COURSE.add('TCP',String.raw`
 - LLC taxed as a partnership
 - Limited partnership
 = An S corporation cannot have foreign owners who are nonresidents or entities, or a second class of stock.
-? A corporation divides by giving shareholders stock of a controlled subsidiary that runs an active business. Which reorganization type is this?
-+ Type D
-- Type A
-- Type C
-- Type F
-= A type D covers divisions such as spin-offs. Type F is only a change of name, form or place.
 #+ tcp-7
 ? A taxpayer exchanges a rental building with a $200,000 mortgage for one with a $150,000 mortgage, and no cash changes hands. The realized gain is $120,000. What gain is recognized under section 1031?
 + $50,000

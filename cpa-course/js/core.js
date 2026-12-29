@@ -5,7 +5,7 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
   for(const raw of txt.split('\n')){
    const l=raw.trimEnd();
    if(l.startsWith('@ ')){const[n,w,t]=l.slice(2).split('|');areas.push({n:+n,w,t,mid:w.split('-').reduce((a,b)=>+a + +b)/2});continue}
-   if(l.startsWith('#M ')){const[id,a,t,min]=l.slice(3).split('|');m={id,sec,area:+a,title:t,min:+min,body:[],qs:[],cards:[]};this.mods.push(m);q=null;continue}
+   if(l.startsWith('#M ')){const[id,a,t,min]=l.slice(3).split('|');m={id,sec,area:+a,title:t,min:+min,body:[],qs:[],cards:[]};const i=this.mods.findLastIndex(x=>x.sec===sec&&x.area<=+a);i<0?this.mods.push(m):this.mods.splice(i+1,0,m);q=null;continue}
    if(l.startsWith('#+ ')){m=this.mod(l.slice(3));q=null;continue}
    if(!m)continue;
    if(l.startsWith('? ')){q={id:m.id+'.'+hash(l),mod:m.id,q:l.slice(2),opts:[],why:''};m.qs.push(q);continue}

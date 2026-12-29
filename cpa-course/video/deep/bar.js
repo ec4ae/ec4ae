@@ -13,10 +13,10 @@ COURSE.videoMore(String.raw`
 = Cash is tied up for | 40.6 days
 > Goods sit on the shelf for about 41 days. Then customers take 30 days to pay. But we also wait 30 days to pay our suppliers. So our own cash is tied up for about 41 days. That's the cash cycle. Shorter is better.
 @ math | Where do those days come from?
-- Cost of goods sold | 720,000
-- Average inventory | 80,000
-= Times it turned over | 9
-> How did we get 41? Cost of goods sold is $720,000. Average inventory is $80,000. So the shelf emptied nine times in the year. 365 days, divided by nine, is about 41 days each time.
+- Year-end inventory | 80,000
+- Cost of goods sold, one day | 1,973
+= Days on the shelf | 40.6
+> How did we get 41? Cost of goods sold is $720,000 for the year. That's $1,973 a day. There's $80,000 of goods on the shelf at year-end. Divide, and that's about 41 days of goods.
 @ table | What moves the current ratio?
 - What happens|From 2.0 to
 - Start: 200 over 100|2.0

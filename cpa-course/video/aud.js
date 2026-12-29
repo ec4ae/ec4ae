@@ -408,4 +408,76 @@ COURSE.video(String.raw`
 - Agreed-upon: only findings
 - $1,000,000 federal: single audit
 > Know how much comfort you're giving, and the rest follows. That's the end of AUD. Bravo.
+
+#V aud-11
+> A furniture store says sales went up 15%. But hardly anyone bought a house this year. Does that sound right to you?
+@ vs | When the price changes
+- Price goes up|Price goes down
+- People buy less|People buy more
+> To judge a number, you need to know what's going on around it. Start with the basics. When the price goes up, people buy less. When it goes down, they buy more.
+@ table | What pushes prices around?
+- What happens|Price|Amount sold
+- More people want it|Up|Up
+- Fewer people want it|Down|Down
+> If more people want something, price and sales both go up. If fewer want it, both go down.
+- More of it is made|Down|Up
+- A drought ruins the crop|Up|Down
+> If more gets made, the price falls, and more is sold. If a drought ruins the crop, the price goes up, and less is sold.
+@ vs | Stretchy or stiff?
+- Elastic: over 1|Inelastic: under 1
+- Pizza. Raise the price, and people leave|Medicine. People still buy it
+- Higher price, less revenue|Higher price, more revenue
+> How much do buyers react? If a pizza shop raises its price, people walk next door. That's elastic. If medicine goes up, people still buy it. That's inelastic. So when a product is inelastic, a higher price brings in more money.
+@ math | How stretchy?
+- Units sold fell | 4%
+- The price rose | 10%
+= Elasticity | 0.4
+> To measure it, divide the change in units by the change in price. Units fell four percent. The price rose ten percent. That's zero point four. Under one, so it's inelastic.
+@ list | How many should we make?
+- [check] The next one brings in 50 and costs 42 | Make it
+- [x] The next one brings in 50 and costs 55 | Stop
+> How many should a company make? Look at just the next one. If it brings in $50 and costs $42, make it. If it costs $55, stop. Profit is best where the two are equal.
+@ part | Going deeper
+- The economy's ups and downs
+- Three kinds of clues
+- Turning news into risk
+> Now let's zoom out to the whole economy, and turn the news into audit risk.
+@ flow | Up and down
+- Expansion
+- Peak
+- Recession
+- Trough
+> The economy moves in waves. It grows, and hits a peak. Then it shrinks. That's a recession. It hits bottom, called the trough. Then it grows again.
+@ table | Three kinds of clues
+- Clue|Tells you|Example
+- Leading|What's coming|Building permits, stock prices
+> Some numbers move before the economy does. A builder gets a permit before the work starts. So permits are a leading clue. So are stock prices.
+- Coincident|What's happening now|Factory output, income
+- Lagging|What already happened|How long people stay out of work
+> Some move right along with it, like factory output. And some come late. Companies wait before they hire again, so the time people stay out of work is a lagging clue.
+@ steps | Turn the news into risk
+- Interest rates jump | Bonds the client owns lose value
+- The industry shrinks | Bad debts, old stock, pressure to fake sales
+- Costs rise fast | Contracts at a fixed price now lose money
+> Now use it. Interest rates jump? Bonds that the client owns lose value. The industry shrinks? Think of bad debts, old stock, and pressure to fake some sales. Costs rise fast? A contract at a fixed price may now lose money.
+@ trap | Good times are risky too
+- Fast growth stretches staff, controls and credit checks
+> And don't relax when times are good. Fast growth stretches the staff, the controls, and the credit checks.
+@ list | Back to the furniture store
+- [house] Home sales down 20% | Permits are down too
+- [up] The store says sales are up 15% | It fights the news
+- [search] What we do | More proof, and better proof
+> So, back to our furniture store. Home sales are down 20%. The store says its sales are up 15%. It might be true. Maybe a competitor closed. But it fights the news, so we want more proof, and better proof.
+@ quiz | Your turn
+- The price goes up 5%, and units sold fall 10%. What happens to total sales in dollars?
+> Your turn. The price goes up five percent, and units sold fall ten percent. What happens to total sales in dollars?
+~
++ They go down
+> They go down. Ten over five is two. That's elastic. Buyers left faster than the price went up.
+@ recap | Remember this
+- Over 1: elastic. Under 1: inelastic
+- Make more until the next one costs what it brings in
+- Leading, coincident, lagging
+- Does the client's story match the news?
+> Know the world around the client, and strange numbers will jump out at you. Great work.
 `);

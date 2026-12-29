@@ -289,21 +289,21 @@ COURSE.videoMore(String.raw`
 
 #V tcp-6
 @ part | Going deeper
-- The start-up jackpot
+- Waiting out the five years
 - Sell the stock, or sell the assets?
-- Seven kinds of reorganization
+- Which pocket pays first?
 > Planning is comparing. So let's compare real choices, side by side.
-@ math | The start-up jackpot
-- Paid in August 2025 | 200,000
-- Sold in October 2029 | 5,200,000
-= Gain | 5,000,000
-> In August of 2025, Kai buys new stock in a small company, for $200,000. In October of 2029, he sells for $5.2 million. That's a gain of 5 million.
-- Held over 4 years: 75% is free | 3,750,000
-> He held it for over four years, so seventy-five percent is tax free. At three years, it's half. At five years, all of it. A few more months would have saved him a fortune.
-@ list | Not every business counts
-- [x] Doctors, lawyers, accountants
-- [x] Hotels, restaurants, farms, banks
-> Not every business counts. No doctors, lawyers or accountants. No hotels, restaurants, farms or banks.
+@ math | Waiting out the five years
+- Land: growth before the change | 200,000
+- Building: loss before the change | (50,000)
+= Net built-in gain | 150,000
+> A C corporation becomes an S corporation. On that day, its land is up $200,000, and its building is down $50,000. The net built-in gain is $150,000.
+- Tax if sold within 5 years, 21% | 31,500
+> If it sells within five years, the company itself pays 21% on that. $31,500. If it waits until the five years are over, zero.
+@ list | Rates are changing. What now?
+- [up] Higher rates next year | Take income now. Save deductions for later
+- [down] Lower rates next year | Push income later. Take deductions now
+> Tax rates can change from year to year. If they go up next year, take income now, while it's cheap, and save your deductions for later, when they're worth more. If rates go down, do the opposite.
 @ math | Sell the assets
 - Company's gain of 600,000, at 21% | 126,000
 - Owner's gain of 774,000, at 20% | 154,800
@@ -317,29 +317,25 @@ COURSE.videoMore(String.raw`
 - Seller likes stock|Buyer likes assets
 - One tax|New, higher write-offs. No old lawsuits
 > So why doesn't everyone sell stock? Because the buyer doesn't want it. With assets, the buyer gets fresh write-offs, and leaves the old lawsuits behind. So they bargain over the price.
-@ table | Match the story to the letter
-- The story|Type
-- Two companies melt into one|A
-- Only voting stock is swapped, for control|B
-- Voting stock is swapped for the assets|C
-> Some deals are tax free, and each has a letter. Two companies melt into one, under state law. That's A. Swap only voting stock for control. That's B. Swap voting stock for the assets. C.
-- A piece is split off|D
-- New mix of stock and bonds|E
-- Same company, new name or state|F
-> Split off a piece. D. Shuffle your own stock and bonds. E. Same company, but a new name or a new state. F.
-@ trap | One dollar can ruin a B
-- Type B allows only voting stock. No cash
-> Watch out for type B. Only voting stock. One dollar of cash, and it's ruined, except for tiny bits of a share.
+@ steps | Which pocket pays first?
+- Profits already taxed as an S corporation | Tax-free
+- Old C corporation profits | A dividend
+- The owner's basis | Tax-free
+- Anything more | A gain
+> An S corporation that used to be a C has several pockets. Money comes out of the S profits first, tax-free. Then come the old C profits, and that part's a dividend. Then the owner's basis. Anything more is a gain.
+@ trap | You can change the order
+- All owners may elect to pay out the old C profits first
+> Now a planning trick. All the owners can agree to pay out the old C profits first. Why choose a taxed dividend? Because those old profits, together with too much rent and interest, can cost the company its S status. So you clear them out.
 @ list | Paying yourself
 - [warn] S corporation: pay too little | The IRS calls the rest wages
 - [warn] C corporation: pay too much | The IRS calls the extra a dividend
 > And paying yourself. In an S corporation, people want to take too little salary, to save payroll tax. In a C corporation, they want to take too much, to get a deduction. The I R S watches both. The answer is always reasonable pay.
 @ quiz | One more
-- Small business stock, bought in September 2025, sold after 3 years and 2 months. The gain is $400,000. How much is free?
-> Your turn. Small business stock, bought in September of 2025. Sold after three years and two months. The gain is $400,000. How much is free?
+- A former C corporation has a net built-in gain of $80,000. In year two, it sells everything at a big gain. What's the built-in gains tax?
+> Your turn. A former C corporation has a net built-in gain of $80,000. In year two as an S, it sells everything, at a big gain. What does the company pay?
 ~
-+ $200,000
-> Half. $200,000. Three years is fifty percent, four is seventy-five, five is all of it.
++ $16,800
+> $16,800. That's 21% of 80,000. Only the gain from before the change is taxed at the company.
 
 #V tcp-7
 @ part | Going deeper
