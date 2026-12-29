@@ -10,6 +10,7 @@ const G=(id,sec,mod,kind,title,make)=>{const g=seed=>{const x=make(COURSE.rng(se
 /* choose from a list of [fact, right answer, why] and ask for each */
 const sort=(R,q,opts,pool,k)=>R.some(pool,k).map(([f,a,w])=>s(`${q}: ${f}`,opts,opts.indexOf(a),w));
 
+COURSE.simMaker={G,sort};
 /* ---------- FAR ---------- */
 G('far-g1','FAR','far-2','Document review','Fix a draft balance sheet',R=>{
  const co=R.pick(['Harlow Bikes','Pinecrest Foods','Osprey Tools','Lumen Glassworks']),

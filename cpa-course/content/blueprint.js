@@ -1,6 +1,6 @@
 /* Checklist of the 2027 AICPA blueprints: area, group, topic. Topic names are shortened in our own words.
    Line format:  #area   = group   topic > modules > words that mark a matching question
-   The words pick the practice questions for the topic, and the test fails if a topic has fewer than 3. */
+   The words pick the practice questions for the topic, and the test fails if a topic has fewer than 5. */
 COURSE.blueprint={};
 {
 const B=(sec,txt)=>{let a,g;COURSE.blueprint[sec]=[];for(const l of txt.trim().split('\n').map(x=>x.trim())){if(l[0]==='#')a=+l.slice(1);else if(l.startsWith('= '))g=l.slice(2);else if(l){const[t,m,w]=l.split(' > ');COURSE.blueprint[sec].push({id:sec+COURSE.blueprint[sec].length,area:a,group:g,t,mods:m.split(' '),re:new RegExp(w,'i')})}}};

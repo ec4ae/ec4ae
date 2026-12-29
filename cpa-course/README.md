@@ -9,6 +9,9 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Task-based simulations | `content/tbs.js`, `content/tbs2.js` |
 | Literature index for research parts | `content/lit.js` |
 | Deeper lesson parts, with their questions and cards | `content/deep/` |
+| Blueprint topics that needed more, and extra practice per topic | `content/gaps/` |
+| Checklist of every topic in the 2027 blueprints, and the words that pick its questions | `content/blueprint.js` |
+| Simulations that draw new facts each time | `content/gen.js`, `content/gen2.js` |
 | Lesson videos: scripts, sound, how to change them | `video/` (see `video/README.md`) |
 | Number drills that generate new questions | `content/drills.js` |
 | Exam format, 2027 changes, dates, tax table, formulas, sources | `content/info.js` |
@@ -21,7 +24,7 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 Content files are plain text inside one string:
 
 ```
-#M far-15|2|Module title|45
+#M far-16|2|Module title|45
 ## Heading
 * bullet
 ! exam trap
@@ -40,7 +43,9 @@ $ worked example // next line
 node cpa-course/test/content.test.js
 ```
 
-The full-length exam uses the real counts for each section (for example 50 questions and 7 simulations for FAR). The test fails if a section no longer has enough for one.
+The full-length exam uses the real testlets of each section (for example 25, 25, 2, 3, 2 for FAR). The test fails if these counts change, if a section has too few questions, or if a topic on the checklist has fewer than five questions or no lesson text.
+
+A simulation in `content/gen.js` is a function of a seed: `far-g1~52` is always the same version. `COURSE.sim(id)` builds it. Exhibits can hold a chart: `@chart title|Q1,Q2|Name:3,4;Name:5,6`.
 
 ## Where data lives
 
@@ -48,7 +53,7 @@ Opened as a file, progress stays in the browser. Published as a claude.ai artifa
 
 ## Keeping it current
 
-`content/info.js` shows the date the facts were checked. Review it when the AICPA posts new blueprints, score dates or pass rates, and when the IRS posts new inflation amounts. Tax lessons and questions use 2026 amounts.
+`content/info.js` shows the date the facts were checked. Review it when the AICPA posts new blueprints, score dates or pass rates, and when the IRS posts new inflation amounts. Tax lessons and questions use 2026 amounts. Two items need work in 2027: PCAOB QC 1000 as amended is tested from July, and COBIT moves from 2019 to 7 (shared content only from July, COBIT 7 alone from January 2028).
 
 Independent material, not affiliated with the AICPA, NASBA or any review provider. AI helped write it and no CPA has reviewed it yet.
 
