@@ -25,7 +25,7 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
    else if(!v||!l)continue;
    else if(k==='@'){const[t,h]=x.split(' | ');sc={type:t,head:h||'',items:[],at:v.seg.length};v.scenes.push(sc);pend=[]}
    else if(k==='-'||k==='='||k==='+'){const m=/^\[(\w+)\] /.exec(x),b=(m?x.slice(m[0].length):x).split('|').map(y=>y.trim()),it={k,ic:m?m[1]:'',c:b,at:v.seg.length};sc.items.push(it);pend.push(it)}
-   else if(k==='~')v.seg.push({pause:5});
+   else if(k==='~')v.seg.push({pause:8});
    else if(k==='>'){v.seg.push({say:x});pend.forEach((it,i)=>{it.n=i;it.of=pend.length});pend=[]}
   }
  },

@@ -1,6 +1,6 @@
 /* Turns the written narration into words the voice model reads correctly. Usage: node speech.js > segments.json */
 const path=require('path'),root=path.join(__dirname,'../..');
-const{hash}=require(path.join(root,'js/core.js'));for(const s of['far','aud','reg','bar','isc','tcp']){require(path.join(root,'video',s+'.js'));for(const d of['deep','exam']){const f=path.join(root,'video',d,s+'.js');if(require('fs').existsSync(f))require(f)}}
+const{hash}=require(path.join(root,'js/core.js'));for(const s of['far','aud','reg','bar','isc','tcp']){require(path.join(root,'video',s+'.js'));for(const d of['deep','exam','max']){const f=path.join(root,'video',d,s+'.js');if(require('fs').existsSync(f))require(f)}}
 const ones='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),tens='_ _ twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 const two=n=>n<20?ones[n]:tens[Math.floor(n/10)]+(n%10?'-'+ones[n%10]:'');
 const num=n=>n<100?two(n):n<1000?two(Math.floor(n/100))+' hundred'+(n%100?' '+two(n%100):''):n<1e6?num(Math.floor(n/1000))+' thousand'+(n%1000?' '+num(n%1000):''):num(Math.floor(n/1e6))+' million'+(n%1e6?' '+num(n%1e6):'');
@@ -25,4 +25,4 @@ function speech(t){
   .replace(/\b[A-Za-z][A-Za-z]+\b/g,w=>WORDS[w]??w);
 }
 module.exports={speech,COURSE};
-if(require.main===module)console.log(JSON.stringify(Object.values(COURSE.videos).map(v=>({id:v.id,ends:v.scenes.slice(1).map(s=>s.at-1),key:hash(v.seg.map(s=>s.say||'~').join('|')),seg:v.seg.map(s=>s.pause?{pause:s.pause}:{say:s.say,tts:speech(s.say)})}))));
+if(require.main===module)console.log(JSON.stringify(Object.values(COURSE.videos).map(v=>({id:v.id,ends:v.scenes.slice(1).map(s=>s.at-1),key:hash('pace 2|'+v.seg.map(s=>s.say||'~').join('|')),seg:v.seg.map(s=>s.pause?{pause:s.pause}:{say:s.say,tts:speech(s.say)})}))));

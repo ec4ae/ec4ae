@@ -27,7 +27,7 @@ for i, v in enumerate(json.load(open(seg))):
     for k, s in enumerate(v['seg']):
         starts.append(round(n / SR, 2))
         a = quiet(s['pause']) if 'pause' in s else say(s['tts'])
-        gap = quiet(0 if 'pause' in s else .75 if k in v['ends'] else .4)
+        gap = quiet(0 if 'pause' in s else 1.1 if k in v['ends'] else .55)
         audio += [a, gap]; n += len(a) + len(gap)
     x = np.concatenate(audio + [quiet(.8)])
     loud = np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)); x = np.tanh(x * .13 / loud * 1.0)
