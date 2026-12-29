@@ -73,13 +73,14 @@ function RoomNote(h,btns,clock){
  el.querySelector('.go')?.focus();return el;
 }
 /* One simulation */
-function SimPage(el,t){
- const k='tt-sim-'+t.id,ans=local.get(k)||{},dk=k+'-done',C=COURSE.sections[t.sec];
- const head=`<p class="crumb"><a href="#sims">Simulations</a> / ${t.sec}</p><h1>${esc(t.title)}</h1><p class="meta">${esc(t.kind)}. ${S.sim[t.id]?`Best score ${Math.round(100*S.sim[t.id][0])}%.`:''}</p>`;
+function SimPage(el,base){
+ const k='tt-sim-'+base.id,vk=k+'-v';if(base.gen&&!local.get(vk))local.set(vk,1+Math.floor(Math.random()*1e6));
+ const t=base.gen?COURSE.sim(base.id+'~'+local.get(vk)):base,ans=local.get(k)||{},dk=k+'-done',C=COURSE.sections[t.sec];
+ const head=`<p class="crumb"><a href="#sims">Simulations</a> / ${t.sec}</p><h1>${esc(t.title)}</h1><p class="meta">${esc(t.kind)}. ${base.gen?'New facts and numbers each time. ':''}${S.sim[base.id]?`Best score ${Math.round(100*S.sim[base.id][0])}%.`:''}</p>`;
  const result=()=>{
-  const s=simScore(t,ans),i=COURSE.tbs.filter(x=>x.sec===t.sec),nx=i[(i.indexOf(t)+1)%i.length];el.innerHTML=head+`<div class="result">${Art.ring(100*s,Math.round(100*s)+'%','xl')}<div><h2>${s===1?'Perfect':s>=.75?'Exam ready on this one':s>=.5?'Getting there':'Worth another pass'}</h2><p>Each part below shows the answer and the reason.</p></div></div><div class="row"><button class="btn" id="sre">Try it again</button><a class="btn ghost" href="#m-${t.mod}">Review the lesson</a><a class="btn ghost" href="#sim-${nx.id}">Next simulation</a><button class="btn ghost" id="sask">Ask the tutor</button></div><div id="simbox"></div>`;
+  const s=simScore(t,ans),i=COURSE.tbs.filter(x=>x.sec===t.sec),nx=i[(i.indexOf(base)+1)%i.length];el.innerHTML=head+`<div class="result">${Art.ring(100*s,Math.round(100*s)+'%','xl')}<div><h2>${s===1?'Perfect':s>=.75?'Exam ready on this one':s>=.5?'Getting there':'Worth another pass'}</h2><p>Each part below shows the answer and the reason.</p></div></div><div class="row"><button class="btn" id="sre">${base.gen?'Try a new version':'Try it again'}</button><a class="btn ghost" href="#m-${t.mod}">Review the lesson</a><a class="btn ghost" href="#sim-${nx.id}">Next simulation</a><button class="btn ghost" id="sask">Ask the tutor</button></div><div id="simbox"></div>`;
   SimReview(el.querySelector('#simbox'),t,ans);
-  el.querySelector('#sre').onclick=()=>{local.del(k);local.del(dk);SimPage(el,t);scrollTo(0,0)};
+  el.querySelector('#sre').onclick=()=>{local.del(k);local.del(dk);local.del(k+'-room');if(base.gen)local.del(vk);SimPage(el,base);scrollTo(0,0)};
   el.querySelector('#sask').onclick=()=>Tutor.open(`CPA simulation: ${t.title}\n${t.task}\nExhibits: ${t.ex.map(e=>e.join(': ')).join('\n')}\nParts: ${t.parts.map((p,i)=>`${p.q} Correct: ${partAnswer(p)}. I gave: ${JSON.stringify(ans[i]??'blank')}`).join('\n')}`,'Walk me through the parts I missed.')};
  if(local.get(dk))return result();
  el.innerHTML=head+`<div class="panel"><p>This simulation opens on a full screen laid out like the test center.</p><button class="btn" id="sopen">Open the simulation</button></div>`;
@@ -87,20 +88,26 @@ function SimPage(el,t){
  const save=()=>{local.set(k,ans);local.set(k+'-room',{hl:st.hl,flag:st.flag,used:now()-t0})};
  const open=()=>Testlet({name:`${t.sec} simulation`,sec:t.sec,label:'Aim for about 18 minutes',items:[{s:t,key:t.id}],st,save,clock:()=>now()-t0,clockName:'Time used',submitText:'Submit answers',leaveText:'Save and leave',final:'You will see the answers and the reasons right away.',
   leave:()=>{save();Room.close();location.hash='sims'},
-  submit:()=>{const s=simScore(t,ans);local.set(k,ans);local.set(dk,1);local.del(k+'-room');put('sim',t.id,[Math.max(s,S.sim[t.id]?.[0]||0)]);bump(s>=.75);Room.close();Joy.finish(s);result();scrollTo(0,0)}});
+  submit:()=>{const s=simScore(t,ans);local.set(k,ans);local.set(dk,1);local.del(k+'-room');put('sim',base.id,[Math.max(s,S.sim[base.id]?.[0]||0)]);bump(s>=.75);Room.close();Joy.finish(s);result();scrollTo(0,0)}});
  el.querySelector('#sopen').onclick=open;open();
 }
 
 /* Timed exam. State is plain JSON in this browser, so a reload does not lose it */
+/* testlets 1 and 2 are questions, 3 to 5 are simulations, with the counts of the AICPA blueprints */
 const EX='tt-exam',SHAPE={FAR:[2,3,2],AUD:[2,3,2],REG:[2,3,3],BAR:[2,3,2],ISC:[1,3,2],TCP:[2,3,2]},SIZES={full:['Full exam',240],half:['Half exam',120],mini:['Mini exam',50]};
 function newExam(sec,size){
  const c=COURSE.sections[sec],mods=COURSE.of(sec),n=size==='full'?c.mcq:size==='half'?Math.round(c.mcq/2):16,sh=size==='full'?SHAPE[sec]:size==='half'?[1,1,1]:[1],qs=[];
  const areas=COURSE.areas[sec],tw=areas.reduce((a,x)=>a+x.mid,0);
- for(const a of areas)qs.push(...pick(mods.filter(m=>m.area===a.n).flatMap(m=>m.qs),Math.round(n*a.mid/tw)));
- const rest=shuffle(mods.flatMap(m=>m.qs).filter(q=>!qs.includes(q)));while(qs.length<n&&rest.length)qs.push(rest.pop());
+ /* things you have not seen in an exam come first, then things you have not seen at all */
+ const last=local.get('tt-exseen')||[],old=id=>(last.includes(id)?2:0)+(S.q[id]||S.sim[id]?1:0),fresh=(l,k)=>shuffle(l).sort((a,b)=>old(a.id)-old(b.id)).slice(0,k);
+ for(const a of areas)qs.push(...fresh(mods.filter(m=>m.area===a.n).flatMap(m=>m.qs),Math.round(n*a.mid/tw)));
+ qs.push(...fresh(mods.flatMap(m=>m.qs).filter(q=>!qs.includes(q)),Math.max(0,n-qs.length)));
  const items=shuffle(qs).slice(0,n).map(makeQ),dr=shuffle(COURSE.drills.filter(d=>d.mod.startsWith(sec.toLowerCase())));
  for(let i=0;items.length<n&&dr.length;i++)items.push(makeDrill(dr[i%dr.length]));
- const sims=pick(COURSE.tbs.filter(t=>t.sec===sec),sh.reduce((a,b)=>a+b)).map(t=>t.id),h=Math.ceil(n/2),lets=size==='mini'?[{q:items}]:[{q:items.slice(0,h)},{q:items.slice(h)}];
+ const need=sh.reduce((a,b)=>a+b),pool=fresh(COURSE.tbs.filter(t=>t.sec===sec),99),got=[];
+ for(const one of[true,false])for(const t of pool)if(got.length<need&&!got.includes(t)&&!(one&&got.some(g=>g.mod===t.mod)))got.push(t);
+ local.set('tt-exseen',[...last,...qs.map(q=>q.id),...got.map(t=>t.id)].slice(-900));
+ const sims=shuffle(got).map(t=>t.gen?t.id+'~'+(1+Math.floor(Math.random()*1e6)):t.id),h=Math.ceil(n/2),lets=size==='mini'?[{q:items}]:[{q:items.slice(0,h)},{q:items.slice(h)}];
  for(const k of sh)lets.push({s:sims.splice(0,k)});
  return{sec,size,lets,at:0,pos:0,ans:{},flag:{},sim:{},paused:SIZES[size][1]*6e4,start:now(),stage:'intro'};
 }
@@ -116,7 +123,7 @@ function Exam(el){
   const L=x.lets[x.at];
   if(x.stage==='intro'){
    const q=x.lets.reduce((a,l)=>a+(l.q?.length||0),0),s=x.lets.reduce((a,l)=>a+(l.s?.length||0),0),m=SIZES[x.size][1];
-   const e=RoomNote({name,html:`<h1>Before you begin</h1><ul><li>${q} multiple-choice questions and ${s} ${s===1?'simulation':'simulations'} in ${x.lets.length} testlets.</li><li>${m>=60?m/60+' hours':m+' minutes'} in total. The clock starts when you press Begin.</li><li>You can move around inside a testlet. Once you submit it, you cannot go back.</li>${x.size==='mini'?'':'<li>After testlet 3 you may take a 15-minute break that stops the clock.</li>'}<li>No answers are shown until the end.</li></ul><p class="rtip"><b>Pace:</b> about 75 seconds a question leaves about 18 minutes for each simulation.</p><label class="check"><input type="checkbox" id="rok">I am ready, and I understand that a submitted testlet is final</label>`},[['Begin exam',()=>{x.start=now();x.end=now()+x.paused;x.stage='work';save();open()},true],['Cancel',()=>{local.del(EX);back()}]]);
+   const e=RoomNote({name,html:`<h1>Before you begin</h1>${testlets([[x.sec,x.lets.map(l=>(l.q||l.s).length)]])}<ul><li>${q} multiple-choice questions and ${s} ${s===1?'simulation':'simulations'} in ${x.lets.length} testlets.</li><li>${m>=60?m/60+' hours':m+' minutes'} in total. The clock starts when you press Begin.</li><li>You can move around inside a testlet. Once you submit it, you cannot go back.</li>${x.size==='mini'?'':'<li>After testlet 3 you may take a 15-minute break that stops the clock.</li>'}<li>No answers are shown until the end.</li></ul><p class="rtip"><b>Pace:</b> about 75 seconds a question leaves about 18 minutes for each simulation.</p><label class="check"><input type="checkbox" id="rok">I am ready, and I understand that a submitted testlet is final</label>`},[['Begin exam',()=>{x.start=now();x.end=now()+x.paused;x.stage='work';save();open()},true],['Cancel',()=>{local.del(EX);back()}]]);
    const b=e.querySelector('.go');e.querySelector('#rok').onchange=v=>b.disabled=!v.target.checked;return;
   }
   if(x.stage==='between'){
@@ -126,13 +133,13 @@ function Exam(el){
   if(x.stage==='break'){
    RoomNote({name,label:'Break',html:`<h1>Break</h1><p>Your exam clock is stopped with ${hms(x.paused)} left. Stand up, drink some water, and look at something far away.</p><p>If you come back late, the extra minutes come off your exam.</p>`},[['Back to the exam',()=>{x.end=now()+x.paused-Math.max(0,now()-x.brk);x.at++;x.pos=0;x.stage='work';save();open()}]],['Break left',()=>Math.max(0,x.brk-now())]);return;
   }
-  Testlet({name,sec:x.sec,label:lab(),items:L.q?L.q.map((q,i)=>({q,key:`${x.at}.${i}`})):L.s.map(id=>({s:COURSE.tbs.find(t=>t.id===id),key:id})),st:x,save,clock:left,countdown:true,clockName:'Time left',timeup:finish,submitText:'Submit testlet',leaveText:'Pause',leave,final:'You cannot return to this testlet after you submit it.',
+  Testlet({name,sec:x.sec,label:lab(),items:L.q?L.q.map((q,i)=>({q,key:`${x.at}.${i}`})):L.s.map(id=>({s:COURSE.sim(id),key:id})),st:x,save,clock:left,countdown:true,clockName:'Time left',timeup:finish,submitText:'Submit testlet',leaveText:'Pause',leave,final:'You cannot return to this testlet after you submit it.',
    submit:()=>{if(x.at+1>=x.lets.length)return finish();x.stage='between';save();open()}});
  };
  const finish=()=>{
   Room.close();let r=0,n=0;const area={},miss=[],used=Math.max(0,SIZES[x.size]?SIZES[x.size][1]*6e4-left():0);
   x.lets.forEach((L,a)=>L.q?.forEach((q,i)=>{const s=x.ans[`${a}.${i}`],ok=s!=null&&q.opts[s].ok;n++;r+=ok?1:0;if(s!=null)record(q.id,ok);const m=COURSE.mod(q.mod),k=m.area;area[k]=area[k]||[0,0];area[k][0]+=ok?1:0;area[k][1]++;if(!ok)miss.push({q,s})}));
-  const sims=x.lets.flatMap(L=>L.s||[]).map(id=>{const t=COURSE.tbs.find(t=>t.id===id),s=simScore(t,x.sim[id]||{});if(s>(S.sim[id]?.[0]||0))put('sim',id,[s]);return{t,s,a:x.sim[id]||{}}}),sa=sims.reduce((a,b)=>a+b.s,0)/sims.length,w=COURSE.sections[x.sec].w/100,score=Math.round(100*(w*r/n+(1-w)*sa));
+  const sims=x.lets.flatMap(L=>L.s||[]).map(id=>{const t=COURSE.sim(id),s=simScore(t,x.sim[id]||{});const b=id.split('~')[0];if(s>(S.sim[b]?.[0]||0))put('sim',b,[s]);return{t,s,a:x.sim[id]||{}}}),sa=sims.reduce((a,b)=>a+b.s,0)/sims.length,w=COURSE.sections[x.sec].w/100,score=Math.round(100*(w*r/n+(1-w)*sa));
   put('exams',String(x.start),[{sec:x.sec,size:x.size,score,mcq:Math.round(100*r/n),tbs:Math.round(100*sa)}]);local.del(EX);Joy.finish(score>=75?1:0);
   const weak=COURSE.areas[x.sec].filter(a=>area[a.n]).sort((a,b)=>area[a.n][0]/area[a.n][1]-area[b.n][0]/area[b.n][1])[0];
   el.innerHTML=`<h1>${x.sec} practice exam result</h1><div class="result">${Art.ring(score,score+'%','xl')}<div><h2>${score>=80?'Strong. Keep it warm until test day.':score>=70?'Close. Fix the weakest area next.':'Now you know exactly what to study.'}</h2><p>Questions ${Math.round(100*r/n)}% (${r} of ${n}), simulations ${Math.round(100*sa)}%, in ${hms(used)}. Start with <b>${esc(weak.t)}</b>.</p></div></div><p class="hint">This is a weighted percentage correct. The real exam reports a scaled score from 0 to 99, with 75 to pass, which is not the same thing. Use it to compare your own attempts.</p><h2>By content area</h2><div class="bars">${COURSE.areas[x.sec].filter(a=>area[a.n]).sort((a,b)=>a.n-b.n).map(a=>barRow(a.t,100*area[a.n][0]/area[a.n][1],`${area[a.n][0]} of ${area[a.n][1]}`)).join('')}</div><h2>Simulations</h2>${sims.map((s,i)=>`<details><summary>${esc(s.t.title)}: ${Math.round(100*s.s)}%</summary><div id="rs${i}"></div></details>`).join('')}<h2>Questions to review</h2>${miss.map(({q,s})=>`<details><summary>${inline(q.q)}</summary>${s==null?'<p>You left this blank.</p>':''}${optHTML(q,s,true)}<p>${inline(q.why)} <a href="#m-${q.mod}">Lesson</a></p></details>`).join('')||'<p>None missed.</p>'}<div class="row"><a class="btn" href="#practice">Practice weak areas</a><button class="btn ghost" id="new">New exam</button></div>`;
@@ -141,12 +148,15 @@ function Exam(el){
  };
  open();
 }
+/* counts per testlet, as on the real exam */
+const real=s=>{const h=COURSE.sections[s].mcq/2;return[h,h,...SHAPE[s]]};
+const testlets=(rows,cur)=>{const k=rows[0][1].length;return`<div class="scroll"><table class="tlets"><thead><tr><th>Section</th>${rows[0][1].map((_,i)=>`<th class="num"><span>Testlet </span>${i+1}<small>${i<(k>2?2:1)?'MCQ':'TBS'}</small></th>`).join('')}</tr></thead><tbody>${rows.map(([s,c])=>`<tr${s===cur?' class="cur"':''}><td><b>${s}</b></td>${c.map(x=>`<td class="num">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
 function ExamStart(el){
  const past=Object.values(S.exams).sort((a,b)=>b.at(-1)-a.at(-1)),cur=curSec();let x=local.get(EX);if(x&&!['work','between','break','paused'].includes(x.stage)){local.del(EX);x=null}
  if(x&&['work','between','break'].includes(x.stage)){el.innerHTML='<h1>Practice exams</h1>';return Exam(el)}
  el.innerHTML=`<h1>Practice exams</h1><p class="lead">A full-screen test room with the real exam's rhythm: five testlets, one clock, and no answers until the end.</p>${x&&x.stage==='paused'?`<div class="resume2"><span>${Art.icon('exam')}</span><p><small>Paused at testlet ${x.at+1} of ${x.lets.length}</small><b>${x.sec} ${(SIZES[x.size]||SIZES.half)[0].toLowerCase()}, ${hms(x.paused)} left</b></p><button class="btn" id="xres">Resume</button><button class="btn ghost" id="xdel">Discard</button></div>`:''}
- <form id="xf"><label class="xsec">Section<select id="xsec">${COURSE.order.map(s=>`<option value="${s}" ${s===cur?'selected':''}>${s}: ${COURSE.sections[s].name}</option>`).join('')}</select></label><div class="sizes" id="xs"></div></form><h2>Your results</h2>${past.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Section</th><th>Length</th><th class="num">MCQ</th><th class="num">TBS</th><th class="num">Weighted</th></tr></thead><tbody>${past.map(e=>`<tr><td>${new Date(e.at(-1)).toLocaleDateString()}</td><td>${esc(e[0].sec)}</td><td>${({full:'Full',half:'Half'})[e[0].size]||'Mini'}</td><td class="num">${+e[0].mcq}%</td><td class="num">${+e[0].tbs}%</td><td class="num"><b>${+e[0].score}%</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No practice exams yet. Take a mini exam early to find weak areas, half exams near the end, and one full exam about ten days before test day.</p>'}<p class="hint">The room is our own design. Before test day, also try the free AICPA sample tests, because they use the real software. Questions come from the same bank as the homework, so an exam taken later may repeat some you have seen.</p>`;
- const $=i=>el.querySelector(i),d=()=>{const s=$('#xsec').value,c=COURSE.sections[s],have=COURSE.of(s).reduce((a,m)=>a+m.qs.length,0);
+ <form id="xf"><label class="xsec">Section<select id="xsec">${COURSE.order.map(s=>`<option value="${s}" ${s===cur?'selected':''}>${s}: ${COURSE.sections[s].name}</option>`).join('')}</select></label><div class="sizes" id="xs"></div></form><h2>What the real exam looks like</h2><p>Each section takes 4 hours. A full exam here uses exactly these testlets, in this order, with the 15-minute break after testlet 3. MCQ means multiple-choice questions, and TBS means task-based simulations.</p><div id="xt"></div><h2>Your results</h2>${past.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Section</th><th>Length</th><th class="num">MCQ</th><th class="num">TBS</th><th class="num">Weighted</th></tr></thead><tbody>${past.map(e=>`<tr><td>${new Date(e.at(-1)).toLocaleDateString()}</td><td>${esc(e[0].sec)}</td><td>${({full:'Full',half:'Half'})[e[0].size]||'Mini'}</td><td class="num">${+e[0].mcq}%</td><td class="num">${+e[0].tbs}%</td><td class="num"><b>${+e[0].score}%</b></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No practice exams yet. Take a mini exam early to find weak areas, half exams near the end, and one full exam about ten days before test day.</p>'}<p class="hint">The room is our own design. Before test day, also try the free AICPA sample tests, because they use the real software. Questions come from the same bank as the homework. Each new exam picks what you have not seen first, and some simulations come back with new facts and numbers.</p>`;
+ const $=i=>el.querySelector(i),d=()=>{const s=$('#xsec').value,c=COURSE.sections[s];$('#xt').innerHTML=testlets(COURSE.order.map(x=>[x,real(x)]),s);const have=COURSE.of(s).reduce((a,m)=>a+m.qs.length,0);
   $('#xs').innerHTML=[['full',`${c.mcq} questions and ${c.tbs} simulations, the same counts and time as the real ${s} exam${have<c.mcq?`. ${c.mcq-have} of the questions are number drills`:''}`,'5 testlets, 4 hours'],['half',`${Math.round(c.mcq/2)} questions and 3 simulations`,'5 testlets, 2 hours'],['mini','16 questions and 1 simulation','2 testlets, 50 minutes']].map(([k,t,u])=>`<button type="button" class="tile ${({full:'BAR',half:'AUD',mini:'REG'})[k]}" data-size="${k}"><b>${SIZES[k][0]}</b><span>${u}</span><small>${t}</small></button>`).join('');
   el.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{local.set(EX,newExam(s,b.dataset.size));Exam(el)})};
  $('#xsec').onchange=()=>{setCur($('#xsec').value);d()};d();$('#xf').onsubmit=e=>e.preventDefault();

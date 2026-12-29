@@ -1,15 +1,21 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
-r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp'])r(`content/${f}.js`);
+r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','blueprint'])r(`content/${f}.js`);
 const C=COURSE,ids=new Set();let q=0,c=0;
 for(const m of C.mods){
  assert(m.body.length>8,m.id+' body');assert(C.areas[m.sec].some(a=>a.n===m.area),m.id+' area');
  for(const x of m.qs){q++;assert(!ids.has(x.id),'dup '+x.id);ids.add(x.id);assert.equal(x.opts.length,4,x.q);assert.equal(x.opts.filter(o=>o.ok).length,1,x.q);assert(x.why.length>20,x.q);assert.equal(new Set(x.opts.map(o=>o.t)).size,4,x.q);assert(!/\b(choice|option|answer) [A-D]\b/.test(x.why),x.q)}
  for(const x of m.cards){c++;assert(x.b,x.f);assert(!ids.has(x.id));ids.add(x.id)}
 }
+// the AICPA outline: every topic has a lesson that covers it and at least five questions
+let topics=0;for(const s of C.order)for(const t of C.blueprint[s]){topics++;assert(t.mods.every(m=>C.mod(m)?.sec===s),t.t);assert(C.areas[s].some(a=>a.n===t.area),t.t);assert(C.topicQs(t).length>=5,`${s} ${t.t}: too few questions`);assert(t.mods.some(m=>C.mod(m).body.some(l=>t.re.test(l))),s+' '+t.t+': not in the lesson')}
+// practice exams have the testlets of the real exam
+const SHAPE=eval('('+/SHAPE=(\{.*?\})/.exec(require('fs').readFileSync(path.join(__dirname,'../js/room.js'),'utf8'))[1]+')'),REAL={AUD:[39,39,2,3,2],FAR:[25,25,2,3,2],REG:[36,36,2,3,3],BAR:[25,25,2,3,2],ISC:[41,41,1,3,2],TCP:[34,34,2,3,2]};
+for(const s in REAL)assert.deepEqual([C.sections[s].mcq/2,C.sections[s].mcq/2,...SHAPE[s]],REAL[s],s+' testlets');
 for(const[s,,l]of C.changes)assert(C.mod(l)&&C.mod(l).sec===s);
-for(const t of C.tbs){assert(C.mod(t.mod),t.id);for(const p of t.parts){
- if(p.t==='n')assert(Number.isFinite(p.a),t.id+p.q);if(p.t==='s')assert(p.o[p.a],t.id+p.q);
+const all=C.tbs.flatMap(t=>t.gen?Array.from({length:200},(_,i)=>C.sim(t.id+'~'+(i*7919+1))):[t]);
+for(const t of all){assert(C.mod(t.mod),t.id);if(t.gen)assert(t.parts.length>=6&&t.ex.length>=2,t.id);assert(!/NaN|undefined|Infinity/.test(JSON.stringify(t)),t.id);assert.equal(r('js/core.js').exhibit(t.ex.map(e=>e[1]).join('\n\n')).includes('NaN'),false,t.id);for(const p of t.parts){
+ if(p.t==='n')assert(Number.isFinite(p.a),t.id+p.q);if(p.t==='s')assert(p.o[p.a]&&new Set(p.o).size===p.o.length,t.id+p.q);
  if(p.t==='j'){let b=0;for(const[a,s,x]of p.lines){assert(p.accts.includes(a));b+=s==='d'?x:-x}assert(Math.abs(b)<=1,t.id+' does not balance')}}}
 for(const d of C.drills){assert(C.mod(d.mod),d.title);for(let i=0;i<500;i++){const x=d.make();if(x)assert([x.a,...x.wrong].every(Number.isFinite)&&!/NaN|undefined/.test(x.q+x.why),d.title)}}
 // videos: every module has one, and its sound was made from the words now in the script
@@ -19,4 +25,4 @@ for(const m of C.mods){const v=V.videos[m.id],T=VTIMES[m.id],s=segs.find(x=>x.id
 // exams: enough simulations for a full-length exam, and research answers are in the literature index
 for(const s of C.order){assert(C.tbs.filter(t=>t.sec===s).length>=C.sections[s].tbs,s+' simulations');assert(C.of(s).reduce((a,m)=>a+m.qs.length,0)>=C.sections[s].mcq,s+' questions')}
 for(const t of C.tbs){assert(!ids.has(t.id));ids.add(t.id);for(const p of t.parts)if(p.t==='r')assert(LIT.some(l=>l[1]===p.a&&l[0].includes(t.sec)),t.id+' research answer not in the index')}
-console.log(`ok: ${C.mods.length} modules, ${C.mods.length} videos (${Math.round(secs/60)} minutes), ${q} questions, ${c} cards, ${C.tbs.length} simulations, ${C.drills.length} drills`);
+console.log(`ok: ${C.mods.length} modules, ${C.mods.length} videos (${Math.round(secs/60)} minutes), ${q} questions, ${c} cards, ${C.tbs.length} simulations, ${topics} outline topics, ${C.drills.length} drills`);

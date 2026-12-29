@@ -1,5 +1,5 @@
 /* Screens and startup. */
-const main=document.getElementById('main'),NAV=[['home','Home'],['course','Course'],['practice','Practice'],['sims','Simulations'],['exam','Practice exams'],['cards','Flashcards'],['find','Search'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
+const main=document.getElementById('main'),NAV=[['home','Home'],['course','Course'],['practice','Practice'],['sims','Simulations'],['exam','Practice exams'],['cards','Flashcards'],['find','Search'],['blueprint','Exam checklist'],['planner','Planner'],['community','Community'],['reference','Reference'],...NAVX];
 const barRow=(t,p,v)=>`<div class="brow"><span>${inline(t)}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,p||0))}%"></i></span><b>${v}</b></div>`;
 const nice=(s,o={month:'long',day:'numeric',year:'numeric'})=>pdate(s).toLocaleDateString([],o);
 /* The steps of a module, in study order: [step, name, detail, done] */
@@ -32,7 +32,7 @@ function Home(){
 function startSet(o){PracticeRun=o;location.hash==='#practice'?route():location.hash='practice'}
 let PracticeRun=null;
 function buildSet(o){
- let ms=COURSE.mods.filter(m=>(!o.sec||m.sec===o.sec)&&(!o.mod||m.id===o.mod)&&(!o.area||m.area===+o.area)),qs=ms.flatMap(m=>m.qs);
+ let ms=COURSE.mods.filter(m=>(!o.sec||m.sec===o.sec)&&(!o.mod||m.id===o.mod)&&(!o.area||m.area===+o.area)),tp=o.topic&&COURSE.blueprint[o.sec].find(t=>t.id===o.topic),qs=tp?COURSE.topicQs(tp):ms.flatMap(m=>m.qs);
  if(o.filter==='new')qs=qs.filter(q=>!S.q[q.id]);if(o.filter==='missed')qs=qs.filter(q=>missed(q.id));if(o.filter==='flagged')qs=qs.filter(q=>flagged(q.id));
  let out=o.only==='drills'?[]:pick(qs,o.n).map(makeQ);
  const dr=COURSE.drills.filter(d=>ms.some(m=>m.id===d.mod));
@@ -40,7 +40,7 @@ function buildSet(o){
  return out;
 }
 function Practice(){
- if(PracticeRun){const o=PracticeRun;PracticeRun=null;main.innerHTML='<h1>Practice</h1><div id="quiz"></div>';return Quiz(main.querySelector('#quiz'),buildSet(o),{again:()=>startSet(o)})}
+ if(PracticeRun){const o=PracticeRun;PracticeRun=null;const tp=o.topic&&COURSE.blueprint[o.sec].find(t=>t.id===o.topic);main.innerHTML=(tp?`<p class="crumb"><a href="#blueprint">Exam checklist</a> / ${o.sec}</p><h1>${esc(tp.t)}</h1>`:'<h1>Practice</h1>')+'<div id="quiz"></div>';return Quiz(main.querySelector('#quiz'),buildSet(o),{again:()=>startSet(o)})}
  const cur=curSec();
  main.innerHTML=`<h1>Practice</h1><p class="lead">${COURSE.mods.reduce((a,m)=>a+m.qs.length,0)} written questions with explanations, plus ${COURSE.drills.length} number drills that never repeat.</p><form class="panel form" id="pf"><label>Section<select id="fsec">${secOpts(cur,'All sections')}</select></label><label>Content area<select id="farea"></select></label><label>Module<select id="fmod"></select></label><label>Questions<select id="ffil"><option value="all">All</option><option value="new">Not seen yet</option><option value="missed">Missed last time</option><option value="flagged">Flagged</option></select></label><label>How many<select id="fn"><option>5</option><option selected>10</option><option>20</option><option>30</option></select></label><label>Number drills<select id="fdr"><option value="mix">Mix some in</option><option value="no">Leave out</option><option value="only">Drills only</option></select></label><button class="btn">Start</button></form><h2>Weakest modules in <span id="ws"></span></h2><div class="bars" id="weak"></div>`;
  const $=i=>main.querySelector(i),fill=()=>{const s=$('#fsec').value,a=$('#farea').value;$('#fmod').innerHTML='<option value="">All modules</option>'+COURSE.mods.filter(m=>(!s||m.sec===s)&&(!a||m.area===+a)).map(m=>`<option value="${m.id}">${s?'':m.sec+': '}${esc(m.title)}</option>`).join('')};
@@ -65,7 +65,7 @@ function Course(sec=curSec()){
  main.innerHTML=`<nav class="secbar" aria-label="Sections">${COURSE.order.map(s=>`<a class="${s}" href="#s-${s.toLowerCase()}"${s===sec?' aria-current="page"':''}>${s}</a>`).join('')}</nav><h1>${sec}: ${c.name}</h1><p class="meta">${c.type} section. ${all.length} modules, ${all.reduce((a,m)=>a+m.qs.length,0)} questions, ${COURSE.tbs.filter(t=>t.sec===sec).length} simulations. Real exam: ${c.mcq} questions and ${c.tbs} simulations in 4 hours.</p>
  <div class="resume2"><span>${Art.ring(secStat(sec).ready,secStat(sec).ready+'%')}</span><p><small>Continue with module ${all.indexOf(nx)+1}</small><b>${esc(nx.title)}</b></p><a class="btn" href="${stepLink(nx,go[0])}">${DO[go[0]]}</a></div>
  ${COURSE.areas[sec].map(a=>`<h2>${esc(a.t)} <span class="wt">${a.w}% of the exam</span></h2><ol class="out">${all.filter(m=>m.area===a.n).map(m=>{n++;const st=stepsOf(m),d=st.filter(x=>x[3]).length;return`<li${m===nx?' class="cur"':''}><a class="ot" href="#m-${m.id}"><span class="onum${d===st.length?' on':''}">${d===st.length?Art.icon('tick'):n}</span><span><b>${esc(m.title)}</b><small>${d===st.length?'Complete':d?`${d} of ${st.length} steps done`:'Not started'}</small></span></a><span class="os">${st.map(([k,t,v,ok])=>`<a href="${stepLink(m,k)}" class="${ok?'on':''}" title="${t}">${ok?Art.icon('tick'):Art.icon(k)}<span>${t}</span><small>${v}</small></a>`).join('')}</span></li>`}).join('')}</ol>`).join('')}
- <h2>Finish strong</h2><div class="row"><button class="btn" id="mix">20 mixed ${sec} questions</button><a class="btn ghost" href="#sims">All simulations</a><a class="btn ghost" href="#exam">Practice exam</a></div>`;
+ <h2>Finish strong</h2><div class="row"><a class="btn ghost" href="#blueprint">Exam checklist</a><button class="btn" id="mix">20 mixed ${sec} questions</button><a class="btn ghost" href="#sims">All simulations</a><a class="btn ghost" href="#exam">Practice exam</a></div>`;
  main.querySelector('#mix').onclick=()=>startSet({sec,n:20,filter:'all',drills:true});
 }
 const simList=list=>`<ul class="mods">${list.map(t=>`<li><a href="#sim-${t.id}"><span class="tick${S.sim[t.id]?.[0]>=.75?' on':''}"></span><span>${esc(t.title)}</span><small>${esc(t.kind)}</small><small class="num">${S.sim[t.id]?Math.round(100*S.sim[t.id][0])+'%':'Not tried'}</small></a></li>`).join('')}</ul>`;
@@ -133,13 +133,23 @@ function Reference(){
  const f=d=>nice(d,{month:'short',day:'numeric'}),tb=(h,r)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
  main.innerHTML=`<h1>Reference</h1><p class="lead">Exam facts checked on ${COURSE.checked}. Score dates are targets that the AICPA may change, so confirm before you book.</p><nav class="scroll jump" aria-label="On this page">${[['Exam format','rf'],['2027 blueprint','rb'],['Testing and scores','rd'],['Tax amounts','rt'],['Formulas','rm'],['Licensing','rl'],['Sources','rs']].map(([t,i])=>`<button data-j="${i}">${t}</button>`).join('')}</nav>
  <h2 id="rf">Exam format</h2>${tb(['Section','Questions','Simulations','MCQ / TBS weight','Pass rate, 2026 to Q3'],COURSE.order.map(s=>{const c=COURSE.sections[s];return[`<b>${s}</b> ${c.name}`,c.mcq,c.tbs,`${c.w}% / ${100-c.w}%`,`about ${c.pass}%`]}))}<p>Each section takes 4 hours in five testlets: two of questions, three of simulations. A 15-minute break after the third testlet stops the clock. You need a scaled score of 75. Pass AUD, FAR and REG plus one Discipline: BAR, ISC or TCP.</p>
- <h2 id="rb">2027 blueprint</h2><p>In effect from January 1, 2027. Area weights did not change.</p>${tb(['Section','What changed','Covered in'],COURSE.changes.map(c=>[`<b>${c[0]}</b>`,c[1],`<a href="#m-${c[2]}">Lesson</a>`]))}<p><b>Tax law timing.</b> A change becomes testable in the calendar quarter that begins six months after the later of its effective or enactment date. The July 2025 tax act has been tested since July 1, 2026. By the same rule, 2027 amounts would arrive around July 2027. This course therefore works with 2026 amounts.</p>
+ <h2 id="rb">2027 blueprint</h2><p>In effect from January 1, 2027. Area weights did not change. The <a href="#blueprint">exam checklist</a> lists every topic.</p>${tb(['Section','What changed','Covered in'],COURSE.changes.map(c=>[`<b>${c[0]}</b>`,c[1],`<a href="#m-${c[2]}">Lesson</a>`]))}<p><b>Tax law timing.</b> A change becomes testable in the calendar quarter that begins six months after the later of its effective or enactment date. The July 2025 tax act has been tested since July 1, 2026. By the same rule, 2027 amounts would arrive around July 2027. This course therefore works with 2026 amounts. Rules that the 2025 act replaced are no longer tested, and have been taken out.</p><h3>Two standards that change during 2027</h3>${tb(['Standard','You test','What counts'],COURSE.shifts)}
  <h2 id="rd">Testing and scores</h2><p><b>No testing July 1 to 11, 2027.</b> A new exam platform with a changed screen layout starts July 12. Practice with the AICPA sample tests for the version you will sit.</p><h3>Core: AUD, FAR, REG</h3>${tb(['Exam data received or test date','Target release'],COURSE.core.map(r=>[`${f(r[0])} to ${f(r[1])}`,nice(r[2])]))}<h3>Disciplines: BAR, ISC, TCP</h3>${tb(['Test dates','Target release'],COURSE.disc.map(r=>[`${f(r[0])} to ${f(r[1])}`,nice(r[2])]))}
  <h2 id="rt">Tax amounts</h2>${tb(['Item','Tax year 2026','Tax year 2027'],COURSE.tax)}
  <h2 id="rm">Formulas</h2>${COURSE.formulas.map(([s,r])=>`<h3>${s}</h3>${tb(['Measure','Formula'],r)}`).join('')}
  <h2 id="rl">Licensing</h2><p>Many states now accept 120 credit hours plus two years of experience beside the older route of 150 hours plus one year. Start dates differ: Ohio and Georgia began January 1, 2026, New York on November 21, 2026, and California's is fully in force in 2027. State boards also set how long a passed section counts, often 30 months or more. Check your own board before you register.</p>
  <h2 id="rs">Sources</h2><ul>${COURSE.sources.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul><p class="hint">Independent study material with original questions. Not affiliated with or endorsed by the AICPA, NASBA, Becker or any other review company. The official blueprints decide what is tested. AI helped write this course, so report anything that looks wrong in Community and check it against the official sources.</p>`;
  main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.j).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+}
+/* Every topic the AICPA lists for the section, with your own progress on it */
+const topicStat=t=>{const q=COURSE.topicQs(t),seen=q.filter(x=>S.q[x.id]).length,bad=q.filter(x=>missed(x.id)).length,ok=seen-bad;return{n:q.length,seen,ok,done:seen>=Math.min(5,q.length)&&ok/seen>=.8}};
+function Blueprint(){
+ const sec=curSec(),list=COURSE.blueprint[sec].map(t=>({t,s:topicStat(t)})),d=list.filter(x=>x.s.done).length;
+ main.innerHTML=`<h1>Exam checklist</h1><p class="lead">Every topic in the AICPA's 2027 outline for ${sec}, with the lesson that teaches it and questions on just that topic.</p><nav class="secbar" aria-label="Sections">${COURSE.order.map(s=>`<button class="${s}" data-sec="${s}"${s===sec?' aria-current="true"':''}>${s}</button>`).join('')}</nav>
+ <div class="resume2"><span>${Art.ring(100*d/list.length,d+'')}</span><p><small>${sec}: ${COURSE.sections[sec].name}</small><b>${d} of ${list.length} topics solid</b></p></div><p class="hint">A topic gets a check after 5 or more answers with at least 80% right the last time you saw them. Topic names are shortened. The full outline is on the AICPA site, under <a href="#reference">Sources</a>.</p>
+ ${COURSE.areas[sec].map(a=>{let g='';return`<h2>${esc(a.t)} <span class="wt">${a.w}% of the exam</span></h2><ul class="topics">${list.filter(x=>x.t.area===a.n).map(({t,s})=>`${t.group!==g?`<li class="tg"><h3>${esc(g=t.group)}</h3></li>`:''}<li><span class="tick${s.done?' on':''}"></span><div><b>${esc(t.t)}</b><small>${t.mods.slice(0,2).map(m=>`<a href="#m-${m}-read">${esc(COURSE.mod(m).title)}</a>`).join('')}</small></div><span class="tn">${s.seen?`${s.ok}/${s.n} right`:`${s.n} questions`}</span><button class="btn small ghost" data-t="${t.id}" aria-label="Practice ${esc(t.t)}">Practice</button></li>`).join('')}</ul>`}).join('')}`;
+ main.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{setCur(b.dataset.sec);Blueprint()});
+ main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>startSet({sec,topic:b.dataset.t,n:10,filter:'all'}));
 }
 let shown='';
 function route(){
@@ -149,9 +159,9 @@ function route(){
  document.querySelectorAll('#nav a').forEach(a=>{const on=a.hash==='#'+tab;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');});if(moved)moreMenu(false);Joy.run=moved?0:Joy.run;
  if(md)Module(md[1],md[2]);
  else if(h.startsWith('s-')&&COURSE.sections[h.slice(2).toUpperCase()])Course(h.slice(2).toUpperCase());
- else if(h.startsWith('sim-')&&COURSE.tbs.some(t=>t.id===h.slice(4)))SimPage(main,COURSE.tbs.find(t=>t.id===h.slice(4)));
+ else if(h.startsWith('sim-')&&COURSE.tbs.some(t=>t.id===h.slice(4)))SimPage(main,COURSE.sim(h.slice(4)));
  else if(h==='course')Course();else if(h==='practice')Practice();else if(h==='sims')Sims();else if(h==='find')Find();
- else if(h==='cards')Cards();else if(h==='exam')ExamStart(main);else if(h==='planner')Planner();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
+ else if(h==='cards')Cards();else if(h==='exam')ExamStart(main);else if(h==='planner')Planner();else if(h==='blueprint')Blueprint();else if(h==='community')CommunityPage(main);else if(h==='reference')Reference();else if(globalThis.Public?.pages[h])Public.pages[h]();else Home();
  if(moved)scrollTo(0,0);
 }
 const syncText=()=>{document.getElementById('sync').textContent=cloud.status==='synced'?'Progress saved to your account':'Progress saved in this browser'};

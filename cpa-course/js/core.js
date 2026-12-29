@@ -38,6 +38,9 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
   }
  },
  mod(id){return this.mods.find(m=>m.id===id)},
+ /* 'far-g1~52' is version 52 of a changing simulation (content/gen.js) */
+ sim(id){const[b,v]=id.split('~'),t=this.tbs.find(t=>t.id===b);return t&&v&&t.gen?{...t,...t.gen(+v),id}:t},
+ rng(seed){let a=seed*2654435761>>>0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},i=(lo,hi,by=1)=>lo+by*Math.floor(r()*(Math.floor((hi-lo)/by)+1));return{i,pick:x=>x[i(0,x.length-1)],some(x,n){x=[...x];for(let k=x.length-1;k>0;k--){const j=i(0,k);[x[k],x[j]]=[x[j],x[k]]}return x.slice(0,n)}}},
  of(sec){return this.mods.filter(m=>m.sec===sec)}
 };
 function hash(s){let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)}
@@ -67,7 +70,12 @@ function lesson(lines){
  }
  flush();return out;
 }
-/* Exhibit text: paragraphs and tables */
-const exhibit=t=>t.split(/\n\n+/).map(b=>b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
+/* Small bar panels, one per name, all on one scale: title|labels|name:values;name:values */
+function chart(b){
+ const[h,x,g]=b.split('|'),lab=x.split(','),ser=g.split(';').map(s=>{const[n,v]=s.split(':');return{n,v:v.split(',').map(Number)}}),mx=Math.max(...ser.flatMap(s=>s.v)),p=10**Math.floor(Math.log10(mx)),top=[1,1.5,2,2.5,3,4,5,6,8,10].find(k=>k*p>=mx)*p,W=230,H=128,L=34,B=108,T=12,w=(W-L-6)/lab.length,y=v=>B-(B-T)*v/top;
+ return`<figure class="chart"><figcaption>${esc(h)}</figcaption><div class="panels">${ser.map(s=>`<div><b>${esc(s.n)}</b><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(`${s.n}: ${lab.map((l,i)=>l+' '+s.v[i]).join(', ')}`)}">${[0,.5,1].map(k=>`<line x1="${L}" x2="${W}" y1="${y(top*k)}" y2="${y(top*k)}"/><text x="${L-5}" y="${y(top*k)+4}" text-anchor="end">${+(top*k).toFixed(1)}</text>`).join('')}${s.v.map((v,i)=>{const X=L+6+i*w,b=Math.min(30,w-8),r=Math.min(4,B-y(v));return`<g><title>${esc(s.n)}, ${lab[i]}: ${v}</title><rect x="${X}" y="${T}" width="${w}" height="${B-T}" fill="transparent"/><path d="M${X+(w-b)/2} ${B}V${y(v)+r}q0-${r} ${r}-${r}h${b-2*r}q${r} 0 ${r} ${r}V${B}z"/><text x="${X+w/2}" y="${H-5}" text-anchor="middle">${lab[i]}</text></g>`}).join('')}</svg></div>`).join('')}</div><details><summary>Show the numbers</summary>${table([`|Name|${lab.join('|')}|`,...ser.map(s=>`|${s.n}|${s.v.join('|')}|`)])}</details></figure>`;
+}
+/* Exhibit text: paragraphs, tables and charts */
+const exhibit=t=>t.split(/\n\n+/).map(b=>b.startsWith('@chart ')?chart(b.slice(7)):b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
 const plain=lines=>lines.filter(l=>l[0]!=='|').map(l=>l.replace(/^(## |\* |! |~ |\$ |\d+\. )/,(m)=>m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
 if(typeof module!=='undefined')module.exports={esc,inline,lesson,exhibit,table,plain,hash};
