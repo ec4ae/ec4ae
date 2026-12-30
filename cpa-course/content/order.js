@@ -2,21 +2,21 @@
    Numbers count the '## ' headings of the module in the order the files load. The content test fails if one is left out. */
 COURSE.lessonOrder={};
 for(const l of String.raw`
-far-1: The accounting rule book = 1 | Income statement = 2 5 8 | Discontinued operations = 3 6 | Comprehensive income = 4 7 | Statement of changes in equity = 9
-far-2: Balance sheet = 1 | Changes in accounting = 2 5 | Errors = 6 | After year-end and going concern = 3 4 | Notes to the statements = 7
-far-3: The three sections = 1 4 7 | Indirect method = 2 5 | Direct method = 3 6
-far-4: Consolidation = 1 2 7 | Earnings per share = 3 5 6 | SEC filings and segments = 4 8
-far-5: Not-for-profit statements = 1 7 8 | Gifts and pledges = 2 5 6 3 | State and local governments = 4
-far-15: Ratios = 1 2 3 | Performance metrics = 4 5 6 | Special purpose frameworks = 7 8
-far-6: Cash = 5 1 | Receivables and credit losses = 2 6 10 | Turning receivables into cash = 3 8 9 | Notes receivable = 4 7
-far-7: What counts as inventory = 1 5 | Cost flow = 2 6 | Writing inventory down = 3 8 | Estimating inventory = 4 7
-far-8: What goes into cost = 1 13 6 7 10 | Depreciation = 2 8 | Impairment = 3 | Exchanges = 4 9 | Intangibles, goodwill and software = 5 11 12
-far-9: Debt securities = 1 5 6 | Equity securities = 2 | Equity method = 3 7 | Fair value = 4 8
-far-10: Bonds = 1 2 7 8 | Paying off debt early = 3 9 | Convertible bonds and warrants = 4 10 | Changing the terms = 5 14 11 15 | Payables and accruals = 6 12 13
-far-11: Contingencies = 1 5 | Warranties = 2 6 | Stock = 3 7 | Dividends and retained earnings = 4 8 9 | Pass-through owners = 10
-far-12: The five steps = 1 5 6 | Contract balances and costs = 2 10 | Special arrangements = 3 7 9 | Revenue over time = 4 8
-far-13: Which kind of lease? = 1 | Recording the lease = 2 5 | After day one = 3 6 4 7
-far-14: Current and deferred tax = 1 6 7 8 | Losses and the valuation allowance = 3 9 2 | Uncertain positions = 4 10 | Presentation = 5 11
+far-1: The accounting rule book = 1 10 | Income statement = 2 5 11 12 | Foreign currency = 8 15 | Discontinued operations = 3 6 13 | Comprehensive income = 4 7 14 | Statement of changes in equity = 9
+far-2: Balance sheet = 1 8 9 | Changes in accounting = 2 10 5 | Errors = 6 11 | After year-end and going concern = 3 12 4 | Notes to the statements = 7 13
+far-3: The three sections = 1 4 9 7 | Indirect method = 2 5 8 | Direct method = 3 6 | Fixing it and disclosing it = 10 11
+far-4: Consolidation = 1 9 2 10 11 7 | Earnings per share = 3 5 6 12 | SEC filings and segments = 4 8 13
+far-5: Not-for-profit statements = 1 9 10 7 13 14 8 | Gifts and pledges = 2 5 6 11 3 12 | State and local governments = 4 15 16
+far-15: Ratios = 1 2 3 9 10 | Performance metrics = 4 5 11 6 14 | Special purpose frameworks = 7 13 8 12
+far-6: Cash = 5 1 11 | Receivables and credit losses = 2 6 12 13 10 16 | Turning receivables into cash = 3 8 9 14 | Notes receivable = 4 7 15
+far-7: What counts as inventory = 1 5 9 | Cost flow = 2 6 10 | Writing inventory down = 3 11 8 | Estimating inventory = 4 12 7 | Checking the balance = 13
+far-8: What goes into cost = 1 13 6 7 14 | Depreciation = 2 8 15 | Impairment = 3 16 | Exchanges = 4 9 17 | Clean-up duties = 10 18 | Intangibles, goodwill and software = 5 11 12 19 | Checking the balance = 20
+far-9: Sorting investments = 9 | Debt securities = 1 5 10 6 11 | Equity securities = 2 12 | Equity method = 3 7 13 | Fair value = 4 8 14
+far-10: Bonds = 1 2 7 16 8 | Paying off or changing debt = 3 9 14 17 | Convertible bonds and warrants = 4 10 | Troubled debt = 5 11 18 | Loan covenants = 15 22 | Payables and accruals = 6 12 13 19 20 21
+far-11: Contingencies = 1 11 5 12 | Warranties = 2 6 13 | Stock = 3 14 7 15 | Dividends and retained earnings = 4 16 8 9 | Pass-through owners = 10 17
+far-12: The five steps = 1 11 12 6 13 | Changing contracts = 5 15 | Contract balances and costs = 2 10 | Special arrangements = 3 7 9 17 | Revenue over time = 14 4 8 16
+far-13: Which kind of lease? = 1 8 | Recording the lease = 2 5 12 | Finance leases = 3 6 9 | Operating leases = 4 10 7 11 | Changes after the start = 13
+far-14: Current and deferred tax = 1 12 6 13 14 7 8 | Losses and the valuation allowance = 3 9 2 15 | Uncertain positions = 4 10 16 | Presentation = 5 11 17
 aud-1: Rulebooks and the AICPA framework = 1 2 8 | Independence = 3 7 4 | Issuers, governments and benefit plans = 5 11 10 12 | Other AICPA rules = 6 9 14 | Skepticism = 13
 aud-2: Accepting the client = 1 5 | The engagement letter = 2 9 | Talking with those in charge = 6 10 | Documentation = 4 7 | Quality management = 3 8
 aud-3: Audit risk = 1 5 6 | Materiality = 2 7 | Planning the work = 3 8 | Using the work of others = 4
@@ -69,5 +69,5 @@ for(const m of COURSE.mods){
  for(const l of m.body){if(l.startsWith('## '))secs.push(c=[l.replace(/^## (Deep dive|Blueprint focus): (.)/,(x,a,b)=>'## '+b.toUpperCase())]);else c.push(l)}
  m.sections=secs.length;m.parts=COURSE.lessonOrder[m.id].map(p=>p.t);
  for(const p of COURSE.lessonOrder[m.id]){body.push('# '+p.t);for(const n of p.n)body.push(...secs[n-1])}
- m.body=body;
+ m.body=body;m.min=Math.max(m.min,Math.round(body.join(' ').split(/\s+/).length/130/5)*5);
 }
