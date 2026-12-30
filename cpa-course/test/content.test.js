@@ -1,6 +1,6 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
-r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far4','pro/far-sims','blueprint','outline/far1','outline/far2','outline/far3'])r(`content/${f}.js`);
+r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far4','pro/far-sims','cycles','blueprint','outline/far1','outline/far2','outline/far3'])r(`content/${f}.js`);
 const before=Object.fromEntries(COURSE.mods.map(m=>[m.id,m.body.length]));r('content/order.js');
 const G={};{const g=/COURSE\.guide=[\s\S]*?\n\};/.exec(require('fs').readFileSync(path.join(__dirname,'../js/guide.js'),'utf8'))[0];COURSE.guides=G;eval(g);for(const s of COURSE.order)r('content/guide/'+s.toLowerCase())}
 const C=COURSE,ids=new Set();let q=0,c=0;
@@ -29,6 +29,14 @@ for(const t of all){assert(C.mod(t.mod),t.id);if(t.gen)assert(t.parts.length>=6&
  if(p.t==='n')assert(Number.isFinite(p.a),t.id+p.q);if(p.t==='s')assert(p.o[p.a]&&new Set(p.o).size===p.o.length,t.id+p.q);
  if(p.t==='j'){let b=0;for(const[a,s,x]of p.lines){assert(p.accts.includes(a));b+=s==='d'?x:-x}assert(Math.abs(b)<=1,t.id+' does not balance')}}}
 for(const d of C.drills){assert(C.mod(d.mod),d.title);for(let i=0;i<500;i++){const x=d.make();if(x)assert([x.a,...x.wrong].every(Number.isFinite)&&!/NaN|undefined/.test(x.q+x.why),d.title)}}
+// entry-by-entry simulations: every version balances in whole dollars, and the marker accepts its own answers
+{const vm=require('vm'),src=require('fs').readFileSync(path.join(__dirname,'../js/cycle.js'),'utf8').split('const cycOf=')[0],mark=vm.runInThisContext('(()=>{'+src+';return markEntry})()');let e=0;
+for(const c of C.cycles){assert(!ids.has(c.id));ids.add(c.id);assert.equal(C.mod(c.mod).sec,c.sec,c.id);e+=c.make(1).length;for(let v=1;v<=200;v++)for(const[i,st]of c.make(v).entries()){const w=`${c.id} entry ${i+1} version ${v}`;assert(st.lines.length<=5&&st.lines.length!==1&&st.why.length>20&&st.facts.length,w);assert(!/NaN|undefined|Infinity/.test(JSON.stringify(st)),w);
+ let d=0;for(const l of st.lines){assert(l.n>0&&Math.abs(l.n-Math.round(l.n))<1e-6,w+' '+l.a+' '+l.n);d+=l.dr?l.n:-l.n}assert(Math.abs(d)<.01,w+' does not balance');
+ for(const alt of[0,9]){const rows=st.lines.map(l=>{const o=l.a.split('|');return[(o[alt]||o[o.length-1]).toUpperCase(),l.dr?'$'+l.n.toLocaleString('en-US'):'',l.dr?'':String(l.n)]}).reverse();assert(mark(st,st.lines.length?{rows}:{none:1}).ok,w+' own answer refused');
+  if(st.lines.length){assert(!mark(st,{none:1}).ok,w);assert(!mark(st,{rows:rows.slice(1)}).ok,w+' missing line accepted');assert(!mark(st,{rows:rows.map(([a,x,y])=>[a,y,x])}).ok,w+' flipped entry accepted');assert(!mark(st,{rows:[...rows,['Goodwill','5','']]}).ok,w+' extra line accepted')}else assert(!mark(st,{rows:[['Cash','5',''],['Sales','','5']]}).ok,w)}}}
+for(const k in C.cycleOf)assert(C.topic('FAR',k)&&C.cycles.some(c=>c.id===C.cycleOf[k]),k);
+console.log(`${C.cycles.length} entry-by-entry simulations, ${e} entries`)}
 // videos: every module has one, and its sound was made from the words now in the script
 const fs=require('fs'),{COURSE:V}=require('../video/build/speech.js');r('video/times.js');let secs=0;
 const segs=JSON.parse(require('child_process').execFileSync('node',[path.join(__dirname,'../video/build/speech.js')],{maxBuffer:1e8}));
