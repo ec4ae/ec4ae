@@ -1,6 +1,6 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
-r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far4','pro/reg1','pro/reg2','pro/far-sims','cycles','cycles2','blueprint','outline/far1','outline/far2','outline/far3','outline/reg1','outline/reg2','outline/reg3'])r(`content/${f}.js`);
+r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far4','pro/reg1','pro/reg2','pro/aud1','pro/aud2','pro/far-sims','cycles','cycles2','cycles3','blueprint','outline/far1','outline/far2','outline/far3','outline/aud1','outline/aud2','outline/aud3','outline/reg1','outline/reg2','outline/reg3'])r(`content/${f}.js`);
 const before=Object.fromEntries(COURSE.mods.map(m=>[m.id,m.body.length]));r('content/order.js');
 const G={};{const g=/COURSE\.guide=[\s\S]*?\n\};/.exec(require('fs').readFileSync(path.join(__dirname,'../js/guide.js'),'utf8'))[0];COURSE.guides=G;eval(g);for(const s of COURSE.order)r('content/guide/'+s.toLowerCase())}
 const C=COURSE,ids=new Set();let q=0,c=0;
@@ -38,8 +38,8 @@ for(const c of C.cycles.filter(c=>!c.calc)){assert(!ids.has(c.id));ids.add(c.id)
  let d=0;for(const l of st.lines){assert(l.n>0&&Math.abs(l.n-Math.round(l.n))<1e-6,w+' '+l.a+' '+l.n);d+=l.dr?l.n:-l.n}assert(Math.abs(d)<.01,w+' does not balance');
  for(const alt of[0,9]){const rows=st.lines.map(l=>{const o=l.a.split('|');return[(o[alt]||o[o.length-1]).toUpperCase(),l.dr?'$'+l.n.toLocaleString('en-US'):'',l.dr?'':String(l.n)]}).reverse();assert(markE(st,st.lines.length?{rows}:{none:1}).ok,w+' own answer refused');
   if(st.lines.length){assert(!markE(st,{none:1}).ok,w);assert(!markE(st,{rows:rows.slice(1)}).ok,w+' missing line accepted');assert(!markE(st,{rows:rows.map(([a,x,y])=>[a,y,x])}).ok,w+' flipped entry accepted');assert(!markE(st,{rows:[...rows,['Goodwill','5','']]}).ok,w+' extra line accepted')}else assert(!markE(st,{rows:[['Cash','5',''],['Sales','','5']]}).ok,w)}}}
-for(const t of C.outlines.REG)assert(C.reading.p[t.k]>0,t.k+' reading page');
-for(const k in C.cycleOf)assert((C.topic('FAR',k)||C.topic('REG',k))&&C.cycles.some(c=>c.id===C.cycleOf[k]),k);
+for(const t of C.outlines.REG)assert(C.reading.REG.p[t.k]>0,t.k+' reading page');for(const s in C.reading)for(const k in C.reading[s].p)assert(C.outlines[s].some(t=>t.k===k),k+' reading page without a topic');
+for(const k in C.cycleOf)assert(C.order.some(s=>C.topic(s,k))&&C.cycles.some(c=>c.id===C.cycleOf[k]),k);
 console.log(`${C.cycles.length} guided simulations, ${e} entries and steps`)}
 // videos: every module has one, and its sound was made from the words now in the script
 const fs=require('fs'),{COURSE:V}=require('../video/build/speech.js');r('video/times.js');let secs=0;

@@ -4,7 +4,7 @@
 COURSE.blueprint={};
 {
 const B=(sec,txt)=>{let a,g;COURSE.blueprint[sec]=[];for(const l of txt.trim().split('\n').map(x=>x.trim())){if(l[0]==='#')a=+l.slice(1);else if(l.startsWith('= '))g=l.slice(2);else if(l){const[t,m,w]=l.split(' > ');COURSE.blueprint[sec].push({id:sec+COURSE.blueprint[sec].length,area:a,group:g,t,mods:m.split(' '),re:new RegExp(w,'i')})}}};
-COURSE.outlines={};COURSE.topic=(sec,id)=>[...COURSE.blueprint[sec],...(COURSE.outlines[sec]||[])].find(t=>t.id===id);
+COURSE.outlines={};COURSE.reading={};COURSE.topic=(sec,id)=>[...COURSE.blueprint[sec],...(COURSE.outlines[sec]||[])].find(t=>t.id===id);
 /* Study outlines: T id | title | lessons | words that mark its questions | area | what it is about, then lesson lines */
 COURSE.outline=(sec,txt)=>{let t;const L=COURSE.outlines[sec]||=[];for(const l of txt.trim().split('\n'))if(l.startsWith('T ')){const[id,title,m,re,area,what]=l.slice(2).split(' | ');L.push(t={id:'o-'+id,k:id,t:title,mods:m.split(' '),re:new RegExp(re.replaceAll('¦','|'),'i'),area:+area,what,body:[]})}else if(l.trim())t.body.push(l)};
 COURSE.topicQs=t=>t.qs||(t.qs=t.mods.flatMap(m=>COURSE.mod(m).qs).filter(q=>t.re.test(q.q+' '+q.why+' '+q.opts.map(o=>o.t).join(' '))));

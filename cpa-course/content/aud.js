@@ -20,7 +20,7 @@ Applies to **covered members**: the engagement team, those who can influence the
 * **Indirect** interest: impairs independence if **material**.
 * Immediate family (spouse, dependents) are treated like the covered member.
 * Loans from the client impair, with exceptions such as car loans, fully secured grandfathered home loans, and credit card balances of $10,000 or less.
-* Unpaid fees over **one year** old at the report date impair independence.
+* **Unpaid fees**: judge the threat. Large fees for work done over **one year** before the report date usually need to be paid, or need safeguards, before the report. (The old rule was a flat ban after one year.)
 ## Nonattest services
 Allowed for nonissuers if the client accepts responsibility, names a competent person to oversee, and makes all management decisions. Document the understanding in writing.
 ## Issuer rules
@@ -71,7 +71,7 @@ Confidentiality needs client consent, except for subpoenas, peer review, and eth
 % Indirect financial interest :: Impairs only if material
 % Issuer lead partner rotation :: 5 years on, 5 years off
 % SOX cooling-off period :: One year before taking a financial reporting oversight role
-% Unpaid prior fees impair independence when :: Over one year old at the report date
+% Unpaid fees threaten independence most when :: They are large and for work done over one year before the report date. Get paid or apply safeguards first
 % Nonattest services for a nonissuer: client must :: Take responsibility, assign a competent overseer, make management decisions
 
 #M aud-2|1|Engagement terms, quality management and documentation|45
