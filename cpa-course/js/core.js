@@ -10,7 +10,7 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
    if(!m)continue;
    if(l.startsWith('? ')){q={id:m.id+'.'+hash(l),mod:m.id,q:l.slice(2),opts:[],why:''};m.qs.push(q);continue}
    if(l.startsWith('% ')){const[f,b]=l.slice(2).split(' :: ');m.cards.push({id:m.id+'.'+hash(f),mod:m.id,f,b});q=null;continue}
-   if(q&&/^[+-] /.test(l)){q.opts.push({t:l.slice(2),ok:l[0]==='+'});continue}
+   if(q&&/^[+-] /.test(l)){const[t,n]=l.slice(2).split(' :: ');q.opts.push({t,ok:l[0]==='+',...(n&&{n})});continue}
    if(q&&l.startsWith('= ')){q.why=l.slice(2);continue}
    if(!q&&l)m.body.push(l);
   }
@@ -65,7 +65,10 @@ function table(rows){
  const num=h.map((_,i)=>{const v=c.map(r=>r[i]).filter(Boolean);return v.filter(isNum).length*2>v.length});
  return `<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${num[i]?' class="num"':''}>${inline(x)}</th>`).join('')}</tr></thead><tbody>${c.map(r=>`<tr>${r.map((x,i)=>`<td${isNum(x)&&num[i]?' class="num"':''}>${inline(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-/* Lesson lines to HTML: # part, ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example */
+/* A journal entry: title // Dr Account 1,000 // Cr Account 1,000 // why. Credits are indented under the credit column. */
+const entryLines=x=>{const[t,...r]=x.split(' // '),L=[],w=[];for(const l of r){const m=/^(Dr|Cr) (.+) ([\d,]+)$/.exec(l);m?L.push({dr:m[1]==='Dr',a:m[2],n:+m[3].replace(/,/g,'')}):w.push(l)}return{t,L,why:w.join(' ')}};
+function entry(x){const e=entryLines(x),f=n=>n.toLocaleString('en-US');return`<div class="jent"><b>${inline(e.t)}</b><table><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>${e.L.map(l=>`<tr><td${l.dr?'':' class="cr"'}>${inline(l.a)}</td><td class="num">${l.dr?f(l.n):''}</td><td class="num">${l.dr?'':f(l.n)}</td></tr>`).join('')}</tbody></table>${e.why?`<p>${inline(e.why)}</p>`:''}</div>`}
+/* Lesson lines to HTML: # part, ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example, J journal entry, S source */
 function lesson(lines){
  let out='',buf=[],kind='',part=0;
  const flush=()=>{if(buf.length)out+=kind==='|'?table(buf):`<${kind}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${kind}>`;buf=[];kind=''};
@@ -80,6 +83,8 @@ function lesson(lines){
    else if(l.startsWith('! '))out+=`<div class="note trap"><b>Exam trap</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('~ '))out+=`<div class="note mem"><b>Memory aid</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('$ '))out+=`<div class="note ex"><b>Worked example</b>${l.slice(2).split(' // ').map(x=>`<p>${inline(x)}</p>`).join('')}</div>`;
+   else if(l.startsWith('J '))out+=entry(l.slice(2));
+   else if(l.startsWith('S '))out+=`<p class="src">Source: ${l.slice(2).split(' // ').map(x=>{const[t,u]=x.split(' | ');return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}).join(', ')}</p>`;
    else out+=`<p>${inline(l)}</p>`;}
  }
  flush();return out;
@@ -91,5 +96,5 @@ function chart(b){
 }
 /* Exhibit text: paragraphs, tables and charts */
 const exhibit=t=>t.split(/\n\n+/).map(b=>b.startsWith('@chart ')?chart(b.slice(7)):b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
-const plain=lines=>lines.filter(l=>l[0]!=='|').map(l=>l.replace(/^(##? |\* |! |~ |\$ |\d+\. )/,(m)=>m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
-if(typeof module!=='undefined')module.exports={esc,inline,lesson,exhibit,table,plain,hash};
+const plain=lines=>lines.filter(l=>l[0]!=='|'&&!l.startsWith('S ')).map(l=>l.replace(/^(##? |\* |! |~ |\$ |J |\d+\. )/,(m)=>m==='J '?'Journal entry. ':m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
+if(typeof module!=='undefined')module.exports={entryLines,esc,inline,lesson,exhibit,table,plain,hash};

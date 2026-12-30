@@ -5,6 +5,7 @@ const before=Object.fromEntries(COURSE.mods.map(m=>[m.id,m.body.length]));r('con
 const G={};{const g=/COURSE\.guide=[\s\S]*?\n\};/.exec(require('fs').readFileSync(path.join(__dirname,'../js/guide.js'),'utf8'))[0];COURSE.guides=G;eval(g);for(const s of COURSE.order)r('content/guide/'+s.toLowerCase())}
 const C=COURSE,ids=new Set();let q=0,c=0;
 for(const m of C.mods){
+ for(const l of m.body)if(l.startsWith('J ')){const e=r('js/core.js').entryLines(l.slice(2)),d=e.L.reduce((a,x)=>a+(x.dr?x.n:-x.n),0);assert(e.L.length>1&&d===0,m.id+' entry does not balance: '+e.t)}
  assert(m.body.length>8,m.id+' body');assert(C.areas[m.sec].some(a=>a.n===m.area),m.id+' area');
  for(const x of m.qs){q++;assert(!ids.has(x.id),'dup '+x.id);ids.add(x.id);assert.equal(x.opts.length,4,x.q);assert.equal(x.opts.filter(o=>o.ok).length,1,x.q);assert(x.why.length>20,x.q);assert.equal(new Set(x.opts.map(o=>o.t)).size,4,x.q);assert(!/\b(choice|option|answer) [A-D]\b/.test(x.why),x.q)}
  for(const x of m.cards){c++;assert(x.b,x.f);assert(!ids.has(x.id));ids.add(x.id)}

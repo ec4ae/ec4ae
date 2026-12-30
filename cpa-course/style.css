@@ -192,3 +192,4 @@ h2[id]{scroll-margin-top:84px;outline:0}h2>small{display:block;font:800 15px Nun
 #nav .grp{color:#a9bccb;font-size:14px;font-weight:800;padding:14px 12px 2px}@media(max-width:900px){#nav .grp{display:none!important}}
 @media(max-width:520px){.gt{padding:18px 16px}.intro>div{padding:16px}.toc ol ul button{min-height:44px}}
 @media(min-width:901px){.os{display:grid;grid-template-columns:repeat(5,82px)}#nav a{min-height:40px;padding-block:6px}}@media(max-width:900px){.os>i{display:none}}
+.jent{margin:20px 0;padding:16px 20px;border-radius:20px;border:2px solid var(--line)}.jent>b{font:600 18px Fredoka,sans-serif}.jent table{margin:8px 0 0}.jent .cr{padding-inline-start:44px}.jent p{margin:10px 0 0}.src{font-size:15px;color:var(--mut)}.wrongs{list-style:none;padding:0;margin:4px 0 0}.wrongs li{margin:6px 0}.why h3{font-size:17px;margin:14px 0 0}@media(max-width:520px){.jent{padding:14px 12px}.jent .cr{padding-inline-start:26px}}
