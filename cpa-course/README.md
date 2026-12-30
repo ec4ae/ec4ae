@@ -12,6 +12,7 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Blueprint topics that needed more, and extra practice per topic | `content/gaps/` |
 | Checklist of every topic in the 2027 blueprints, and the words that pick its questions | `content/blueprint.js` |
 | Guide to each exam: what every topic is, what you do with it, what to know, the trap | `content/guide/`, shown by `js/guide.js` |
+| Study outline: FAR in 30 short topics, each tied to its lesson, video, questions, simulations and cards | `content/outline/`, shown by `js/outline.js` |
 | Reading order of every lesson, in numbered parts | `content/order.js` |
 | FAR in full depth: rules, journal entries, worked problems, questions with a reason for every wrong answer, simulations | `content/pro/` |
 | Simulations that draw new facts each time | `content/gen.js`, `content/gen2.js` |

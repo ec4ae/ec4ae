@@ -186,6 +186,7 @@ S GASB Statement 34 | https://storage.gasb.org/GASBS%2034.pdf // GASB Statement 
 | Common shares | 50,000 | Year-end inventory | 160,000 |
 | Share price | $30 | Year-end current liabilities | 150,000 |
 | Year-end total assets | 900,000 | Year-end total liabilities | 480,000 |
+* **The answers**:
 | Ratio | Work | Answer |
 | Gross margin | 400,000 / 1,000,000 | 40% |
 | Return on sales | 100,000 / 1,000,000 | 10% |
@@ -518,7 +519,7 @@ J The $12,000 shortage: $9,000 was in transit and $3,000 is missing // Dr Cost o
 - $83 :: This is net realizable value, which is above cost.
 - $63 :: This is the floor, used only for LIFO and retail.
 = Net realizable value = 95 - 12 = 83. Cost of 80 is lower.
-? With the same facts, but on LIFO, what is the carrying amount?
+? LIFO inventory costs $80 a unit. Selling price is $95, costs to sell are $12, replacement cost is $70 and normal profit is $20. What is the carrying amount?
 + $70
 - $80 :: Market is lower than cost.
 - $83 :: This is the ceiling.
@@ -684,7 +685,7 @@ S ASC 350 (from FAS 142) | https://storage.fasb.org/fas142.pdf // ASU 2018-15, c
 - $15,000 :: This is the deferred gain.
 - $47,500 :: There is no averaging.
 = Without substance, carry the old amount over.
-? With the same facts, but $5,000 cash is received along with equipment worth $50,000. What gain is recognized?
+? Equipment with a carrying amount of $40,000 and a fair value of $55,000 is swapped for similar equipment worth $50,000 and $5,000 cash. There is no commercial substance. What gain is recognized?
 + $1,364
 - $15,000 :: Cash is under 25% of the total, so only a share is recognized.
 - $5,000 :: This is the cash.

@@ -1,17 +1,22 @@
 /* node cpa-course/test/content.test.js : checks that every question, card, simulation and drill is well formed. */
 const path=require('path'),assert=require('assert'),r=f=>require(path.join(__dirname,'..',f));
-r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far-sims','blueprint'])r(`content/${f}.js`);
+r('js/core.js');for(const f of['info','far','aud','reg','bar','isc','tcp','tbs','tbs2','gen','gen2','more','lit','drills','deep/far','deep/aud','deep/reg','deep/bar','deep/isc','deep/tcp','gaps/far','gaps/aud','gaps/reg','gaps/bar','gaps/isc','gaps/tcp','gaps/topics','pro/far1','pro/far2','pro/far3','pro/far4','pro/far-sims','blueprint','outline/far1','outline/far2','outline/far3'])r(`content/${f}.js`);
 const before=Object.fromEntries(COURSE.mods.map(m=>[m.id,m.body.length]));r('content/order.js');
 const G={};{const g=/COURSE\.guide=[\s\S]*?\n\};/.exec(require('fs').readFileSync(path.join(__dirname,'../js/guide.js'),'utf8'))[0];COURSE.guides=G;eval(g);for(const s of COURSE.order)r('content/guide/'+s.toLowerCase())}
 const C=COURSE,ids=new Set();let q=0,c=0;
 for(const m of C.mods){
  for(const l of m.body)if(l.startsWith('J ')){const e=r('js/core.js').entryLines(l.slice(2)),d=e.L.reduce((a,x)=>a+(x.dr?x.n:-x.n),0);assert(e.L.length>1&&d===0,m.id+' entry does not balance: '+e.t)}
  assert(m.body.length>8,m.id+' body');assert(C.areas[m.sec].some(a=>a.n===m.area),m.id+' area');
- for(const x of m.qs){q++;assert(!ids.has(x.id),'dup '+x.id);ids.add(x.id);assert.equal(x.opts.length,4,x.q);assert.equal(x.opts.filter(o=>o.ok).length,1,x.q);assert(x.why.length>20,x.q);assert.equal(new Set(x.opts.map(o=>o.t)).size,4,x.q);assert(!/\b(choice|option|answer) [A-D]\b/.test(x.why),x.q)}
+ for(const x of m.qs){q++;assert(!ids.has(x.id),'dup '+x.id);ids.add(x.id);assert.equal(x.opts.length,4,x.q);assert.equal(x.opts.filter(o=>o.ok).length,1,x.q);assert(x.why.length>20,x.q);assert(!/\bsame (facts|dates)\b|(previous|last) question|question above/i.test(x.q),'cannot stand alone: '+x.q);assert.equal(new Set(x.opts.map(o=>o.t)).size,4,x.q);assert(!/\b(choice|option|answer) [A-D]\b/.test(x.why),x.q)}
  for(const x of m.cards){c++;assert(x.b,x.f);assert(!ids.has(x.id));ids.add(x.id)}
 }
 // the AICPA outline: every topic has a lesson that covers it and at least five questions
 let topics=0;for(const s of C.order)for(const t of C.blueprint[s]){topics++;assert(t.mods.every(m=>C.mod(m)?.sec===s),t.t);assert(C.areas[s].some(a=>a.n===t.area),t.t);assert(C.topicQs(t).length>=5,`${s} ${t.t}: too few questions`);assert(t.mods.some(m=>C.mod(m).body.some(l=>t.re.test(l))),s+' '+t.t+': not in the lesson')}
+// study outlines: linked lessons exist, entries balance, no table row has a stray cell, enough questions
+let outs=0;for(const s in C.outlines){const ks=new Set();for(const t of C.outlines[s]){outs++;assert(!ks.has(t.k),t.k);ks.add(t.k);assert(t.mods.every(m=>C.mod(m)?.sec===s),t.t);assert(C.areas[s].some(a=>a.n===t.area),t.t);assert(C.topicQs(t).length>=10,`${t.t}: only ${C.topicQs(t).length} questions`);assert(t.body.some(l=>l.startsWith('! ')),t.t+' trap');
+ let w=0;for(const l of t.body){assert(/^(## |\*{1,3} |\d+\. |\| ?|[!~$FQS] |JJ? |[A-Z*])/.test(l),t.t+': '+l);if(l[0]==='|'){const n=l.replace(/^\||\|$/g,'').split('|').length;if(w)assert.equal(n,w,t.t+': '+l);w=n}else w=0;
+ if(/^JJ? /.test(l)){const e=r('js/core.js').entryLines(l.replace(/^JJ? /,'')),d=e.L.reduce((a,x)=>a+(x.dr?x.n:-x.n),0);assert(e.L.length>1&&d===0,t.t+' entry does not balance: '+e.t)}}}
+ assert(C.of(s).every(m=>C.outlines[s].some(t=>t.mods.includes(m.id))),s+' lesson missing from the outline')}
 // lessons: the order names every section once. Guides: every outline topic is explained
 for(const m of C.mods){const n=C.lessonOrder[m.id].flatMap(p=>p.n).sort((a,b)=>a-b);assert.deepEqual(n,Array.from({length:m.sections},(_,i)=>i+1),m.id+' lesson order');assert.equal(m.body.length,before[m.id]+m.parts.length,m.id+' lost lines')}
 for(const s of C.order){assert.deepEqual(Object.keys(G[s].topics),C.blueprint[s].map(t=>t.t),s+' guide topics');assert.equal(Object.keys(G[s].areas).length,C.areas[s].length);for(const[t,x]of Object.entries(G[s].topics))assert(x.what&&x.do.length&&x.know.length&&x.trap,s+' '+t)}
@@ -31,4 +36,4 @@ for(const m of C.mods){const v=V.videos[m.id],T=VTIMES[m.id],s=segs.find(x=>x.id
 // exams: enough simulations for a full-length exam, and research answers are in the literature index
 for(const s of C.order){assert(C.tbs.filter(t=>t.sec===s).length>=C.sections[s].tbs,s+' simulations');assert(C.of(s).reduce((a,m)=>a+m.qs.length,0)>=C.sections[s].mcq,s+' questions')}
 for(const t of C.tbs){assert(!ids.has(t.id));ids.add(t.id);for(const p of t.parts)if(p.t==='r')assert(LIT.some(l=>l[1]===p.a&&l[0].includes(t.sec)),t.id+' research answer not in the index')}
-console.log(`ok: ${C.mods.length} modules, ${C.mods.length} videos (${Math.round(secs/60)} minutes), ${q} questions, ${c} cards, ${C.tbs.length} simulations, ${topics} outline topics, ${C.drills.length} drills`);
+console.log(`ok: ${C.mods.length} modules, ${C.mods.length} videos (${Math.round(secs/60)} minutes), ${q} questions, ${c} cards, ${C.tbs.length} simulations, ${topics} exam topics, ${outs} study outline topics, ${C.drills.length} drills`);

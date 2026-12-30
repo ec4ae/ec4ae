@@ -77,7 +77,7 @@ S ASC 820 (from FAS 157) | https://storage.fasb.org/fas157.pdf
 - $5,000 loss :: This is the part that goes to OCI.
 - $0 :: Credit losses go to net income.
 = 200,000 - 193,000 = 7,000. The other 5,000 is in OCI.
-? With the same facts, but the company plans to sell the bond next month, what goes to net income?
+? An available-for-sale bond has an amortized cost of $200,000 and a fair value of $188,000. The present value of expected cash is $193,000. The company plans to sell it next month. What goes to net income?
 + $12,000 loss
 - $7,000 loss :: Splitting out the credit part applies only if the bond will be held.
 - $5,000 loss :: This is the part not due to credit.
@@ -209,7 +209,7 @@ $ A loan needs a current ratio of at least 1.5, debt to equity of at most 2.0, a
 - $14,000 :: This uses face, not the carrying amount.
 - $26,010 :: This is a full year.
 = 371,577 x 3.5% = 13,005.
-? With the same facts, what is the carrying amount after the first payment?
+? A $400,000, 6%, 10-year bond pays interest twice a year. It sells for $371,577 to yield 7%. What is the carrying amount after the first payment?
 + $372,582
 - $370,572 :: A discount bond's carrying amount rises.
 - $371,577 :: Some of the discount has been used.
@@ -609,7 +609,7 @@ J The liability goes up $12,000 when a renewal becomes reasonably certain // Dr 
 - $120,000 :: This is not discounted.
 - $126,371 :: This treats all five payments as due at year-end.
 = 30,000 x 3.46511 = 103,953.
-? With the same facts, what is the right-of-use asset at the start if initial direct costs are $2,000?
+? A 5-year lease has payments of $30,000 at the start of each year, and initial direct costs of $2,000. The rate is 6%. The factor for 4 year-end payments is 3.46511. What is the right-of-use asset at the start?
 + $135,953
 - $103,953 :: This leaves out the first payment and the costs.
 - $133,953 :: This leaves out the costs.
@@ -741,7 +741,7 @@ S ASU 2023-09 | https://storage.fasb.org/ASU%202023-09.pdf
 - $50,000 :: This taxes book income.
 - $44,000 :: This leaves out both permanent items.
 = (250,000 - 15,000 + 5,000 - 30,000) x 20% = 42,000.
-? With the same facts, what is total tax expense?
+? Book income before tax is $250,000. It includes $15,000 of municipal interest and $5,000 of fines. Tax depreciation is $30,000 more than book. The rate is 20% for all years. What is total tax expense?
 + $48,000
 - $42,000 :: This is current tax only.
 - $50,000 :: This leaves out the permanent items.

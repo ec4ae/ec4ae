@@ -32,7 +32,7 @@ function Guide(sec=curSec()){
  <h2 id="g2">How the four hours go</h2><p>The exam comes in five blocks, called testlets. You can move around inside one, but once you submit it you cannot go back.</p>
  ${tb(['Testlet','What is in it','Time to aim for'],lets.map((x,i)=>i<2?[`<b>${i+1}</b>`,`${x} multiple-choice questions`,`About ${Math.round(x*1.25)} minutes`]:[`<b>${i+1}</b>`,`${x} ${x===1?'simulation':'simulations'}${i===2?', then the break':''}`,`About ${x*sm} minutes`]))}
  <p>That pace is 75 seconds a question, which leaves about ${sm} minutes for each simulation. <a href="#exam">Try it in a practice exam</a>.</p>
- <h2 id="g3">What is tested</h2><p>The AICPA splits ${sec} into ${areas.length} content areas. Each has a share of the score.</p>
+ ${COURSE.outlines[sec]?`<p>Want the rules themselves, with examples? Open the <a href="#o-${sec.toLowerCase()}">${sec} study outline</a>.</p>`:''}<h2 id="g3">What is tested</h2><p>The AICPA splits ${sec} into ${areas.length} content areas. Each has a share of the score.</p>
  ${tb(['Content area','Share of the score','Lessons'],areas.map(a=>[`<b>Area ${ROMAN[a.n]}:</b> ${esc(a.t)}`,dash(a.w)+'%',`${all.filter(m=>m.area===a.n).length}`]))}
  <h3>The skills behind the questions</h3><p>The AICPA also decides how deep the questions go. For ${sec}, it aims for this mix:</p>
  ${tb(['Skill','What it means','A question might ask','Share'],SKILLS.map((x,i)=>SKILLW[sec][i]&&[`<b>${x[0]}</b>`,x[1],x[2],dash(SKILLW[sec][i])+'%']).filter(Boolean))}

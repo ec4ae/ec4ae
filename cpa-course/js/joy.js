@@ -25,5 +25,5 @@ const Joy={
 };
 /* Every screen that starts with a plain title gets a coloured banner */
 const HUE={course:'AUD',practice:'FAR',sims:'ISC',cards:'TCP',exam:'BAR',planner:'REG',community:'TCP',reference:'AUD',find:'AUD',account:'BAR',rules:'AUD',moderate:'FAR'};
-const hue=()=>{const h=location.hash.slice(1),m=h.match(/^(?:s|m|g|sim)-([a-z]{3})/);return m?m[1].toUpperCase():h==='course'||h==='blueprint'||h==='sims'?curSec():HUE[h]||'AUD'};
+const hue=()=>{const h=location.hash.slice(1),m=h.match(/^(?:s|m|g|o|sim)-([a-z]{3})/);return m?m[1].toUpperCase():h==='course'||h==='blueprint'||h==='outline'||h==='sims'?curSec():HUE[h]||'AUD'};
 const banner=()=>{const h=main.querySelector(':scope>h1');main.style.setProperty('--sec',`var(--${hue()})`);const sel=main.querySelector('.tabs [aria-selected=true],.stepbar [aria-current],.secbar [aria-current]');if(sel){const b=sel.closest('ol,nav,.tabs');b.scrollLeft=sel.offsetLeft-b.offsetLeft-30}if(!h)return;const t=document.createElement('header'),d=document.createElement('div');t.className='top';h.before(t);const c=main.querySelector(':scope>.crumb');if(c&&c.nextElementSibling===t)d.append(c);let n=t.nextElementSibling.nextElementSibling;d.append(h);if(n&&n.matches('.lead,.meta'))d.append(n);t.append(d);t.insertAdjacentHTML('beforeend',Art.goat())};

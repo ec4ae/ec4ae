@@ -59,7 +59,7 @@ globalThis.COURSE={mods:[],areas:{},tbs:[],drills:[],
 function hash(s){let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*/g,'$1<i>$2</i>');
-const isNum=s=>/^[(\-$€]*[\d,.]+[%)]*$/.test(s.trim());
+const isNum=s=>/^[(\-$€]*[\d,.]+[%)]*$/.test(s.replaceAll('**','').trim());
 function table(rows){
  const c=rows.map(r=>r.replace(/^\||\|$/g,'').split('|').map(x=>x.trim())),h=c.shift();
  const num=h.map((_,i)=>{const v=c.map(r=>r[i]).filter(Boolean);return v.filter(isNum).length*2>v.length});
@@ -68,15 +68,19 @@ function table(rows){
 /* A journal entry: title // Dr Account 1,000 // Cr Account 1,000 // why. Credits are indented under the credit column. */
 const entryLines=x=>{const[t,...r]=x.split(' // '),L=[],w=[];for(const l of r){const m=/^(Dr|Cr) (.+) ([\d,]+)$/.exec(l);m?L.push({dr:m[1]==='Dr',a:m[2],n:+m[3].replace(/,/g,'')}):w.push(l)}return{t,L,why:w.join(' ')}};
 function entry(x){const e=entryLines(x),f=n=>n.toLocaleString('en-US');return`<div class="jent"><b>${inline(e.t)}</b><table><thead><tr><th>Account</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody>${e.L.map(l=>`<tr><td${l.dr?'':' class="cr"'}>${inline(l.a)}</td><td class="num">${l.dr?f(l.n):''}</td><td class="num">${l.dr?'':f(l.n)}</td></tr>`).join('')}</tbody></table>${e.why?`<p>${inline(e.why)}</p>`:''}</div>`}
-/* Lesson lines to HTML: # part, ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example, J journal entry, S source */
+/* Lesson lines to HTML: # part, ## heading, * bullet, 1. step, | table, ! exam trap, ~ memory aid, $ worked example, J journal entry, JJ entries side by side, F formula, Q question to ask yourself, S source */
 function lesson(lines){
  let out='',buf=[],kind='',part=0;
- const flush=()=>{if(buf.length)out+=kind==='|'?table(buf):`<${kind}>${buf.map(x=>`<li>${inline(x)}</li>`).join('')}</${kind}>`;buf=[];kind=''};
+ /* bullets nest up to three deep: *, ** and *** */
+ const nest=b=>{let h='',d=0;for(const[k,x]of b){const n=Math.min(k,d+1);if(n>d)h+='<ul>';else h+='</li>'+'</ul></li>'.repeat(d-n);h+=`<li>${inline(x)}`;d=n}return h+'</li></ul>'.repeat(d)};
+ const flush=()=>{if(buf.length)out+=kind==='|'?table(buf):kind==='ul'?nest(buf):kind==='jj'?`<div class="pair">${buf.map(entry).join('')}</div>`:`<ol start="${buf[0].n}">${buf.map(x=>`<li>${inline(x.t)}${x.sub.length?`<ul>${x.sub.map(y=>`<li>${inline(y)}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol>`;buf=[];kind=''};
  const push=(k,x)=>{if(kind!==k)flush();kind=k;buf.push(x)};
  for(const[i,l]of lines.entries()){
   if(l[0]==='|')push('|',l);
-  else if(l.startsWith('* '))push('ul',l.slice(2));
-  else if(/^\d+\. /.test(l))push('ol',l.replace(/^\d+\. /,''));
+  else if(kind==='ol'&&l.startsWith('** '))buf.at(-1).sub.push(l.slice(3));
+  else if(/^\*{1,3} /.test(l)){const d=l.indexOf(' ');push('ul',[d,l.slice(d+1)])}
+  else if(l.startsWith('JJ '))push('jj',l.slice(3));
+  else if(/^\d+\. /.test(l))push('ol',{n:parseInt(l),t:l.replace(/^\d+\. /,''),sub:[]});
   else{flush();
    if(l.startsWith('# '))out+=`<h2 tabindex="-1"><i>${++part}</i>${inline(l.slice(2))}</h2>`;
    else if(l.startsWith('## ')){if(l.slice(3)!==lines[i-1]?.slice(2))out+=`<h3 tabindex="-1">${inline(l.slice(3))}</h3>`}
@@ -84,6 +88,8 @@ function lesson(lines){
    else if(l.startsWith('~ '))out+=`<div class="note mem"><b>Memory aid</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('$ '))out+=`<div class="note ex"><b>Worked example</b>${l.slice(2).split(' // ').map(x=>`<p>${inline(x)}</p>`).join('')}</div>`;
    else if(l.startsWith('J '))out+=entry(l.slice(2));
+   else if(l.startsWith('F '))out+=`<p class="fml">${l.slice(2).split(' // ').map(x=>`<span>${inline(x)}</span>`).join('')}</p>`;
+   else if(l.startsWith('Q '))out+=`<div class="note ask"><b>Ask yourself</b><p>${inline(l.slice(2))}</p></div>`;
    else if(l.startsWith('S '))out+=`<p class="src">Source: ${l.slice(2).split(' // ').map(x=>{const[t,u]=x.split(' | ');return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t)}).join(', ')}</p>`;
    else out+=`<p>${inline(l)}</p>`;}
  }
@@ -96,5 +102,5 @@ function chart(b){
 }
 /* Exhibit text: paragraphs, tables and charts */
 const exhibit=t=>t.split(/\n\n+/).map(b=>b.startsWith('@chart ')?chart(b.slice(7)):b[0]==='|'?table(b.split('\n')):`<p>${inline(b).replace(/\n/g,'<br>')}</p>`).join('');
-const plain=lines=>lines.filter(l=>l[0]!=='|'&&!l.startsWith('S ')).map(l=>l.replace(/^(##? |\* |! |~ |\$ |J |\d+\. )/,(m)=>m==='J '?'Journal entry. ':m==='! '?'Exam trap. ':m==='~ '?'Memory aid. ':m==='$ '?'Worked example. ':'').replace(/\*\*?/g,'').replace(/ \/\/ /g,'. '));
+const plain=lines=>lines.filter(l=>l[0]!=="|"&&!l.startsWith("S ")).map(l=>l.replace(/^(##? |\*{1,3} |! |~ |\$ |JJ? |F |Q |\d+\. )/,m=>({"J ":"Journal entry. ","JJ ":"Journal entry. ","! ":"Exam trap. ","~ ":"Memory aid. ","$ ":"Worked example. ","F ":"Formula. ","Q ":"Ask yourself: "}[m]||"")).replace(/\*\*?/g,"").replace(/ \/\/ /g,". "));
 if(typeof module!=='undefined')module.exports={entryLines,esc,inline,lesson,exhibit,table,plain,hash};
