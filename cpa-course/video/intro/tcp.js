@@ -7,7 +7,8 @@ COURSE.videoIntro(String.raw`
 - Restricted stock, and one brave choice
 - Retirement accounts
 - Getting money out early
-> We'll follow stock options from the day you get them to the day you sell. We'll look at restricted stock. Then retirement accounts: putting money in, moving it, and taking it out.
+- Health accounts, work abroad, cheap loans
+> We'll follow stock options from the day you get them to the day you sell. We'll look at restricted stock. Then retirement accounts: putting money in, moving it, and taking it out. We'll add health accounts, work abroad, and cheap loans.
 @ why
 - [person] A surprise tax bill hurts | Stock options cause many of them
 - [clock] Timing is everything | Months can change the rate
@@ -25,7 +26,8 @@ COURSE.videoIntro(String.raw`
 - Gate two: at risk
 - Gate three: passive losses
 - The extra taxes
-> A loss has to pass gates, one after another. We'll take them in order. We'll see what happens to a loss that gets stuck, and how it's set free. Then the tax on investment income, and the alternative minimum tax.
+- Rates on a gain, and very big losses
+> A loss has to pass gates, one after another. We'll take them in order. We'll see what happens to a loss that gets stuck, and how it's set free. Then the tax on investment income, and the alternative minimum tax. And we'll look at the rates on a gain, and at very big losses.
 @ why
 - [house] Many people own rentals | And can't use their losses
 - [lock] A stuck loss isn't gone | You need to track it
@@ -43,7 +45,8 @@ COURSE.videoIntro(String.raw`
 - The yearly free amount
 - Give now, or leave it later
 - Estates, college and insurance
-> We'll see which gifts don't count at all, and how much you can give each year. We'll compare giving now with leaving it later. Then we'll look at an estate, and at basic money planning.
+- Who gets it, and at what basis
+> We'll see which gifts don't count at all, and how much you can give each year. We'll compare giving now with leaving it later. Then we'll look at an estate, and at basic money planning. We'll also see how things pass to a family, and at what basis.
 @ why
 - [heart] Families do this once | A mistake can't be fixed later
 - [gift] The wrong gift costs more | Basis goes with it
@@ -61,7 +64,8 @@ COURSE.videoIntro(String.raw`
 - Using old losses
 - Buying a company with losses
 - Income from abroad
-> We'll see when companies can file together, and what they take out when they do. We'll use up old losses, and see what a new owner can do with them. Then we'll go abroad.
+- Paying owners, and buying back shares
+> We'll see when companies can file together, and what they take out when they do. We'll use up old losses, and see what a new owner can do with them. Then we'll go abroad. We'll also see what happens when a corporation pays its owners.
 @ why
 - [globe] Most large companies cross borders | Two countries want the tax
 - [cash] A loss is worth money | But only under strict rules
@@ -79,7 +83,8 @@ COURSE.videoIntro(String.raw`
 - Property that arrives with a gain
 - Buying in, selling out, being paid out
 - S corporations with a past
-> We'll start with trusts. Then partnerships: property that comes in with a history, new partners, and partners who leave. Then S corporations that used to be something else.
+- Charities, and when they pay tax
+> We'll start with trusts. Then partnerships: property that comes in with a history, new partners, and partners who leave. Then S corporations that used to be something else. And we'll see when a charity has to pay tax.
 @ why
 - [people] Families and partners fall out | Then everyone looks at the numbers
 - [scale] Fair isn't automatic | The rules stop hidden shifts
@@ -97,7 +102,8 @@ COURSE.videoIntro(String.raw`
 - The same profit, taxed three ways
 - Selling the assets, or the stock
 - Changing your mind later
-> We'll match each form to what the owner wants. We'll tax the same profit in three ways. We'll sell a business in two ways. Then we'll look at what it costs to switch.
+- Getting money out, and fixing problems in time
+> We'll match each form to what the owner wants. We'll tax the same profit in three ways. We'll sell a business in two ways. Then we'll look at what it costs to switch. And we'll see how to get money out, and how to fix a problem before the year ends.
 @ why
 - [person] It's the first question clients ask | What should I be?
 - [lock] Easy to get in, costly to get out | The exit decides a lot
@@ -115,7 +121,8 @@ COURSE.videoIntro(String.raw`
 - Paying back old depreciation
 - Swaps, and things you lose
 - Selling to family
-> We'll spread a gain over several years. We'll pay back old depreciation. We'll put off a gain with a swap, or after a fire. And we'll see why selling to family is different.
+- Small company stock, and lost buildings
+> We'll spread a gain over several years. We'll pay back old depreciation. We'll put off a gain with a swap, or after a fire. And we'll see why selling to family is different. We'll also look at small company stock, and at a building the bank takes back.
 @ why
 - [cash] The kind of gain changes the tax | Same gain, very different bill
 - [calendar] You can often choose the year | If you plan before you sell
