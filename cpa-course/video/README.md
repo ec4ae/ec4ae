@@ -1,6 +1,6 @@
 # Lesson videos
 
-Each module has one video, about nine and a half hours in all. The 15 FAR videos run ten to fifteen and a half minutes. Of the rest, most run four and a half to nine, and the biggest topics run eleven to thirteen and a half. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
+Each module has one video, about ten and a half hours in all. The FAR, AUD and REG videos run eight to seventeen minutes. Of the rest, most run four and a half to nine, and the biggest topics run eleven to thirteen and a half. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
 - `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays after the first half.
