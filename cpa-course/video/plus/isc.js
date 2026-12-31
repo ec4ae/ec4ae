@@ -256,7 +256,7 @@ COURSE.videoMore(String.raw`
 - [heart] To save a life
 - [building] A public job
 - [tag] A fair business reason
-> In Europe, you need a legal reason to use someone's data. There are six. They said yes. A contract needs it. The law requires it. To save a life. A public job. Or a fair business reason that doesn't hurt the person. So a yes is only one of the six. And a box that's already ticked isn't a yes.
+> In Europe, you need a legal reason to use someone's data. There are six. They said yes. A contract needs it. The law requires it. To save a life. A public job. Or a fair business reason that doesn't hurt the person. So a yes is only one of the six. And a box that's already ticked is not a yes.
 @ math | The biggest European fine
 - World sales, 1 billion euros x 4% | 40,000,000
 - The other limit | 20,000,000
@@ -341,7 +341,7 @@ COURSE.videoMore(String.raw`
 - Where|A test machine, no network|The public payment site
 - Attackers use it now?|No|Yes
 - Fix|Later|First
-> A scan finds two holes. Machine A scores 9.8 out of 10. But it's a test machine with no network. Machine B scores 7.5. But it's your public payment site, and attackers are using that hole today. Fix B first. The score isn't everything. And scan again after you fix it.
+> A scan finds two holes. Machine A scores 9.8 out of 10. But it's a test machine with no network. Machine B scores 7.5. But it's your public payment site, and attackers are using that hole today. Fix B first. The score is not everything. And scan again after you fix it.
 @ math | How many keys for 10 people?
 - One shared key for each pair | 45
 - A public and a private key each | 20

@@ -258,7 +258,7 @@ COURSE.videoMore(String.raw`
 - [tag] Brand names
 - [bug] Technology they built
 - [x] Not the workers | They're inside goodwill
-> When you buy a business, look for things the seller never recorded. Customer lists. Brand names. Technology. Record each one at fair value. But not the workers. A great team isn't its own asset. It's inside goodwill.
+> When you buy a business, look for things the seller never recorded. Customer lists. Brand names. Technology. Record each one at fair value. But not the workers. A great team is not its own asset. It's inside goodwill.
 @ math | Goodwill loses value
 - The unit on our books | 3,000,000
 - What it's worth now | (2,600,000)
