@@ -8,6 +8,8 @@ COURSE.videoIntro(String.raw`
 - Penalties for preparers
 - Privacy, and who can discipline you
 > We'll go through Circular 230, the rule book for tax pros. We'll see how sure you must be before you take a position. Then the penalties, and who can take away your license.
+- Who can sue you
+> In the middle, we'll add the small slips that cost money, and who can sue you.
 @ why
 - [shield] It protects your license | These rules are about you
 - [people] Clients will ask you to bend them | You need a ready answer
@@ -26,6 +28,8 @@ COURSE.videoIntro(String.raw`
 - Penalties for late and wrong
 - What you must report and prove
 > We'll follow a case from the first letter to the court. We'll see how far back the IRS can go, what the penalties cost, and what you need to report and to prove.
+- Refunds, and accounts abroad
+> In the middle, we'll look closer at the courts, at refunds, and at accounts abroad.
 @ why
 - [clock] Miss a date, lose a right | 90 days can decide it
 - [person] Clients panic | You're the one who knows the path
@@ -44,6 +48,8 @@ COURSE.videoIntro(String.raw`
 - Breaking a deal, and what you get
 - Acting for someone else
 > We'll build a contract from its parts. We'll learn why selling goods has its own rules. We'll see what happens when someone breaks the deal. And we'll look at agents, the people who act for others.
+- How offers and an agent's power end
+> In the middle, we'll see how an offer dies, and how an agent's power ends.
 @ why
 - [pen] Every business runs on promises | Sales, leases, jobs, loans
 - [warn] Your worker can bind you | Even after you fire them
@@ -62,6 +68,8 @@ COURSE.videoIntro(String.raw`
 - Bankruptcy
 - Which type of business protects you
 > We'll see how a lender gets a claim on property, and who wins when two of them want the same thing. We'll go through bankruptcy. Then we'll compare the types of business, and who's on the hook for the debts.
+- Payroll, and running a corporation
+> We'll also cover payroll taxes, and who does what in a corporation.
 @ why
 - [bank] Money runs out for someone | The order decides who loses
 - [house] Your home may be at risk | It depends on the business you chose
@@ -80,6 +88,8 @@ COURSE.videoIntro(String.raw`
 - Swaps that wait
 - Selling to family, and selling your home
 > We'll find the basis of things that are bought, given and inherited. Then gains and losses, and the time you held them. Then the special cases: swaps, sales to family, your own home, and wash sales.
+- Fires, and business property
+> In the middle, we'll add what happens after a fire, and how business property is taxed.
 @ why
 - [cash] It's how you avoid paying twice | Your cost comes back tax-free
 - [link] You'll need it all through REG | And in TCP
@@ -98,6 +108,8 @@ COURSE.videoIntro(String.raw`
 - Bonus depreciation
 - Regular MACRS, and buildings
 > There are three tools for writing off equipment, and the order matters. We'll take them one by one, with this year's limits. Then we'll do buildings, cars, and the cost of starting up.
+- Goodwill, research and factories
+> In the middle, we'll add goodwill, research, and a new rule for factories.
 @ why
 - [cash] It's real cash | A bigger deduction now means less tax now
 - [calendar] The law changed recently | Old study notes are wrong
@@ -118,6 +130,8 @@ COURSE.videoIntro(String.raw`
 - Working for yourself
 - Options, rentals and benefits
 > We'll start with status and dependents. Then we'll go through income of every kind, and sort it into taxed and not taxed. We'll finish with rentals, stock options, and benefits from work.
+- IRAs, hobbies and losses that wait
+> In the middle, we'll add IRAs, hobbies, and losses that have to wait.
 @ why
 - [person] Every tax return starts here | Get this wrong and the rest is wrong
 - [heart] It touches people's real lives | Divorce, injury, a lost job
@@ -136,6 +150,8 @@ COURSE.videoIntro(String.raw`
 - The 20% business deduction
 - Credits, extra taxes and a whole return
 > We'll go down the return in order. What comes off above the line. Whether to itemize. The 20 percent business deduction. Then the tax itself, the credits, and the extra taxes. And we'll do a whole return at the end.
+- The new deductions, with numbers
+> In the middle, we'll put numbers on the new deductions, and on the alternative minimum tax.
 @ why
 - [cash] It's what clients pay you for | Finding every dollar they're allowed
 - [scale] A credit beats a deduction | Mixing them up is costly
@@ -154,6 +170,8 @@ COURSE.videoIntro(String.raw`
 - Losses, charity and dividends received
 - Paying the owners
 > We'll start a corporation tax-free. We'll turn its book income into taxable income. We'll use its losses and its special deductions. Then we'll pay the owners, and see what's taxed as a dividend.
+- When a state can tax you
+> In the middle, we'll add a limit on interest, and see when a state can tax you.
 @ why
 - [building] It's the form big business uses | And it's taxed twice
 - [link] Books and tax must be explained | That bridge is a CPA's job
@@ -172,6 +190,8 @@ COURSE.videoIntro(String.raw`
 - What passes through, and how
 - The owner's basis
 > We'll learn the rules for getting in, and how a company gets thrown out. Then how profit passes to the owners, which items stand alone, and how an owner's basis goes up and down.
+- Loans, late forms and old C earnings
+> In the middle, we'll look at owners' loans, late forms, and old C corporation earnings.
 @ why
 - [people] Many small companies choose it | One layer of tax, not two
 - [warn] One wrong owner ends it | And the tax comes back
@@ -190,6 +210,8 @@ COURSE.videoIntro(String.raw`
 - Payments and payouts to partners
 - LLCs and charities
 > We'll start a partnership, and find each partner's basis. We'll see why debt counts. Then we'll pay the partners in different ways. At the end, we'll cover LLCs, and when a charity has to pay tax.
+- Whose debt is it?
+> In the middle, we'll see whose debt it is, and how an LLC chooses its tax.
 @ why
 - [people] It's the most flexible form | Partners can agree on almost anything
 - [scale] Basis protects both sides | It limits losses and tracks profit
