@@ -7,7 +7,8 @@ COURSE.videoIntro(String.raw`
 - Three kinds of cloud service
 - Who's responsible for what
 - Accounting systems and automation
-> We'll meet the machines. We'll compare the types of cloud, and see which jobs are still yours. Then we'll look at accounting systems, robots, and how data moves between them.
+- Links between systems, and robots
+> We'll meet the machines. We'll compare the types of cloud, and see which jobs are still yours. Then we'll look at accounting systems, robots, and how data moves between them. We'll also look at how systems are linked, and which jobs to give a robot.
 @ why
 - [server] All the numbers live here | If the system is wrong, so are they
 - [warn] "The cloud does it" is a risky idea | Some jobs never leave you
@@ -25,7 +26,8 @@ COURSE.videoIntro(String.raw`
 - Kinds of backups
 - Changing a system safely
 - Checking that data is right
-> We'll set goals for a disaster. We'll compare backups, and count how many you need to restore. Then we'll change a program the safe way, and check that the data comes out right.
+- Uptime, and moving to a new system
+> We'll set goals for a disaster. We'll compare backups, and count how many you need to restore. Then we'll change a program the safe way, and check that the data comes out right. And we'll see what an uptime promise means, and how to switch to a new system.
 @ why
 - [clock] Every hour down costs money | Some companies never recover
 - [bug] Many outages follow a change | Somebody skipped a step
@@ -43,7 +45,8 @@ COURSE.videoIntro(String.raw`
 - Cleaning up a messy table
 - Reading a SQL query
 - Joining tables, and where data lives
-> We'll build a table, and connect it to another. We'll clean up a messy one. Then we'll read real queries, like sentences. And we'll see where companies keep all this data.
+- Quiet mistakes, and the life of data
+> We'll build a table, and connect it to another. We'll clean up a messy one. Then we'll read real queries, like sentences. And we'll see where companies keep all this data. And we'll catch quiet mistakes, and follow data until it's destroyed.
 @ why
 - [search] Auditors now ask the data | Not just the people
 - [warn] A wrong query looks right | It just leaves things out
@@ -61,7 +64,8 @@ COURSE.videoIntro(String.raw`
 - Health, card and European rules
 - How fast you must tell people
 - CIS Controls and where to begin
-> We'll take the NIST framework first. Then the rules for health records, for credit cards, and for people in Europe. We'll see how fast you must report a leak. And we'll look at a list of controls to begin with.
+- The parts inside each rule, and COBIT
+> We'll take the NIST framework first. Then the rules for health records, for credit cards, and for people in Europe. We'll see how fast you must report a leak. And we'll look at a list of controls to begin with. And we'll open each rule, and look at COBIT.
 @ why
 - [warn] The fines are huge | And so is the lost trust
 - [scale] Some are laws, some aren't | You must know which
@@ -81,7 +85,8 @@ COURSE.videoIntro(String.raw`
 - Proving who you are
 - Giving people just enough access
 - Encryption, and testing it all
-> We'll go through the attacks, in plain words. Then we'll check who someone is, and what they're allowed to do. We'll lock up the data. And we'll see how an auditor tests if any of it works.
+- More attackers, more tools, and findings
+> We'll go through the attacks, in plain words. Then we'll check who someone is, and what they're allowed to do. We'll lock up the data. And we'll see how an auditor tests if any of it works. And we'll see who attacks, and how to write up what we find.
 @ why
 - [people] It often starts with a person | One click on a bad link
 - [cash] One break-in can sink a company | And its customers pay too
@@ -99,7 +104,8 @@ COURSE.videoIntro(String.raw`
 - Hiding real data
 - The four stages of a response
 - Who to tell, and when
-> We'll learn the difference between private and confidential. We'll hide real data, so it's safe to use. Then we'll go through an incident, hour by hour, and see who has to be told.
+- Leaks, insurance, and testing the plan
+> We'll learn the difference between private and confidential. We'll hide real data, so it's safe to use. Then we'll go through an incident, hour by hour, and see who has to be told. And we'll see how to stop leaks, what insurance pays, and how to check the plan.
 @ why
 - [clock] The first hours decide the damage | Panic makes it worse
 - [person] It's about real people | Their health, their money, their names
@@ -117,7 +123,8 @@ COURSE.videoIntro(String.raw`
 - Type 1 and type 2
 - What customers must do themselves
 - Exceptions, opinions and a whole job
-> We'll choose the right report. We'll compare the two types. We'll see what the customer still has to do. Then we'll judge exceptions, and go through one engagement from start to finish.
+- Promises, key helpers and late news
+> We'll choose the right report. We'll compare the two types. We'll see what the customer still has to do. Then we'll judge exceptions, and go through one engagement from start to finish. And we'll look at promises, key helpers, and bad news that comes late.
 @ why
 - [link] Companies depend on each other | Payroll, storage, payments
 - [star] CPAs own this work | It's a growing career

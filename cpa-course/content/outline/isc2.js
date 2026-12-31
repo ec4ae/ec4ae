@@ -30,6 +30,7 @@ T hipaa | HIPAA: health data | isc-4 | HIPAA¦health¦hospital¦clinic¦medical�
 * **500 or more** people: tell the government at the same time. More than 500 in one state: the news media too.
 $ A clinic emails a bill service the full medical history to collect a $90 debt. // Payment is allowed, but the full history is **more than necessary**
 * As of late 2026, a stricter Security Rule (encryption and multi-factor login for nearly all) is **only proposed**. Study the present rule.
+* A new Privacy Rule was made final in November 2026. It must be followed from July 2027. Best-known change: patients get their records within 15 days, not 30.
 ! Paper records are under the **Privacy** Rule, but not the Security Rule.
 T gdpr | GDPR: personal data of people in the EU | isc-4 isc-6 | GDPR¦European¦\bEU\b¦controller¦processor¦consent¦personal data | 2 | It follows the person, not the company's address.
 ## Who is covered?
