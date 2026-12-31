@@ -403,6 +403,7 @@ T sec | SEC forms and interim reports | far-4 | 10-K¦10-Q¦8-K¦SEC\b¦interim�
 | **20-F, 40-F** | Annual reports of foreign companies | Audited |
 * **8-K news**: a new auditor, a new CEO, buying or selling a big business, bankruptcy, or old statements that can't be relied on.
 * **S-1** registers new stock for sale. It is not a yearly report.
+* In May 2026 the SEC **proposed** letting companies report twice a year, and changing the size groups below. A proposal isn't a rule. Learn the rules as they stand.
 ## When they are due
 | Filer | Public float | 10-K | 10-Q |
 | Large accelerated | $700 million or more | 60 days | 40 days |
@@ -572,7 +573,7 @@ T ratios | Ratios and measures | far-15 | ratio¦turnover¦margin¦return on¦bu
 ## Reading a formula's name
 * **"Return on" or "margin"**: income on top.
 * **"Turnover"**: sales or cost on top, and the average balance named goes underneath.
-* **"Days"**: 365 divided by the turnover.
+* **"Days"**: the **year-end** balance divided by one day of sales or cost. If the two balances are the same, this equals 365 divided by the turnover.
 * **"X to Y"**: X over Y.
 * A balance sheet number compared with a yearly flow should be the **average**, if you are given both years.
 ## Can it pay its bills?
@@ -600,7 +601,7 @@ T ratios | Ratios and measures | far-15 | ratio¦turnover¦margin¦return on¦bu
 | EBITDA | Net income + interest + tax + depreciation + amortization |
 | Price to earnings | Share price / EPS |
 | Dividend payout | Common dividends / net income for common |
-$ Cost of goods sold is $730,000 and average inventory $146,000. Credit sales are $1,095,000 and average receivables $90,000. Payables turn 10 times. // Inventory turnover = 730,000 / 146,000 = 5, so 365 / 5 = **73 days** // Receivables turnover = 1,095,000 / 90,000 = 12.17, so about **30 days** // Payables = 365 / 10 = **36.5 days** // Cash conversion cycle = 73 + 30 - 36.5 = **66.5 days**
+$ Year-end balances equal the averages here. Cost of goods sold is $730,000 and average inventory $146,000. Credit sales are $1,095,000 and average receivables $90,000. Payables turn 10 times. // Inventory turnover = 730,000 / 146,000 = 5, so 365 / 5 = **73 days** // Receivables turnover = 1,095,000 / 90,000 = 12.17, so about **30 days** // Payables = 365 / 10 = **36.5 days** // Cash conversion cycle = 73 + 30 - 36.5 = **66.5 days**
 ## Which way will it move?
 1. Write the journal entry.
 2. Make up easy numbers that fit the facts.

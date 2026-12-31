@@ -9,6 +9,8 @@ COURSE.videoIntro(String.raw`
 - Discontinued operations
 - Other comprehensive income
 > We'll start with who makes the rules. Then we'll walk down the income statement, one line at a time. After that come the two parts people mix up: discontinued operations, and other comprehensive income.
+- The ideas behind the rules, and deals in euros
+> In the middle, we'll cover the ideas behind the rules, a deal in another currency, and how every part of equity moves.
 @ why
 - [people] Investors read it first | They want to know what profit will be next year
 - [link] Everything builds on it | Tax, cash flow and ratios all start here
@@ -27,6 +29,8 @@ COURSE.videoIntro(String.raw`
 - Current or noncurrent
 - What the notes must say
 > First we'll learn when to fix the past and when to just move on. Then we'll look at events after year-end, what counts as current, and what belongs in the notes.
+- Refinanced loans, and going concern
+> In the middle, we'll look at a loan that's being replaced, and whether a company can keep going.
 @ why
 - [scale] People compare years | A change can make a good year look bad
 - [bank] Lenders check what's current | It shows who can pay their bills
@@ -44,6 +48,8 @@ COURSE.videoIntro(String.raw`
 - The direct method
 - Whole problems, start to finish
 > We'll sort cash into three buckets. Then we'll turn net income into cash, one adjustment at a time. We'll do the direct method too. And we'll work whole problems from start to finish.
+- The items people argue about
+> We'll also settle the items that people argue about.
 @ why
 - [warn] Profitable companies go broke | They run out of cash, not profit
 - [link] It ties everything together | Income statement and balance sheet meet here
@@ -62,6 +68,8 @@ COURSE.videoIntro(String.raw`
 - Basic and diluted earnings per share
 - The forms public companies file
 > First, when two companies must report as one, and what you take out when they do. Then earnings per share, basic and diluted. We'll finish with the forms that go to the SEC.
+- Goodwill and the outsiders' share
+> In the middle, we'll go inside a purchase: the goodwill, and the share that outsiders own.
 @ why
 - [building] Most big companies are groups | One name, many companies
 - [chart] EPS moves stock prices | It's the number on the news
@@ -80,6 +88,8 @@ COURSE.videoIntro(String.raw`
 - Conditions and pledges
 - How governments use funds
 > We'll start with charities. How they sort their net assets, when a gift counts, and what a condition does. Then we'll get the basic ideas of government accounting: funds, and two ways of measuring.
+- Picking the right fund
+> And you'll learn to pick the right fund for any story.
 @ why
 - [heart] Donors give with strings attached | The books must show the promise was kept
 - [scale] The rules really are different | Business habits give wrong answers
@@ -99,6 +109,8 @@ COURSE.videoIntro(String.raw`
 - Writing off a bad account
 - Selling receivables for cash
 > We'll match the company's cash to the bank's. Then we'll estimate how much customers won't pay, and see what happens when one of them really doesn't. Last, we'll sell receivables to get cash early.
+- Petty cash, discounts and returns
+> In the middle come the small rules: petty cash, discounts, returns, and lists that don't match.
 @ why
 - [warn] A sale isn't cash yet | Some customers never pay
 - [eye] Cash is easy to steal | Reconciling catches it
@@ -117,6 +129,8 @@ COURSE.videoIntro(String.raw`
 - When the value drops
 - Estimating what was lost
 > First we'll decide whose goods they are. Then we'll cost them, using first in first out, last in first out, and averages. We'll write them down when they lose value. And we'll estimate inventory when we can't count it.
+- A price index, and the retail method
+> In the middle, we'll do LIFO with a price index, and the retail method.
 @ why
 - [box] It decides profit | One dollar more in inventory is one dollar more profit
 - [swap] Same goods, different answers | The method changes profit and tax
@@ -135,6 +149,8 @@ COURSE.videoIntro(String.raw`
 - Selling it, or marking it down
 - Patents, goodwill and software
 > We'll follow an asset through its life. What it costs. How it wears out on the books. What happens if it loses value, or you sell it. Then we'll do the same for things you can't touch.
+- Trades, cloud software and digital coins
+> We'll also cover trades, cloud software, and digital coins.
 @ why
 - [building] Often the biggest number on the page | A small error is a big one
 - [clock] The choice lasts for years | Every year's profit feels it
@@ -153,6 +169,8 @@ COURSE.videoIntro(String.raw`
 - The equity method
 - What fair value means
 > We'll take bonds first, and see how your plan decides the accounting. Then shares. Then what happens when you own enough to have a real say. And we'll finish with fair value.
+- One share and one bond, entry by entry
+> In the middle, we'll follow one share and one bond, from the day we buy them to the day we sell.
 @ why
 - [chart] Prices move every day | The rules decide who sees it
 - [people] Ownership means influence | More say, different accounting
@@ -171,6 +189,8 @@ COURSE.videoIntro(String.raw`
 - Paying a bond off early
 - Helping a borrower in trouble
 > We'll price a bond, and see why it sells for more or less than its face value. We'll find the interest for each year. Then we'll pay it off early, and look at a lender who agrees to be paid less.
+- Bills, bank loans and new terms
+> In the middle, we'll look at everyday debts: unrecorded bills, bank loans, and loans with new terms.
 @ why
 - [bank] Borrowing pays for growth | Bonds are how big companies do it
 - [cash] The cost isn't what it says | The real rate is hidden in the price
@@ -189,6 +209,8 @@ COURSE.videoIntro(String.raw`
 - Buying back your own stock
 - Dividends, in cash and in stock
 > First, contingencies. When you record them, when you only mention them, and when you stay quiet. Then equity. Selling shares, buying them back, and paying dividends.
+- Guarantees, payroll and partners
+> In the middle, we'll cover guarantees, what you owe your workers, and how partners share income.
 @ why
 - [warn] Hidden lawsuits hurt people | Investors need the warning
 - [people] It shows what owners have | And who gets paid first
@@ -208,6 +230,8 @@ COURSE.videoIntro(String.raw`
 - At once, or over time
 - Bonuses, returns and changes
 > There are five steps, and they work for any sale. We'll learn them. Then we'll use them on bundles, long building jobs, bonuses, returns, and deals that change halfway.
+- What counts as a contract
+> We'll also ask when there's a contract at all, and what to do when a job turns bad.
 @ why
 - [cash] It's the top line | Every other number follows
 - [warn] It's where companies cheat | Counting sales too early is a classic
@@ -226,6 +250,8 @@ COURSE.videoIntro(String.raw`
 - Year after year, both ways
 - Rent that changes, and selling to rent back
 > We'll record a lease on day one. We'll decide which type it is. Then we'll go through the years for both types, side by side.
+- What is a lease, and free months
+> We'll also check what counts as a lease, and what to do with free months.
 @ why
 - [eye] Leases used to be hidden | Billions in rent were off the balance sheet
 - [bank] It changes how healthy you look | More debt, different ratios
@@ -244,6 +270,8 @@ COURSE.videoIntro(String.raw`
 - The full tax expense
 - Losses, new rates and doubts
 > We'll sort the differences between books and taxes. We'll turn them into deferred tax. Then we'll put it all together into one tax expense, and see what a loss or a new tax rate does.
+- What goes on the balance sheet
+> And you'll see what goes on the balance sheet, and which gaps never come back.
 @ why
 - [calendar] Taxes come later than profit | The bill is still real
 - [link] It connects FAR to REG | Learn it once, use it twice
@@ -262,6 +290,8 @@ COURSE.videoIntro(String.raw`
 - Keeping a promise to the bank
 - From cash basis to accrual
 > We'll learn the main ratios by the question each one answers. We'll check a loan promise. Then we'll convert a small company's books from cash to accrual.
+- Which way a ratio will move
+> In the middle, you'll learn to tell which way a ratio will move, before you do any math.
 @ why
 - [search] One number means nothing alone | A ratio gives it meaning
 - [building] Many small firms use cash basis | Someone has to convert it

@@ -1,9 +1,10 @@
 # Lesson videos
 
-Each module has one video, about eight and a half hours in all. Most run four and a half to nine minutes. The 22 biggest topics run eleven to thirteen and a half. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
+Each module has one video, about nine and a half hours in all. The 15 FAR videos run ten to fifteen and a half minutes. Of the rest, most run four and a half to nine, and the biggest topics run eleven to thirteen and a half. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
 - `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays after the first half.
+- `plus/far.js`: "More you need to know", the rules from the study outline that the other parts didn't reach. FAR only so far. It plays after the second half and before "Exam focus".
 - `exam/far.js` to `exam/tcp.js`: a third part, "Exam focus", for the 41 modules tested most: more worked examples and a "Know these cold" list. The page marks these modules "Heavily tested".
 - `intro/far.js` to `intro/tcp.js`: the opening of every video, in four steps: what the topic is, what we'll cover, why it matters, and how the exam tests it. `COURSE.videoIntro` puts it in front and turns the old first lines into "Part one". Area weights and tasks follow the 2027 AICPA blueprints, in our own words. The weight is for the whole area, not the single topic.
 - `max/far.js` to `max/tcp.js`: a fourth part, "The full workout", for the 22 biggest topics: one long problem worked slowly, the common wrong answers explained, and a recall round.
@@ -27,7 +28,7 @@ Each module has one video, about eight and a half hours in all. Most run four an
 > The answer, spoken.
 ```
 
-`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz`, `part` (opens part two, three or four) and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` a eight-second pause. The recap, the "Know these cold" list and the traps also appear under the video as "Key things to remember". Icons are the names in `VI` in `js/video.js`.
+`@` starts a scene. Scene types are `list`, `steps`, `flow`, `vs`, `table`, `math`, `je`, `trap`, `quiz`, `part` (opens part two to part five) and `recap`. `-` is an item, `=` a total, `+` a quiz answer, `>` a spoken line and `~` an eight-second pause. The recap, the "Know these cold" list and the traps also appear under the video as "Key things to remember". Icons are the names in `VI` in `js/video.js`.
 
 ## Making the sound again
 
