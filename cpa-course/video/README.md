@@ -4,7 +4,7 @@ Each module has one video, about nine and a half hours in all. The 15 FAR videos
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
 - `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays after the first half.
-- `plus/far.js`: "More you need to know", the rules from the study outline that the other parts didn't reach. FAR only so far. It plays after the second half and before "Exam focus".
+- `plus/far.js` and `plus/aud.js`: "More you need to know", the rules from the study outline that the other parts didn't reach. FAR and AUD so far. It plays after the second half and before "Exam focus".
 - `exam/far.js` to `exam/tcp.js`: a third part, "Exam focus", for the 41 modules tested most: more worked examples and a "Know these cold" list. The page marks these modules "Heavily tested".
 - `intro/far.js` to `intro/tcp.js`: the opening of every video, in four steps: what the topic is, what we'll cover, why it matters, and how the exam tests it. `COURSE.videoIntro` puts it in front and turns the old first lines into "Part one". Area weights and tasks follow the 2027 AICPA blueprints, in our own words. The weight is for the whole area, not the single topic.
 - `max/far.js` to `max/tcp.js`: a fourth part, "The full workout", for the 22 biggest topics: one long problem worked slowly, the common wrong answers explained, and a recall round.

@@ -9,6 +9,8 @@ COURSE.videoIntro(String.raw`
 - Extra work for a client
 - What to do when no rule fits
 > We'll see which rule book you follow. Then the things that break independence: money, jobs, family, and extra work. And we'll learn what to do when there's no exact rule.
+- Government rules, and tricks of the mind
+> In the middle, we'll add the government's rules, the law behind public audits, and the ways our own minds fool us.
 @ why
 - [shield] Trust is the whole product | An audit is worthless without it
 - [warn] Careers end here | Firms lose clients, people lose licenses
@@ -27,6 +29,8 @@ COURSE.videoIntro(String.raw`
 - Files: what, how long, and changes
 - How a firm keeps its quality up
 > We'll decide whether to take a client. We'll write the agreement. Then we'll cover the files an auditor keeps, the deadlines, and how a firm checks its own quality.
+- What the board hears
+> In the middle, we'll look closely at the letter, and at what the board has to hear.
 @ why
 - [pen] Clear terms prevent fights | Everyone knows whose job is whose
 - [doc] No file, no proof | If you didn't write it down, you can't show it
@@ -45,6 +49,8 @@ COURSE.videoIntro(String.raw`
 - Setting materiality
 - What to do when risk is high
 > We'll break audit risk into three parts, and see how one pushes another. Then we'll set materiality. And we'll use both to plan the work.
+- Experts, internal auditors and groups
+> In the middle, we'll see how to use other people's work, and how to audit a whole group.
 @ why
 - [clock] Nobody can check everything | Time goes where the danger is
 - [link] It drives the whole audit | Every later step depends on it
@@ -63,6 +69,8 @@ COURSE.videoIntro(String.raw`
 - Following a sale and a purchase
 - Testing controls, and reporting holes
 > We'll learn the five parts of a good system. We'll see which jobs must never belong to one person. We'll follow a sale and a purchase through the company. Then we'll test the controls, and report what's broken.
+- Computer controls, and outside providers
+> In the middle, we'll add controls inside the computer, and work done by outside companies.
 @ why
 - [shield] It's how companies protect themselves | Many thefts use a missing control
 - [down] Good controls mean less testing | The auditor can rely on them
@@ -81,6 +89,8 @@ COURSE.videoIntro(String.raw`
 - Three tests on every audit
 - Who you must tell
 > We'll see what pushes people to it. We'll split fraud into two kinds. Then the tests that every audit must have, and who hears about it when you find something.
+- Laws, and deals between relatives
+> We'll also look at how thieves work, at laws, and at deals between relatives.
 @ why
 - [warn] People lose savings and jobs | Fraud is hidden on purpose
 - [eye] Normal tests can miss it | You need a doubtful mind
@@ -99,6 +109,8 @@ COURSE.videoIntro(String.raw`
 - Strong and weak evidence
 - Analytics, reports and AI
 > We'll learn the claims behind every number. We'll learn which way to walk: from the books to the documents, or back. We'll rank evidence from strong to weak. And we'll see how to use data and AI with care.
+- Tables, data requests and charts
+> In the middle, we'll cover how data is stored, how to ask for it, and which chart to use.
 @ why
 - [search] An opinion needs proof | Trust isn't enough
 - [robot] More evidence comes from computers | You must check that too
@@ -117,6 +129,8 @@ COURSE.videoIntro(String.raw`
 - Counting inventory
 - Missing bills, lawsuits and estimates
 > We'll take one account at a time. For each, we'll name the big danger and the best test. We'll also cover lawsuits, estimates, and the letter that management signs.
+- Investments, equipment, loans and shares
+> In the middle, we'll add investments, equipment, loans, payroll, and shares.
 @ why
 - [box] This is the daily work | New auditors start here
 - [link] Same idea, every account | Find the danger, pick the test
@@ -135,6 +149,8 @@ COURSE.videoIntro(String.raw`
 - Sampling to test dollars
 - What makes a sample bigger
 > We'll see how a sample can mislead you. Then we'll test a control, and test dollar amounts, with real numbers. And we'll learn what makes a sample bigger or smaller.
+- The long names, made simple
+> In the middle, we'll make the long names simple, and build a sample from nothing.
 @ why
 - [clock] A company has millions of entries | You can test a few dozen
 - [scale] Too few is risky, too many is waste | There's a right size
@@ -155,6 +171,8 @@ COURSE.videoIntro(String.raw`
 - Extra paragraphs
 - Going concern, dates and late news
 > We'll learn the four opinions, and the two questions that lead to the right one. Then we'll add the extra paragraphs, and see what to do when a company might fail, or news comes in late.
+- The pages around the report
+> In the middle, we'll test a rescue plan, and look at the pages around the report.
 @ why
 - [bank] Banks and investors act on it | One word can stop a loan
 - [flag] It's the point of the audit | All the work leads to this page
@@ -173,6 +191,8 @@ COURSE.videoIntro(String.raw`
 - Agreed-upon procedures
 - Audits of government money
 > We'll climb a ladder, from no comfort to a lot of it. Then we'll look at jobs that check something other than financial statements. And we'll finish with audits of federal money.
+- Which federal programs to test
+> In the middle, we'll get exact about the words, and pick which federal programs to test.
 @ why
 - [people] Small companies need these most | Many never need a full audit
 - [warn] Readers must not be fooled | Each report says how much was checked
@@ -191,6 +211,8 @@ COURSE.videoIntro(String.raw`
 - Clues about where the economy is going
 - Turning news into audit risk
 > We'll cover supply and demand, how much customers react to price, and the ups and downs of an economy. Then the useful part: turning that into risks you can audit.
+- Getting to know a client
+> In the middle, we'll also see how you get to know a client.
 @ why
 - [search] Context catches lies | Growth in a dying market needs a reason
 - [globe] The world changes the numbers | Rates, prices and laws hit accounts

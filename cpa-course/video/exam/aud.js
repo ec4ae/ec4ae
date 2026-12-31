@@ -11,8 +11,8 @@ COURSE.videoMore(String.raw`
 - You own a mutual fund. It owns a little of the client|Yes, usually
 - Your teenage son owns one share of the client|No
 - Your brother owns a huge stake, and you know it|No
-- The client owes you last year's audit fee|No, once it's over a year old
-> Story one. You own a mutual fund, and the fund owns a bit of the client. That's indirect. It's fine unless it's material to you. Story two. Your teenage son owns one share. He depends on you, so his share is your share. Not independent. Story three. Your brother owns a big stake, and you know about it. Not independent. Story four. The client still owes you for an audit more than a year ago. Now it's like a loan. Not independent.
+- The client owes you a large, old audit fee|Not until it's paid, or made safe
+> Story one. You own a mutual fund, and the fund owns a bit of the client. That's indirect. It's fine unless it's material to you. Story two. Your teenage son owns one share. He depends on you, so his share is your share. Not independent. Story three. Your brother owns a big stake, and you know about it. Not independent. Story four. The client still owes you a large fee, for work done more than a year ago. That's a real threat. Get paid, or add a safeguard, before you sign the report. The old rule was a flat no.
 @ table | Who counts as covered?
 - Person|Covered?
 - People on the audit team|Yes
