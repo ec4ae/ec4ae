@@ -348,7 +348,7 @@ $ Mel is single with AGI before this item of $91,000 and paid $2,800 of student 
 | **SIMPLE** | $17,000, plus an employer part |
 | **Solo 401(k)** | $24,500 as worker, plus the 20% part, up to $72,000 |
 $ Profit is $80,000 and half of SE tax is $5,652. // (80,000 - 5,652) x 20% = **$14,870** into a SEP
-## What is **not** an adjustment
+## What is not an adjustment
 * Mortgage interest, charity and medical costs are itemized.
 * The deductions for **tips, overtime, car loans and seniors** come **after** AGI. You don't need to itemize, but they don't lower AGI.
 ! "Available without itemizing" and "lowers AGI" are different things. Read the question for which one it asks.

@@ -482,7 +482,7 @@ T segments | Segment reporting | bar-9 | segment¦outside revenue¦threshold¦de
 A part of the business that earns and spends, has its own numbers, and is reviewed by the **chief operating decision maker** (a role, often the chief executive).
 * Similar ones may be **combined**: like products, process, customers, delivery and rules.
 * Head office is usually **not** a segment.
-## Three tests: pass **any one**
+## Three tests: pass any one
 | Test | At least 10% of |
 | **Revenue** | All segments' revenue, **inside sales included** |
 | **Profit or loss** | The larger of: total of all profits, or total of all losses |
