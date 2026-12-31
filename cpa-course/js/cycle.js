@@ -68,7 +68,7 @@ function Cycle(el,c){
   $('#creset').onclick=e=>{const b=e.currentTarget;if(b.dataset.y)again();else{b.dataset.y=1;b.textContent='Clear it all?';setTimeout(()=>{if(b.isConnected){delete b.dataset.y;b.textContent='Reset'}},4000)}};
   el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{s.i=+b.dataset.go;save();draw(null,'.ctask')});
   $('#ccalc').onclick=()=>Tools.open('calc');
-  $('#cask').onclick=()=>Tutor.open(`CPA ${!calc?'journal entry':c.sec==='AUD'?'auditing':c.sec==='BAR'?'business analysis and reporting':'tax and law'} practice: ${c.title}\n${st.q}\nFacts: ${st.facts.map(x=>x.join(': ')).join('; ')}\nCorrect ${calc?'answers: '+st.asks.map(q=>q.l+' '+show(q)).join('; '):'entry: '+(st.lines.map(l=>`${l.dr?'Dr':'Cr'} ${l.a.split('|')[0]} ${money(l.n)}`).join('; ')||'none needed')}\nWhy: ${st.why}\nMy answer: ${JSON.stringify(a)}`,sol?`Explain this ${one} to me slowly.`:`Give me a hint for this ${one}, without the answer.`);
+  $('#cask').onclick=()=>Tutor.open(`CPA ${!calc?'journal entry':c.sec==='AUD'?'auditing':c.sec==='BAR'?'business analysis and reporting':c.sec==='ISC'?'information systems and controls':'tax and law'} practice: ${c.title}\n${st.q}\nFacts: ${st.facts.map(x=>x.join(': ')).join('; ')}\nCorrect ${calc?'answers: '+st.asks.map(q=>q.l+' '+show(q)).join('; '):'entry: '+(st.lines.map(l=>`${l.dr?'Dr':'Cr'} ${l.a.split('|')[0]} ${money(l.n)}`).join('; ')||'none needed')}\nWhy: ${st.why}\nMy answer: ${JSON.stringify(a)}`,sol?`Explain this ${one} to me slowly.`:`Give me a hint for this ${one}, without the answer.`);
   if(focus){const t=$(focus);t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:focus==='.ctask'?'center':'nearest'})}
  }
  save();draw();

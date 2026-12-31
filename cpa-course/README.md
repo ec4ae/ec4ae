@@ -12,10 +12,10 @@ A CPA exam course for the 2027 blueprints (FAR, AUD, REG, BAR, ISC, TCP). It is 
 | Blueprint topics that needed more, and extra practice per topic | `content/gaps/` |
 | Checklist of every topic in the 2027 blueprints, and the words that pick its questions | `content/blueprint.js` |
 | Guide to each exam: what every topic is, what you do with it, what to know, the trap | `content/guide/`, shown by `js/guide.js` |
-| Study outline: FAR in 30 short topics, AUD in 49, REG in 37, BAR in 56 and TCP in 55, each tied to its lesson, video, questions, simulations and cards | `content/outline/`, shown by `js/outline.js` |
-| Guided simulations with new numbers each time: 16 FAR and 6 BAR subjects entry by entry, 14 REG, 14 AUD, 12 BAR and 16 TCP subjects step by step | `content/cycles.js`, `content/cycles2.js`, `content/cycles3.js`, `content/cycles4.js`, `content/cycles5.js`, shown and marked by `js/cycle.js` |
+| Study outline: FAR in 30 short topics, AUD in 49, REG in 37, BAR in 56, TCP in 55 and ISC in 68, each tied to its lesson, video, questions, simulations and cards | `content/outline/`, shown by `js/outline.js` |
+| Guided simulations with new numbers each time: 16 FAR and 6 BAR subjects entry by entry, 14 REG, 14 AUD, 12 BAR, 16 TCP and 17 ISC subjects step by step | `content/cycles.js`, `content/cycles2.js`, `content/cycles3.js`, `content/cycles4.js`, `content/cycles5.js`, `content/cycles6.js`, shown and marked by `js/cycle.js` |
 | Reading order of every lesson, in numbered parts | `content/order.js` |
-| FAR in full depth, and more AUD, REG, BAR and TCP questions: rules, journal entries, worked problems, questions with a reason for every wrong answer, simulations | `content/pro/` |
+| FAR in full depth, and more AUD, REG, BAR, TCP and ISC questions: rules, journal entries, worked problems, questions with a reason for every wrong answer, simulations | `content/pro/` |
 | Simulations that draw new facts each time | `content/gen.js`, `content/gen2.js` |
 | Lesson videos: scripts, sound, how to change them | `video/` (see `video/README.md`) |
 | Number drills that generate new questions | `content/drills.js` |
