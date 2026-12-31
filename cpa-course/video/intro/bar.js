@@ -7,7 +7,8 @@ COURSE.videoIntro(String.raw`
 - Where the return comes from
 - How long cash is tied up
 - Data, scorecards and other measures
-> We'll use ratios to ask simple questions. We'll break down the return, and follow the cash. Then we'll look at data, scorecards, and measures that aren't in the financial statements at all.
+- Price, volume, mix, and honest numbers
+> We'll use ratios to ask simple questions. We'll break down the return, and follow the cash. Then we'll look at data, scorecards, and measures that aren't in the financial statements at all. After that, why a plan gets missed, and numbers that companies make up for themselves.
 @ why
 - [search] Bosses don't want numbers | They want to know why
 - [person] This is the job after the CPA | Finance teams do it all day
@@ -25,7 +26,8 @@ COURSE.videoIntro(String.raw`
 - Ways to cost a product
 - Variances: what went wrong?
 - Decisions: make, buy, or say no
-> We'll find the point where you stop losing money. We'll compare ways to cost a product. We'll take a bad result apart, to see who or what caused it. Then we'll use costs to make decisions.
+- Budgets, and who has to explain
+> We'll find the point where you stop losing money. We'll compare ways to cost a product. We'll take a bad result apart, to see who or what caused it. Then we'll use costs to make decisions. Then we'll build a budget, and see who has to explain when it's missed.
 @ why
 - [tag] Price it wrong and you lose | Even if you sell a lot
 - [factory] Managers decide with this daily | Take the order, or not?
@@ -43,7 +45,8 @@ COURSE.videoIntro(String.raw`
 - Which cash flows to count
 - The cost of the money
 - Risk, and how to shrink it
-> We'll bring future money back to today. We'll choose which cash flows count. We'll find the cost of the money we use. And we'll look at risk, inflation, and prices.
+- Loan or stock, and how much to order
+> We'll bring future money back to today. We'll choose which cash flows count. We'll find the cost of the money we use. And we'll look at risk, inflation, and prices. Then we'll choose between a loan and stock, and see how much inventory to order.
 @ why
 - [building] These are the big bets | A new plant can't be undone
 - [bank] Money has a price | Even your own
@@ -61,7 +64,8 @@ COURSE.videoIntro(String.raw`
 - Costs and promises in the deal
 - Each year after the purchase
 - Removing deals inside the family
-> We'll work out goodwill, and see what doesn't go into it. We'll follow the combined company through the next year. And we'll take out the profit they made on each other.
+- When goodwill loses value
+> We'll work out goodwill, and see what doesn't go into it. We'll follow the combined company through the next year. And we'll take out the profit they made on each other. Then we'll see what happens when goodwill loses its value.
 @ why
 - [building] Deals are huge | Goodwill can be the largest asset
 - [warn] Many deals disappoint | Then goodwill must be written down
@@ -79,7 +83,8 @@ COURSE.videoIntro(String.raw`
 - Hedges: where the gain goes
 - Companies in other countries
 - Stock as pay
-> First derivatives, and how a hedge works. Then foreign currency, both one bill and a whole company abroad. Last, the cost of paying people in stock.
+- Getting into hedge accounting
+> First derivatives, and how a hedge works. Then foreign currency, both one bill and a whole company abroad. Last, the cost of paying people in stock. And we'll see what it takes to use hedge accounting at all.
 @ why
 - [shield] Companies buy protection | From prices, rates and currencies
 - [person] Stock is part of many paychecks | It isn't free
@@ -97,7 +102,8 @@ COURSE.videoIntro(String.raw`
 - Selling something and renting it back
 - Research and development
 - Software: for you, or for sale
-> We'll stand on the other side of a lease, as the owner. We'll sell a building and rent it back. Then we'll sort the costs of research and of software. Which ones are an expense, and which ones become an asset?
+- Sales that aren't really sales
+> We'll stand on the other side of a lease, as the owner. We'll sell a building and rent it back. Then we'll sort the costs of research and of software. Which ones are an expense, and which ones become an asset? And we'll look at deals that look like sales, but aren't.
 @ why
 - [car] Leasing is how many things are sold | Cars, planes, copiers
 - [bug] Ideas cost money for years | When does it become an asset?
@@ -117,7 +123,8 @@ COURSE.videoIntro(String.raw`
 - When money counts
 - Budgets, and money put on hold
 - A year of entries for one town
-> We'll meet the three families of funds. We'll learn when money counts as revenue, and when it's spent. We'll record the budget. Then we'll go through a year with a small town.
+- Gifts, and grants with strings
+> We'll meet the three families of funds. We'll learn when money counts as revenue, and when it's spent. We'll record the budget. Then we'll go through a year with a small town. Then we'll look at gifts, and at grants that come with strings.
 @ why
 - [people] It's the public's money | They want proof it was used right
 - [lock] Some money has only one use | A road tax must build roads
@@ -135,7 +142,8 @@ COURSE.videoIntro(String.raw`
 - The bridge between them
 - Who's part of the city
 - Notes and other required pages
-> We'll compare the two pictures. Then we'll build the bridge from one to the other, step by step. We'll decide which other groups belong in the report. And we'll see what else has to be in it.
+- Pensions, saved leave, and new rules
+> We'll compare the two pictures. Then we'll build the bridge from one to the other, step by step. We'll decide which other groups belong in the report. And we'll see what else has to be in it. We'll also look at pensions, saved-up leave, and some newer rules.
 @ why
 - [building] Funds don't show the roads | Or the debt for the next 30 years
 - [eye] Citizens want to know | Is my city getting stronger or weaker?
@@ -153,7 +161,8 @@ COURSE.videoIntro(String.raw`
 - Reporting by segment
 - Two kinds of retirement plans
 - What each plan's statements show
-> First, the SEC's rules, and the tags that computers read. Then segments, the parts of a business that must be shown alone. Then the statements of retirement plans.
+- Forms, dates, and expenses split open
+> First, the SEC's rules, and the tags that computers read. Then segments, the parts of a business that must be shown alone. Then the statements of retirement plans. And we'll learn the names of the forms, and when they're due.
 @ why
 - [chart] A good part can hide a bad one | Segments show both
 - [heart] People retire on this | They need to know the money is there

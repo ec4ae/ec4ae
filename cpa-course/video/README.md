@@ -1,10 +1,10 @@
 # Lesson videos
 
-Each module has one video, about ten and a half hours in all. The FAR, AUD and REG videos run eight to seventeen minutes. Of the rest, most run four and a half to nine, and the biggest topics run eleven to thirteen and a half. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
+Each module has one video, about ten and a half hours in all. The FAR, AUD, REG and BAR videos run eight to nineteen minutes. The TCP and ISC videos mostly run four and a half to nine, and the biggest topics longer. The page draws the scenes itself and plays a narration file, so a video is text plus about a megabyte of sound, and it stays sharp at any size. The voice is a computer voice.
 
 - `far.js` to `tcp.js`: the scripts. This is where you edit.
 - `deep/far.js` to `deep/tcp.js`: the longer second half of each video. It plays after the first half.
-- `plus/far.js`, `plus/aud.js` and `plus/reg.js`: "More you need to know", the rules from the study outline that the other parts didn't reach. FAR, AUD and REG so far. It plays after the second half and before "Exam focus".
+- `plus/far.js`, `plus/aud.js`, `plus/reg.js` and `plus/bar.js`: "More you need to know", the rules from the study outline that the other parts didn't reach. FAR, AUD, REG and BAR so far. It plays after the second half and before "Exam focus".
 - `exam/far.js` to `exam/tcp.js`: a third part, "Exam focus", for the 41 modules tested most: more worked examples and a "Know these cold" list. The page marks these modules "Heavily tested".
 - `intro/far.js` to `intro/tcp.js`: the opening of every video, in four steps: what the topic is, what we'll cover, why it matters, and how the exam tests it. `COURSE.videoIntro` puts it in front and turns the old first lines into "Part one". Area weights and tasks follow the 2027 AICPA blueprints, in our own words. The weight is for the whole area, not the single topic.
 - `max/far.js` to `max/tcp.js`: a fourth part, "The full workout", for the 22 biggest topics: one long problem worked slowly, the common wrong answers explained, and a recall round.
